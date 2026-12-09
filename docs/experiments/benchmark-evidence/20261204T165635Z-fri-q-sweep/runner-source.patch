@@ -1,0 +1,2488 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 4e5c62b..9253cec 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -445,6 +445,7 @@ dependencies = [
+  "ark-snark",
+  "ark-std",
+  "bincode 1.3.3",
++ "csv",
+  "devirgo",
+  "evm-relation",
+  "folding",
+@@ -1222,6 +1223,7 @@ dependencies = [
+  "publication-artifacts",
+  "serde",
+  "serde_json",
++ "sha2",
+  "sha3",
+ ]
+ 
+diff --git a/crates/baseline-harness/Cargo.toml b/crates/baseline-harness/Cargo.toml
+index 119379d..6e041e6 100644
+--- a/crates/baseline-harness/Cargo.toml
++++ b/crates/baseline-harness/Cargo.toml
+@@ -38,6 +38,7 @@ ark-crypto-primitives = { version = "0.4", features = ["sponge", "r1cs"] }
+ # Utilities
+ anyhow = "1.0"
+ bincode = "1.3"
++csv = "1.3.0"
+ serde = { version = "1.0", features = ["derive"] }
+ serde_json = "1.0"
+ rand = "0.9"
+diff --git a/crates/devirgo/src/circuit.rs b/crates/devirgo/src/circuit.rs
+index 2bc503f..0b50cf6 100644
+--- a/crates/devirgo/src/circuit.rs
++++ b/crates/devirgo/src/circuit.rs
+@@ -860,7 +860,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_lookup_gate_with_gkr_prove() {
++    fn lookup_table_evaluates_but_has_no_gkr_predicate() {
+         let chi_table = vec![0u64, 1, 0, 0, 1, 0, 1, 1];
+         let mut builder = CircuitBuilder::new();
+         builder.add_input_layer(3);
+@@ -881,18 +881,12 @@ mod tests {
+         // GKR prover
+         let mut prover = crate::GKRProver::new(circuit.clone());
+         prover.evaluate(&inputs).expect("GKR evaluate");
+-        let proof = prover
+-            .prove(&mut crate::Transcript::new(b"gkr_test"))
+-            .expect("GKR prove with Lookup gate");
+-
+-        // Verify
+-        let bundle =
+-            crate::GKRProofBundle::new(proof, &circuit, &inputs).expect("GKRProofBundle creation");
+-        let verify_ok = bundle.verify_statement(&circuit, &inputs);
+-        assert!(
+-            verify_ok.is_ok(),
+-            "GKR verification with Lookup gate should pass"
+-        );
++        let error = prover.prove(&mut crate::Transcript::new(b"gkr_test")).unwrap_err();
++        assert!(matches!(error, DeVirgoError::ProofError(_)));
++        assert!(matches!(
++            crate::GKRVerifier::validate_statement(&circuit, &inputs),
++            Err(DeVirgoError::VerificationError(_))
++        ));
+     }
+ }
+ 
+diff --git a/crates/devirgo/src/error.rs b/crates/devirgo/src/error.rs
+index 23a4a72..351fff8 100644
+--- a/crates/devirgo/src/error.rs
++++ b/crates/devirgo/src/error.rs
+@@ -21,6 +21,14 @@ pub enum DeVirgoError {
+     #[error("Verification failed: {0}")]
+     VerificationError(String),
+ 
++    /// A terminal GKR opening disagrees with the explicit input wires.
++    #[error("invalid GKR input opening {0}")]
++    InvalidInputOpening(&'static str),
++
++    /// The prototype has no proof-byte protocol binding this claim to its commitment.
++    #[error("unsupported committed polynomial opening: {0}")]
++    UnsupportedOpening(&'static str),
++
+     /// FFT errors
+     #[error("FFT error: {0}")]
+     FFTError(String),
+diff --git a/crates/devirgo/src/gkr.rs b/crates/devirgo/src/gkr.rs
+index 81c8702..604006f 100644
+--- a/crates/devirgo/src/gkr.rs
++++ b/crates/devirgo/src/gkr.rs
+@@ -1,11 +1,8 @@
+ //! GKR (Goldwasser-Kalai-Rothblum) Interactive Proof Protocol
+ //!
+-//! The GKR protocol is an interactive proof system for verifying the evaluation
+-//! of a layered arithmetic circuit. It provides:
+-//!
+-//! - Linear prover time in circuit size
+-//! - Logarithmic verifier time in circuit size
+-//! - Logarithmic proof size
++//! This prototype verifies a layered arithmetic circuit against explicit input and
++//! output wires. Its verifier reads the wiring and input table; it is not a
++//! succinct verifier for committed inputs.
+ //!
+ //! ## Protocol Overview
+ //!
+@@ -19,7 +16,8 @@
+ //!    - Run sumcheck to reduce claim about V_i(r_i) to claims about V_{i-1}
+ //!    - Verifier picks new random point r_{i-1}
+ //!
+-//! 3. At layer 0 (input layer), verifier can directly check V_0(r_0)
++//! 3. At layer 0, check both openings against the explicitly supplied input wires.
++//!    This is not an opening of a polynomial commitment.
+ 
+ use crate::circuit::{GateType, LayeredCircuit};
+ use crate::error::{DeVirgoError, Result};
+@@ -41,9 +39,38 @@ pub struct GKRLayerProof {
+     pub v_v: FieldElement,
+ }
+ 
++/// Mandatory raw-proof marker, including when embedded outside a GKR proof bundle.
++#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
++#[serde(try_from = "[u8; 8]", into = "[u8; 8]")]
++pub struct GkrTranscriptV3;
++
++impl GkrTranscriptV3 {
++    // As a little-endian word this exceeds p: it cannot be the initial field
++    // element of an untagged legacy bincode proof.
++    pub(crate) const TAG: [u8; 8] = *b"LB-GKR-3";
++}
++
++impl From<GkrTranscriptV3> for [u8; 8] {
++    fn from(_: GkrTranscriptV3) -> Self {
++        GkrTranscriptV3::TAG
++    }
++}
++
++impl TryFrom<[u8; 8]> for GkrTranscriptV3 {
++    type Error = &'static str;
++
++    fn try_from(tag: [u8; 8]) -> std::result::Result<Self, Self::Error> {
++        (tag == Self::TAG)
++            .then_some(Self)
++            .ok_or("unsupported prototype GKR transcript: expected LB-GKR-3")
++    }
++}
++
+ /// Complete GKR proof
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub struct GKRProof {
++    /// Identifies the opening-bound prototype transcript, not the P128 profile.
++    pub protocol: GkrTranscriptV3,
+     /// Initial claim: alpha * V_L(r_0) + beta * V_L(r_1) at output layer
+     pub initial_claim: FieldElement,
+     /// Layer proofs from output to input
+@@ -54,12 +81,35 @@ pub struct GKRProof {
+     pub final_r: Vec<FieldElement>,
+ }
+ 
++impl GKRProof {
++    /// Iterate over the received field words without copying the proof.
++    pub fn field_elements(&self) -> impl Iterator<Item = &FieldElement> {
++        [&self.initial_claim, &self.input_eval]
++            .into_iter()
++            .chain(&self.final_r)
++            .chain(self.layer_proofs.iter().flat_map(|layer| {
++                [&layer.v_u, &layer.v_v].into_iter().chain(
++                    [&layer.phase1_proof, &layer.phase2_proof]
++                        .into_iter()
++                        .flat_map(|phase| {
++                            [&phase.claimed_sum, &phase.final_value]
++                                .into_iter()
++                                .chain(&phase.final_point)
++                                .chain(phase.round_proofs.iter().flat_map(|r| &r.poly_evals))
++                        }),
++                )
++            }))
++    }
++}
++
+ /// GKR Prover
+ pub struct GKRProver {
+     /// The circuit being proved
+     circuit: LayeredCircuit,
+     /// Computed circuit values for each layer
+     circuit_values: Vec<Vec<FieldElement>>,
++    /// Canonical `(circuit, explicit inputs)` digest from the last successful evaluation.
++    statement_hash: Option<[u8; 32]>,
+     /// Current prover state
+     state: ProverState,
+ }
+@@ -103,47 +153,46 @@ impl GKRProver {
+         Self {
+             circuit,
+             circuit_values: Vec::new(),
++            statement_hash: None,
+             state: ProverState::default(),
+         }
+     }
+ 
+     /// Evaluate the circuit and store intermediate values
+     pub fn evaluate(&mut self, inputs: &[FieldElement]) -> Result<Vec<FieldElement>> {
++        self.statement_hash = None;
+         self.circuit_values = self.circuit.evaluate(inputs)?;
++        self.statement_hash = Some(crate::proof_format::compute_statement_hash(
++            &self.circuit, inputs,
++        )?);
+         Ok(self.circuit_values.last().cloned().unwrap_or_default())
+     }
+ 
+     /// Generate the complete GKR proof
+     pub fn prove(&mut self, transcript: &mut Transcript) -> Result<GKRProof> {
+-        if self.circuit_values.is_empty() {
++        let statement_hash = self.statement_hash.ok_or_else(|| {
++            DeVirgoError::ProofError("circuit not evaluated".into())
++        })?;
++
++        let depth = self.circuit.total_depth;
++        if depth < 2 || depth != self.circuit.layers.len() {
+             return Err(DeVirgoError::ProofError(
+-                "Circuit not evaluated".to_string(),
++                "GKR requires an input layer and at least one transition".into(),
+             ));
+         }
+-
+-        let depth = self.circuit.total_depth;
+         let mut layer_proofs = Vec::with_capacity(depth - 1);
+ 
+         // Initialize with random point at output layer
+         let output_layer = &self.circuit.layers[depth - 1];
+-        let output_bits = output_layer.bit_length;
+-
+-        let r_0 = transcript.challenge_vector(b"gkr_init_r0", output_bits);
+-        let r_1 = transcript.challenge_vector(b"gkr_init_r1", output_bits);
+-
+-        self.state.r_0 = r_0.clone();
+-        self.state.r_1 = r_1.clone();
+-        // Production FS grammar: one 512-bit binding digest per step, with the
+-        // sumcheck alpha/beta pair derived by domain-separated SHAKE256 roles.
+-        let (_, ab) = transcript.fs_step_expand(b"gkr_alpha_beta", &[&b"alpha"[..], &b"beta"[..]]);
+-        self.state.alpha = ab[0];
+-        self.state.beta = ab[1];
++        let output_values = &self.circuit_values[depth - 1][..output_layer.gates.len()];
++        (self.state.r_0, self.state.r_1) =
++            transcript.gkr_output_points(&statement_hash, output_values, output_layer.bit_length);
++        (self.state.alpha, self.state.beta) = transcript.gkr_combiners();
+ 
+         // Compute initial claim: alpha * V_L(r_0) + beta * V_L(r_1)
+         // where V_L is the MLE of output layer values
+-        let output_values = &self.circuit_values[depth - 1];
+-        let v_r0 = Self::evaluate_mle(output_values, &r_0);
+-        let v_r1 = Self::evaluate_mle(output_values, &r_1);
++        let v_r0 = Self::evaluate_mle(output_values, &self.state.r_0);
++        let v_r1 = Self::evaluate_mle(output_values, &self.state.r_1);
+         let initial_claim = self.state.alpha * v_r0 + self.state.beta * v_r1;
+ 
+         #[cfg(debug_assertions)]
+@@ -158,10 +207,10 @@ impl GKRProver {
+             layer_proofs.push(layer_proof);
+         }
+ 
+-        // Final evaluation at input layer
+-        let input_eval = self.evaluate_input_layer(&self.state.r_0);
++        let input_eval = layer_proofs[depth - 2].v_u;
+ 
+         Ok(GKRProof {
++            protocol: GkrTranscriptV3,
+             initial_claim,
+             layer_proofs,
+             input_eval,
+@@ -224,6 +273,7 @@ impl GKRProver {
+         // Use r_u collected from sumcheck rounds (NOT from challenge_vector)
+         let v_u = self.compute_v_u(&r_u);
+         self.state.v_u = v_u;
++        transcript.gkr_bind_u(&v_u);
+ 
+         // Initialize phase 2
+         self.init_phase2(&r_u)?;
+@@ -234,28 +284,15 @@ impl GKRProver {
+ 
+         // Use r_v collected from sumcheck rounds (NOT from challenge_vector)
+         let v_v = self.compute_v_v(&r_v);
++        transcript.gkr_bind_v(&v_v);
+ 
+         // Update state for next layer
+         self.state.r_0 = r_u;
+         self.state.r_1 = r_v;
+ 
+-        // Get new alpha/beta for next layer
+-        // Production FS grammar: one 512-bit binding digest per step, with the
+-        // sumcheck alpha/beta pair derived by domain-separated SHAKE256 roles.
+-        let (_, ab) = transcript.fs_step_expand(b"gkr_alpha_beta", &[&b"alpha"[..], &b"beta"[..]]);
+-        self.state.alpha = ab[0];
+-        self.state.beta = ab[1];
+-
+-        #[cfg(debug_assertions)]
+-        eprintln!(
+-            "Prover: after layer {}, new alpha={}, beta={}, v_u={}, v_v={}, next_claim={}",
+-            layer_id,
+-            self.state.alpha.real,
+-            self.state.beta.real,
+-            v_u.real,
+-            v_v.real,
+-            (self.state.alpha * v_u + self.state.beta * v_v).real
+-        );
++        if layer_id > 1 {
++            (self.state.alpha, self.state.beta) = transcript.gkr_combiners();
++        }
+ 
+         Ok(GKRLayerProof {
+             phase1_proof,
+@@ -418,16 +455,9 @@ impl GKRProver {
+                     self.state.add_mult_sum[u].b -= v_val * beta_sum;
+                 }
+                 GateType::Lookup => {
+-                    // Lookup gate: output = table[bits_to_index(wires[u..u+k-1])]
+-                    // For V-polynomial, the Lookup contributes a multilinear form
+-                    // in the k input wires. We decompose this across each input wire.
+-                    // Each input wire j contributes table[extracted_bit] * eq * coeff.
+-                    let k = gate.v;
+-                    let idx = gate.u;
+-                    for bit_offset in 0..k {
+-                        let wire = idx + bit_offset;
+-                        self.state.add_mult_sum[wire].b += beta_sum;
+-                    }
++                    return Err(DeVirgoError::ProofError(
++                        "no GKR predicate for table lookup gates".into(),
++                    ));
+                 }
+                 _ => {}
+             }
+@@ -699,16 +729,6 @@ impl GKRProver {
+                         * self.state.beta_u_shalf[u >> first_u_half];
+                     self.state.add_mult_sum[v].b += beta_g * beta_u * (FieldElement::one() - v_u);
+                 }
+-                GateType::Lookup => {
+-                    let k = gate.v;
+-                    let idx = gate.u;
+-                    for bit_offset in 0..k {
+-                        let wire = idx + bit_offset;
+-                        let beta_wire = self.state.beta_u_fhalf[wire & mask_u_fhalf]
+-                            * self.state.beta_u_shalf[wire >> first_u_half];
+-                        self.state.add_v_array[0].b += beta_g * beta_wire * v_u;
+-                    }
+-                }
+                 _ => {}
+             }
+         }
+@@ -821,14 +841,6 @@ impl GKRProver {
+         let prev_values = &self.circuit_values[self.state.layer_id - 1];
+         Self::evaluate_mle(prev_values, r_v)
+     }
+-
+-    fn evaluate_input_layer(&self, r: &[FieldElement]) -> FieldElement {
+-        if self.circuit_values.is_empty() {
+-            return FieldElement::zero();
+-        }
+-        let input_values = &self.circuit_values[0];
+-        Self::evaluate_mle(input_values, r)
+-    }
+ }
+ 
+ impl Default for ProverState {
+@@ -885,7 +897,7 @@ impl GKRVerifier {
+         let max_bit_length = circuit
+             .layers
+             .iter()
+-            .map(|l| (l.gates.len() as f64).log2().ceil() as usize)
++            .map(|l| l.gates.len().next_power_of_two().ilog2() as usize)
+             .max()
+             .unwrap_or(0);
+ 
+@@ -908,7 +920,7 @@ impl GKRVerifier {
+     /// Public GKR verification entry point.
+     ///
+     /// This verifier currently supports the gate subset enforced by
+-    /// [`Self::ensure_public_verifier_support`] and a scalar output claim.
++    /// [`Self::validate_statement`] and a scalar output claim.
+     pub fn verify(
+         &mut self,
+         proof: &GKRProof,
+@@ -922,7 +934,7 @@ impl GKRVerifier {
+     /// Public GKR verification entry point for a full output layer.
+     ///
+     /// This verifier supports the same gate subset enforced by
+-    /// [`Self::ensure_public_verifier_support`], including multi-output output
++    /// [`Self::validate_statement`], including multi-output output
+     /// layers whose MLE claim is derived from the supplied output values.
+     pub fn verify_with_output_values(
+         &mut self,
+@@ -931,7 +943,10 @@ impl GKRVerifier {
+         output_values: &[FieldElement],
+         transcript: &mut Transcript,
+     ) -> Result<bool> {
+-        self.ensure_public_verifier_support()?;
++        Self::validate_statement(&self.circuit, inputs)?;
++        if proof.field_elements().chain(output_values).any(|v| !Self::canonical(v)) {
++            return Err(DeVirgoError::InvalidInput("noncanonical GKR field component".into()));
++        }
+         self.verify_transcript_reduction(proof, inputs, output_values, transcript)?;
+         Ok(true)
+     }
+@@ -1106,10 +1121,6 @@ impl GKRVerifier {
+         transcript: &mut Transcript,
+     ) -> Result<()> {
+         let depth = self.circuit.total_depth;
+-        if depth == 0 {
+-            return Ok(());
+-        }
+-
+         if proof.layer_proofs.len() != depth.saturating_sub(1) {
+             return Err(DeVirgoError::VerificationError(format!(
+                 "layer proof count mismatch: expected {}, got {}",
+@@ -1118,24 +1129,6 @@ impl GKRVerifier {
+             )));
+         }
+ 
+-        // Initialize alpha and beta for combining claims
+-        let mut alpha;
+-        let mut beta;
+-
+-        // Generate initial random points for output layer (MUST match prover's transcript protocol)
+-        let output_bit_len = self.bit_length(depth - 1);
+-        // Use challenge_vector with same labels as prover
+-        let mut r_0 = transcript.challenge_vector(b"gkr_init_r0", output_bit_len);
+-        let mut r_1 = transcript.challenge_vector(b"gkr_init_r1", output_bit_len);
+-        let (_, ab) = transcript.fs_step_expand(b"gkr_alpha_beta", &[&b"alpha"[..], &b"beta"[..]]);
+-        alpha = ab[0];
+-        beta = ab[1];
+-
+-        let mut one_minus_r_0: Vec<FieldElement> =
+-            r_0.iter().map(|r| FieldElement::one() - *r).collect();
+-        let mut one_minus_r_1: Vec<FieldElement> =
+-            r_1.iter().map(|r| FieldElement::one() - *r).collect();
+-
+         let output_layer = self.circuit.layers.last().ok_or_else(|| {
+             DeVirgoError::VerificationError("circuit has no output layer".to_string())
+         })?;
+@@ -1147,6 +1140,11 @@ impl GKRVerifier {
+             )));
+         }
+ 
++        let statement_hash = crate::proof_format::compute_statement_hash(&self.circuit, inputs)?;
++        let (mut r_0, mut r_1) =
++            transcript.gkr_output_points(&statement_hash, output_values, output_layer.bit_length);
++        let (mut alpha, mut beta) = transcript.gkr_combiners();
++
+         let expected_initial_claim = alpha * GKRProver::evaluate_mle(output_values, &r_0)
+             + beta * GKRProver::evaluate_mle(output_values, &r_1);
+         if proof.initial_claim != expected_initial_claim {
+@@ -1177,8 +1175,18 @@ impl GKRVerifier {
+                 "phase 1",
+             )?;
+ 
+-            let one_minus_r_u: Vec<FieldElement> =
+-                r_u.iter().map(|r| FieldElement::one() - *r).collect();
++            Self::fill_basis(
++                &r_u, FieldElement::one(), &mut self.beta_u_first_half, &mut self.beta_u_second_half,
++            );
++            if layer_idx == 1 {
++                let expected = self.input_opening(
++                    inputs, &self.beta_u_first_half, &self.beta_u_second_half,
++                );
++                if layer_proof.v_u != expected || proof.input_eval != expected {
++                    return Err(DeVirgoError::InvalidInputOpening("u"));
++                }
++            }
++            transcript.gkr_bind_u(&layer_proof.v_u);
+             let (r_v, phase2_final_claim) = self.verify_sumcheck_phase(
+                 &layer_proof.phase2_proof,
+                 phase1_final_claim,
+@@ -1191,27 +1199,27 @@ impl GKRVerifier {
+                 layer_idx,
+                 "phase 2",
+             )?;
++            transcript.gkr_bind_v(&layer_proof.v_v);
+ 
+-            let one_minus_r_v: Vec<FieldElement> =
+-                r_v.iter().map(|r| FieldElement::one() - *r).collect();
+-
+-            // Initialize beta tables and verify predicates
+-            self.beta_init(
+-                layer_idx,
+-                alpha,
+-                beta,
+-                &r_0,
+-                &r_1,
+-                &r_u,
+-                &r_v,
+-                &one_minus_r_0,
+-                &one_minus_r_1,
+-                &one_minus_r_u,
+-                &one_minus_r_v,
++            Self::fill_basis(
++                &r_v, FieldElement::one(), &mut self.beta_v_first_half, &mut self.beta_v_second_half,
++            );
++            if layer_idx == 1 {
++                let expected = self.input_opening(
++                    inputs, &self.beta_v_first_half, &self.beta_v_second_half,
++                );
++                if layer_proof.v_v != expected {
++                    return Err(DeVirgoError::InvalidInputOpening("v"));
++                }
++            }
++            Self::fill_basis(
++                &r_0, alpha, &mut self.beta_g_r0_first_half, &mut self.beta_g_r0_second_half,
++            );
++            Self::fill_basis(
++                &r_1, beta, &mut self.beta_g_r1_first_half, &mut self.beta_g_r1_second_half,
+             );
+ 
+-            let predicates =
+-                self.compute_predicates(layer_idx, &r_0, &r_1, &r_u, &r_v, alpha, beta);
++            let predicates = self.compute_predicates(layer_idx);
+ 
+             let v_u = layer_proof.v_u;
+             let v_v = layer_proof.v_v;
+@@ -1245,34 +1253,14 @@ impl GKRVerifier {
+                 )));
+             }
+ 
+-            // Generate new alpha/beta for next layer (same FS grammar as prover)
+-            let (_, ab) =
+-                transcript.fs_step_expand(b"gkr_alpha_beta", &[&b"alpha"[..], &b"beta"[..]]);
+-            alpha = ab[0];
+-            beta = ab[1];
+-
+-            // Update claim for next layer
+-            if layer_idx != 1 {
++            if layer_idx > 1 {
++                (alpha, beta) = transcript.gkr_combiners();
+                 alpha_beta_sum = alpha * v_u + beta * v_v;
+-                #[cfg(debug_assertions)]
+-                eprintln!(
+-                    "Verifier: after layer {}, new alpha={}, beta={}, v_u={}, v_v={}, next_claim={}",
+-                    layer_idx,
+-                    alpha.real,
+-                    beta.real,
+-                    v_u.real,
+-                    v_v.real,
+-                    alpha_beta_sum.real
+-                );
+-            } else {
+-                alpha_beta_sum = v_u;
+             }
+ 
+             // Move to next layer
+             r_0 = r_u;
+             r_1 = r_v;
+-            one_minus_r_0 = one_minus_r_u;
+-            one_minus_r_1 = one_minus_r_v;
+         }
+ 
+         if proof.final_r != r_0 {
+@@ -1281,21 +1269,6 @@ impl GKRVerifier {
+             ));
+         }
+ 
+-        let input_claim = self.evaluate_input(&r_0, &one_minus_r_0, inputs);
+-        if proof.input_eval != input_claim {
+-            return Err(DeVirgoError::VerificationError(format!(
+-                "input evaluation mismatch: expected {}, got {}",
+-                input_claim.real, proof.input_eval.real
+-            )));
+-        }
+-
+-        if alpha_beta_sum != input_claim {
+-            return Err(DeVirgoError::VerificationError(format!(
+-                "final input claim mismatch: expected {}, got {}",
+-                input_claim.real, alpha_beta_sum.real
+-            )));
+-        }
+-
+         Ok(())
+     }
+ 
+@@ -1334,18 +1307,15 @@ impl GKRVerifier {
+         let mut final_point = Vec::with_capacity(proof.round_proofs.len());
+ 
+         for (round, round_proof) in proof.round_proofs.iter().enumerate() {
+-            if round_proof.poly_evals.len() < 2 {
++            if round_proof.poly_evals.len() != 3 {
+                 return Err(DeVirgoError::VerificationError(format!(
+-                    "layer {} {} round {} polynomial is underspecified",
+-                    layer_idx, phase_name, round
++                    "layer {layer_idx} {phase_name} round {round} requires three quadratic evaluations"
+                 )));
+             }
+ 
+             transcript.append_field_element(eval0_label, &round_proof.poly_evals[0]);
+             transcript.append_field_element(eval1_label, &round_proof.poly_evals[1]);
+-            if round_proof.poly_evals.len() > 2 {
+-                transcript.append_field_element(eval2_label, &round_proof.poly_evals[2]);
+-            }
++            transcript.append_field_element(eval2_label, &round_proof.poly_evals[2]);
+ 
+             let sum = round_proof.poly_evals[0] + round_proof.poly_evals[1];
+             if sum != current_claim {
+@@ -1377,143 +1347,90 @@ impl GKRVerifier {
+         Ok((final_point, current_claim))
+     }
+ 
+-    fn ensure_public_verifier_support(&self) -> Result<()> {
+-        let output_layer = self.circuit.layers.last().ok_or_else(|| {
+-            DeVirgoError::VerificationError("circuit has no output layer".to_string())
+-        })?;
++    fn canonical(value: &FieldElement) -> bool {
++        let p = crate::constants::MERSENNE_61_PRIME;
++        value.real < p && value.img < p
++    }
+ 
+-        for (layer_idx, layer) in self.circuit.layers.iter().enumerate().skip(1) {
++    /// Check the actual arithmetic gate family and availability of explicit inputs.
++    /// Padded wires and input-layer `Dummy` wires are zero; referenced inputs are never optional.
++    pub fn validate_statement(circuit: &LayeredCircuit, inputs: &[FieldElement]) -> Result<()> {
++        if circuit.layers.len() < 2 || circuit.total_depth != circuit.layers.len() {
++            return Err(DeVirgoError::VerificationError(
++                "GKR requires an input layer and at least one transition".into(),
++            ));
++        }
++        if !inputs.iter().all(Self::canonical) {
++            return Err(DeVirgoError::InvalidInput("noncanonical GKR input component".into()));
++        }
++        let mut prev_size = 0;
++        for (layer_idx, layer) in circuit.layers.iter().enumerate() {
++            let size = layer.gates.len().next_power_of_two();
++            if layer.gates.is_empty() || layer.bit_length != size.ilog2() as usize {
++                return Err(DeVirgoError::VerificationError(format!(
++                    "invalid width for layer {layer_idx}"
++                )));
++            }
+             for gate in &layer.gates {
+-                match gate.gate_type {
+-                    GateType::Add
+-                    | GateType::Mul
+-                    | GateType::Minus
+-                    | GateType::Xor
+-                    | GateType::Naab => {}
+-                    GateType::Not | GateType::Relay | GateType::DirectRelay => {}
+-                    GateType::Sum | GateType::Lookup => {}
+-                    GateType::Input | GateType::Dummy => {
++                if layer_idx == 0 {
++                    match gate.gate_type {
++                        GateType::Input if gate.u >= inputs.len() => {
++                            return Err(DeVirgoError::InvalidInput(format!(
++                                "missing explicit input at index {}", gate.u
++                            )));
++                        }
++                        GateType::Input | GateType::Dummy => (),
++                        _ => return Err(DeVirgoError::VerificationError(
++                            "non-input gate in input layer".into(),
++                        )),
++                    }
++                    continue;
++                }
++                let valid = match gate.gate_type {
++                    GateType::Add | GateType::Mul | GateType::Minus | GateType::Xor | GateType::Naab => {
++                        gate.u < prev_size && gate.v < prev_size
++                    }
++                    GateType::Not | GateType::Relay | GateType::DirectRelay => gate.u < prev_size,
++                    GateType::Sum => gate.u <= gate.v && gate.v <= prev_size,
++                    GateType::Input | GateType::Dummy | GateType::Lookup => {
+                         return Err(DeVirgoError::VerificationError(format!(
+-                            "invalid gate type {:?} in non-input layer {}",
+-                            gate.gate_type, layer_idx
++                            "invalid gate type {:?} in non-input layer {layer_idx}", gate.gate_type
+                         )));
+                     }
++                };
++                if !valid {
++                    return Err(DeVirgoError::VerificationError(format!(
++                        "invalid wire index in layer {layer_idx}"
++                    )));
+                 }
+             }
++            prev_size = size;
+         }
+-
+         Ok(())
+     }
+ 
+-    /// Initialize beta tables (following Virgo's beta_init)
+-    fn beta_init(
+-        &mut self,
+-        depth: usize,
+-        alpha: FieldElement,
+-        beta: FieldElement,
+-        r_0: &[FieldElement],
+-        r_1: &[FieldElement],
+-        r_u: &[FieldElement],
+-        r_v: &[FieldElement],
+-        one_minus_r_0: &[FieldElement],
+-        one_minus_r_1: &[FieldElement],
+-        one_minus_r_u: &[FieldElement],
+-        one_minus_r_v: &[FieldElement],
++    /// Factored LSB-first Boolean basis. One table carries the claim coefficient.
++    fn fill_basis(
++        point: &[FieldElement],
++        weight: FieldElement,
++        first: &mut [FieldElement],
++        second: &mut [FieldElement],
+     ) {
+-        let g_bit_len = self.bit_length(depth);
+-        let uv_bit_len = if depth > 0 {
+-            self.bit_length(depth - 1)
+-        } else {
+-            0
+-        };
+-
+-        let first_half_g = g_bit_len / 2;
+-        let second_half_g = g_bit_len - first_half_g;
+-        let first_half_uv = uv_bit_len / 2;
+-        let second_half_uv = uv_bit_len - first_half_uv;
+-
+-        // Initialize g tables
+-        self.beta_g_r0_first_half[0] = alpha;
+-        self.beta_g_r1_first_half[0] = beta;
+-        self.beta_g_r0_second_half[0] = FieldElement::one();
+-        self.beta_g_r1_second_half[0] = FieldElement::one();
+-
+-        for i in 0..first_half_g {
+-            if i >= r_0.len() {
+-                break;
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_g_r0_first_half[j | (1 << i)] = self.beta_g_r0_first_half[j] * r_0[i];
+-                self.beta_g_r1_first_half[j | (1 << i)] = self.beta_g_r1_first_half[j] * r_1[i];
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_g_r0_first_half[j] *= one_minus_r_0[i];
+-                self.beta_g_r1_first_half[j] *= one_minus_r_1[i];
+-            }
+-        }
+-
+-        for i in 0..second_half_g {
+-            let idx = i + first_half_g;
+-            if idx >= r_0.len() {
+-                break;
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_g_r0_second_half[j | (1 << i)] = self.beta_g_r0_second_half[j] * r_0[idx];
+-                self.beta_g_r1_second_half[j | (1 << i)] = self.beta_g_r1_second_half[j] * r_1[idx];
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_g_r0_second_half[j] *= one_minus_r_0[idx];
+-                self.beta_g_r1_second_half[j] *= one_minus_r_1[idx];
+-            }
+-        }
+-
+-        // Initialize u/v tables
+-        self.beta_u_first_half[0] = FieldElement::one();
+-        self.beta_v_first_half[0] = FieldElement::one();
+-        self.beta_u_second_half[0] = FieldElement::one();
+-        self.beta_v_second_half[0] = FieldElement::one();
+-
+-        for i in 0..first_half_uv {
+-            if i >= r_u.len() {
+-                break;
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_u_first_half[j | (1 << i)] = self.beta_u_first_half[j] * r_u[i];
+-                self.beta_v_first_half[j | (1 << i)] = self.beta_v_first_half[j] * r_v[i];
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_u_first_half[j] *= one_minus_r_u[i];
+-                self.beta_v_first_half[j] *= one_minus_r_v[i];
+-            }
+-        }
+-
+-        for i in 0..second_half_uv {
+-            let idx = i + first_half_uv;
+-            if idx >= r_u.len() {
+-                break;
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_u_second_half[j | (1 << i)] = self.beta_u_second_half[j] * r_u[idx];
+-                self.beta_v_second_half[j | (1 << i)] = self.beta_v_second_half[j] * r_v[idx];
+-            }
+-            for j in 0..(1 << i) {
+-                self.beta_u_second_half[j] *= one_minus_r_u[idx];
+-                self.beta_v_second_half[j] *= one_minus_r_v[idx];
++        let (lo, hi) = point.split_at(point.len() / 2);
++        for (coords, table, initial) in [(lo, first, weight), (hi, second, FieldElement::one())] {
++            table[0] = initial;
++            for (bit, &r) in coords.iter().enumerate() {
++                let (zero, one) = table.split_at_mut(1 << bit);
++                for (z, o) in zero.iter_mut().zip(one) {
++                    *o = *z * r;
++                    *z -= *o;
++                }
+             }
+         }
+     }
+ 
+     /// Compute predicate values for each gate type
+-    fn compute_predicates(
+-        &self,
+-        depth: usize,
+-        r_0: &[FieldElement],
+-        r_1: &[FieldElement],
+-        r_u: &[FieldElement],
+-        r_v: &[FieldElement],
+-        alpha: FieldElement,
+-        beta: FieldElement,
+-    ) -> PredicateValues {
++    fn compute_predicates(&self, depth: usize) -> PredicateValues {
+         let layer = &self.circuit.layers[depth];
+         let g_bit_len = self.bit_length(depth);
+         let uv_bit_len = if depth > 0 {
+@@ -1630,25 +1547,23 @@ impl GKRVerifier {
+         predicates
+     }
+ 
+-    /// Evaluate input polynomial at a random point
+-    fn evaluate_input(
++    /// Domain padding and constant-zero input wires do not contribute to the opening.
++    fn input_opening(
+         &self,
+-        r_0: &[FieldElement],
+-        one_minus_r_0: &[FieldElement],
+         inputs: &[FieldElement],
++        first: &[FieldElement],
++        second: &[FieldElement],
+     ) -> FieldElement {
+-        let mut output = inputs.to_vec();
+-        let mut size = output.len();
+-
+-        for i in 0..r_0.len() {
+-            let half = size / 2;
+-            for j in 0..half {
+-                output[j] = output[j * 2] * one_minus_r_0[i] + output[j * 2 + 1] * r_0[i];
++        let layer = &self.circuit.layers[0];
++        let bits = layer.bit_length / 2;
++        let mask = (1 << bits) - 1;
++        let mut value = FieldElement::zero();
++        for (i, gate) in layer.gates.iter().enumerate() {
++            if gate.gate_type == GateType::Input {
++                value += inputs[gate.u] * first[i & mask] * second[i >> bits];
+             }
+-            size = half;
+         }
+-
+-        output[0]
++        value
+     }
+ 
+     /// Get bit length for a layer
+@@ -1700,4 +1615,43 @@ mod tests {
+         // (1+2) * (3+4) = 3 * 7 = 21
+         assert_eq!(output[0].real, 21);
+     }
++
++    #[test]
++    fn explicit_input_openings_follow_wire_indices_and_padding() {
++        // Five wires (three implicit zeros), one explicit constant, two distinct inputs.
++        let mut builder = CircuitBuilder::new();
++        builder.add_layer(vec![
++            Gate::input(1), Gate::input(0), Gate::input(1),
++            Gate::new(GateType::Dummy, 0, 0), Gate::input(0),
++        ]);
++        builder.add_layer(vec![Gate::add(0, 1), Gate::mul(1, 2), Gate::add(3, 4)]);
++        builder.add_layer(vec![Gate::new(GateType::Sum, 0, 3)]);
++        let circuit = builder.build();
++        let inputs = [FieldElement::new(2), FieldElement::new(5)];
++        let output = FieldElement::new(19);
++        let mut prover = GKRProver::new(circuit.clone());
++        assert_eq!(prover.evaluate(&inputs).unwrap(), [output]);
++        let transcript = || Transcript::new(b"explicit-inputs");
++        let mut proof = prover.prove(&mut transcript()).unwrap();
++        let mut verifier = GKRVerifier::new(circuit);
++        assert!(verifier
++            .verify(&proof, &inputs, output, &mut transcript())
++            .unwrap());
++        assert!(matches!(
++            verifier.verify(&proof, &inputs[..1], output, &mut transcript()),
++            Err(DeVirgoError::InvalidInput(_))
++        ));
++        let last = proof.layer_proofs.len() - 1;
++        proof.layer_proofs[last].v_u += FieldElement::one();
++        assert!(matches!(
++            verifier.verify(&proof, &inputs, output, &mut transcript()),
++            Err(DeVirgoError::InvalidInputOpening("u"))
++        ));
++        proof.layer_proofs[last].v_u -= FieldElement::one();
++        proof.layer_proofs[last].v_v += FieldElement::one();
++        assert!(matches!(
++            verifier.verify(&proof, &inputs, output, &mut transcript()),
++            Err(DeVirgoError::InvalidInputOpening("v"))
++        ));
++    }
+ }
+diff --git a/crates/devirgo/src/hash.rs b/crates/devirgo/src/hash.rs
+index 17ba30f..878eba9 100644
+--- a/crates/devirgo/src/hash.rs
++++ b/crates/devirgo/src/hash.rs
+@@ -269,52 +269,66 @@ impl Transcript {
+         }
+     }
+ 
+-    /// Production Fiat-Shamir step (paper grammar): derive a 512-bit binding
+-    /// digest for one accumulator step and expand domain-separated
+-    /// sub-challenges from it via SHAKE256.
+-    ///
+-    /// The binding input is the label + a fresh Poseidon squeeze of the current
+-    /// state (so the digest is bound to everything absorbed so far), hashed
+-    /// with SHA3-512. Sub-challenges are squeezed from SHAKE256 with a
+-    /// role-separated domain prefix "<label>", giving each sub-challenge its
+-    /// own stream as required by the prefix-free grammar.
+-    pub fn fs_step_expand(
++    /// Bind the protocol, statement and real (unpadded) public outputs before drawing points.
++    pub fn gkr_output_points(
+         &mut self,
+-        step_label: &[u8],
+-        sub_labels: &[&[u8]],
+-    ) -> ([u8; 64], Vec<FieldElement>) {
+-        use sha3::Digest;
+-        // One quantum-oracle-query-equivalent binding input per step.
+-        let anchor = self.inner.challenge(step_label);
+-        let mut h = sha3::Sha3_512::new();
+-        h.update(b"LatticeBridge-FS-v1");
+-        h.update(step_label);
+-        h.update(anchor.real_part().to_be_bytes());
+-        let binding: [u8; 64] = h.finalize().into();
+-
+-        // Domain-separated SHAKE256 expansion per sub-challenge role.
+-        // Production challenge space: 5 Mersenne-61 elements = 305 bits >= the
+-        // manuscript's 2^256 minimum per role.
+-        const WORDS_PER_ROLE: usize = 5;
+-        let mut out = Vec::with_capacity(sub_labels.len() * WORDS_PER_ROLE);
+-        for lbl in sub_labels {
++        statement_hash: &[u8; 32],
++        outputs: &[FieldElement],
++        bits: usize,
++    ) -> (Vec<FieldElement>, Vec<FieldElement>) {
++        self.append_message(b"gkr_protocol", &crate::gkr::GkrTranscriptV3::TAG);
++        self.append_message(b"gkr_statement", statement_hash);
++        self.append_field_elements(b"gkr_outputs", outputs);
++        let r_0 = self.challenge_vector(b"gkr_init_r0", bits);
++        let r_1 = self.challenge_vector(b"gkr_init_r1", bits);
++        (r_0, r_1)
++    }
++
++    /// Bind the first opening before any phase-two polynomial or challenge.
++    pub fn gkr_bind_u(&mut self, value: &FieldElement) {
++        self.append_field_element(b"gkr_v_u", value);
++    }
++
++    /// Bind the second opening before combining the two claims.
++    pub fn gkr_bind_v(&mut self, value: &FieldElement) {
++        self.append_field_element(b"gkr_v_v", value);
++    }
++
++    /// Derive two base-field scalars from distinct SHAKE roles at the same interaction step.
++    /// Their common Poseidon anchor is a prototype challenge, not a P128 binding digest.
++    pub fn gkr_combiners(&mut self) -> (FieldElement, FieldElement) {
++        let [alpha, beta] = self.fs_step_expand(b"gkr_alpha_beta", [b"alpha", b"beta"]);
++        (alpha, beta)
++    }
++
++    fn fs_step_expand<const N: usize>(
++        &mut self,
++        step: &[u8],
++        roles: [&[u8]; N],
++    ) -> [FieldElement; N] {
++        let anchor = self.challenge(step);
++        let mut hash = sha3::Sha3_512::new();
++        hash.update(crate::gkr::GkrTranscriptV3::TAG);
++        hash.update(step);
++        hash.update(anchor.real.to_be_bytes());
++        hash.update(anchor.img.to_be_bytes());
++        let binding: [u8; 64] = hash.finalize().into();
++        roles.map(|role| {
++            use sha3::digest::{ExtendableOutput, Update, XofReader};
+             let mut xof = sha3::Shake256::default();
+-            use sha3::digest::ExtendableOutput;
+-            use sha3::digest::Update;
+             xof.update(b"LBFS|");
+-            xof.update(lbl);
++            xof.update(role);
+             xof.update(&binding);
+-            let mut buf = [0u8; 8 * WORDS_PER_ROLE];
+-            xof.finalize_xof_into(&mut buf);
+-            for w in 0..WORDS_PER_ROLE {
+-                let mut word_bytes = [0u8; 8];
+-                word_bytes.copy_from_slice(&buf[w * 8..(w + 1) * 8]);
+-                out.push(FieldElement::new(
+-                    u64::from_be_bytes(word_bytes) & crate::constants::MERSENNE_61_PRIME,
+-                ));
++            let mut stream = xof.finalize_xof();
++            loop {
++                let mut bytes = [0; 8];
++                stream.read(&mut bytes);
++                let word = u64::from_be_bytes(bytes) & crate::constants::MERSENNE_61_PRIME;
++                if word != crate::constants::MERSENNE_61_PRIME {
++                    break FieldElement::new(word);
++                }
+             }
+-        }
+-        (binding, out)
++        })
+     }
+ }
+ 
+@@ -441,53 +455,48 @@ mod fs_step_tests {
+     use super::*;
+ 
+     #[test]
+-    fn fs_step_digest_is_512bit_and_deterministic() {
+-        let mut t1 = Transcript::new(b"dom");
+-        let mut t2 = Transcript::new(b"dom");
+-        let (d1, c1) = t1.fs_step_expand(b"step", &[&b"alpha"[..], &b"beta"[..]]);
+-        let (d2, c2) = t2.fs_step_expand(b"step", &[&b"alpha"[..], &b"beta"[..]]);
+-        assert_eq!(d1, d2, "same state + label must give same binding digest");
+-        assert_eq!(c1, c2);
+-        assert_eq!(d1.len(), 64, "binding digest must be 512 bits");
+-        assert_eq!(c1.len(), 10, "two roles x five field elements (305-bit space)");
++    fn prototype_combiners_use_separate_roles() {
++        let transcript = Transcript::new(b"application");
++        let [alpha] = transcript.clone().fs_step_expand(b"gkr_alpha_beta", [b"alpha"]);
++        let [beta] = transcript.clone().fs_step_expand(b"gkr_alpha_beta", [b"beta"]);
++        assert_ne!(alpha, beta);
++        assert_eq!(transcript.clone().gkr_combiners(), (alpha, beta));
+     }
+ 
+     #[test]
+-    fn fs_step_binding_changes_with_absorbed_state() {
+-        let mut a = Transcript::new(b"dom");
+-        let mut b = Transcript::new(b"dom");
+-        a.append_message(b"x", &[1u8]);
+-        let (da, _) = a.fs_step_expand(b"step", &[]);
+-        let (db, _) = b.fs_step_expand(b"step", &[]);
+-        assert_ne!(da, db, "digest must bind to absorbed transcript content");
++    fn prototype_output_points_bind_statement_and_claim() {
++        let points = |statement: u8, claim: u64| {
++            Transcript::new(b"app").gkr_output_points(&[statement; 32], &[FieldElement::new(claim)], 2)
++        };
++        let original = points(1, 7);
++        assert_ne!(original, points(2, 7));
++        assert_ne!(original, points(1, 8));
+     }
+ 
+     #[test]
+-    fn fs_step_sub_challenges_are_domain_separated() {
+-        // Within one step: different roles must derive independent element groups.
+-        let mut t = Transcript::new(b"dom");
+-        let (_, c) = t.fs_step_expand(b"step", &[&b"role_a"[..], &b"role_b"[..]]);
+-        assert_ne!(c[0], c[2], "role_a lead != role_b lead");
+-        assert_ne!(c[1], c[3]);
+-        // Identical steps on identical transcripts reproduce identical role streams.
+-        let mut t1 = Transcript::new(b"dom");
+-        let mut t2 = Transcript::new(b"dom");
+-        let (_, a) = t1.fs_step_expand(b"step", &[&b"role_a"[..]]);
+-        let (_, b) = t2.fs_step_expand(b"step", &[&b"role_a"[..]]);
+-        assert_eq!(a, b, "same label + same absorbed state -> same role stream");
+-    }
+-
+-    #[test]
+-    fn fs_step_elements_are_reduced_mod_p() {
+-        let mut t = Transcript::new(b"dom");
+-        let mut seen_large = false;
+-        for i in 0..64u8 {
+-            let (_, c) = t.fs_step_expand(&[i], &[&b"a"[..]]);
+-            for e in &c {
+-                assert!((e.real_part() as u128) < crate::constants::MERSENNE_61_PRIME as u128);
+-                if e.real_part() > (1u64 << 60) { seen_large = true; }
+-            }
++    fn prototype_challenges_follow_opening_messages() {
++        let start = || {
++            let mut t = Transcript::new(b"application");
++            let _ = t.gkr_output_points(&[0; 32], &[FieldElement::new(1)], 1);
++            t
++        };
++        let after_u = |u| {
++            let mut t = start();
++            t.gkr_bind_u(&FieldElement::new(u));
++            let r_v = t.challenge(b"p2_r");
++            (t, r_v)
++        };
++        let combiners = |u, v| {
++            let (mut t, _) = after_u(u);
++            t.gkr_bind_v(&FieldElement::new(v));
++            t.gkr_combiners()
++        };
++        assert_ne!(after_u(1).1, after_u(2).1);
++        let (alpha, beta) = combiners(1, 2);
++        for (u, v) in [(1, 3), (3, 2), (2, 1)] {
++            let (other_alpha, other_beta) = combiners(u, v);
++            assert_ne!(alpha, other_alpha);
++            assert_ne!(beta, other_beta);
+         }
+-        assert!(seen_large, "expansion should reach the high end of the field range");
+     }
+ }
+diff --git a/crates/devirgo/src/lib.rs b/crates/devirgo/src/lib.rs
+index 27c699f..007eba5 100644
+--- a/crates/devirgo/src/lib.rs
++++ b/crates/devirgo/src/lib.rs
+@@ -62,6 +62,7 @@ pub mod poly_commit;
+ pub mod polynomial;
+ pub mod poseidon;
+ pub mod proof_format;
++pub mod research_fri;
+ pub mod sumcheck;
+ pub mod vpd;
+ 
+diff --git a/crates/devirgo/src/proof_format.rs b/crates/devirgo/src/proof_format.rs
+index dbd7a1e..acec71f 100644
+--- a/crates/devirgo/src/proof_format.rs
++++ b/crates/devirgo/src/proof_format.rs
+@@ -10,16 +10,34 @@ use crate::{
+     gkr::GKRProof,
+ };
+ 
+-/// Current version of the serialized GKR proof envelope.
+-pub const GKR_PROOF_FORMAT_VERSION: u32 = 2;
++/// V3 binds both layer openings and derives one scalar per combiner role.
++pub const GKR_PROOF_FORMAT_VERSION: u32 = 3;
+ 
+-/// Default transcript domain for versioned Layer 1 proof bundles.
++/// Default application domain. Every application also absorbs the mandatory GKR protocol tag.
+ pub const DEFAULT_GKR_TRANSCRIPT_DOMAIN: &[u8] = b"gkr_proof";
+ 
++fn ensure_version(version: u32) -> Result<()> {
++    if version != GKR_PROOF_FORMAT_VERSION {
++        return Err(DeVirgoError::SerializationError(format!(
++            "unsupported GKR proof bundle version {version}, expected {GKR_PROOF_FORMAT_VERSION}"
++        )));
++    }
++    Ok(())
++}
++
++fn deserialize_version<'de, D: serde::Deserializer<'de>>(
++    d: D,
++) -> std::result::Result<u32, D::Error> {
++    let version = u32::deserialize(d)?;
++    ensure_version(version).map_err(serde::de::Error::custom)?;
++    Ok(version)
++}
++
+ /// Versioned GKR proof envelope bound to a concrete statement.
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub struct GKRProofBundle {
+     /// Format version for strict decoding.
++    #[serde(deserialize_with = "deserialize_version")]
+     pub version: u32,
+     /// Hash of the verified statement `(circuit, inputs)`.
+     pub statement_hash: [u8; 32],
+@@ -52,19 +70,13 @@ impl GKRProofBundle {
+ 
+     /// Serialize the proof bundle.
+     pub fn encode(&self) -> Result<Vec<u8>> {
++        ensure_version(self.version)?;
+         bincode::serialize(self).map_err(DeVirgoError::from)
+     }
+ 
+     /// Deserialize the proof bundle and reject unsupported versions.
+     pub fn decode(bytes: &[u8]) -> Result<Self> {
+-        let bundle: Self = bincode::deserialize(bytes).map_err(DeVirgoError::from)?;
+-        if bundle.version != GKR_PROOF_FORMAT_VERSION {
+-            return Err(DeVirgoError::SerializationError(format!(
+-                "unsupported GKR proof bundle version {}, expected {}",
+-                bundle.version, GKR_PROOF_FORMAT_VERSION
+-            )));
+-        }
+-        Ok(bundle)
++        bincode::deserialize(bytes).map_err(DeVirgoError::from)
+     }
+ 
+     /// Check that this bundle matches the supplied statement.
+@@ -83,6 +95,7 @@ impl GKRProofBundle {
+         inputs: &[FieldElement],
+         transcript_domain: &[u8],
+     ) -> Result<()> {
++        ensure_version(self.version)?;
+         let expected = compute_statement_hash(circuit, inputs)?;
+         if self.statement_hash != expected {
+             return Err(DeVirgoError::InvalidInput(
+@@ -110,13 +123,9 @@ pub fn compute_statement_hash(
+     circuit: &LayeredCircuit,
+     inputs: &[FieldElement],
+ ) -> Result<[u8; 32]> {
+-    let statement_bytes = bincode::serialize(&(circuit, inputs)).map_err(DeVirgoError::from)?;
+     let mut hasher = Sha3_256::new();
+-    hasher.update(statement_bytes);
+-    let digest = hasher.finalize();
+-    let mut hash = [0u8; 32];
+-    hash.copy_from_slice(&digest);
+-    Ok(hash)
++    bincode::serialize_into(&mut hasher, &(circuit, inputs))?;
++    Ok(hasher.finalize().into())
+ }
+ 
+ #[cfg(test)]
+@@ -172,6 +181,25 @@ mod tests {
+         assert!(error.to_string().contains("statement hash"));
+     }
+ 
++    #[test]
++    fn rejects_previous_prototype_epoch_before_reading_the_proof() {
++        // A v2 header alone suffices to identify the unsupported grammar.
++        let error = GKRProofBundle::decode(&2u32.to_le_bytes()).unwrap_err();
++        assert!(error
++            .to_string()
++            .contains("unsupported GKR proof bundle version 2"));
++        // Bare v2 proofs start with a canonical field element, not a protocol tag.
++        let raw = bincode::deserialize::<GKRProof>(&0u64.to_le_bytes()).unwrap_err();
++        assert!(raw.to_string().contains("unsupported prototype GKR transcript"));
++        let (circuit, inputs, proof) = create_test_statement();
++        let mut bundle = GKRProofBundle::new(proof, &circuit, &inputs).unwrap();
++        bundle.version = 2;
++        assert!(matches!(
++            bundle.verify_statement(&circuit, &inputs),
++            Err(DeVirgoError::SerializationError(_))
++        ));
++    }
++
+     #[test]
+     fn test_gkr_proof_bundle_rejects_transcript_domain_mismatch() {
+         let (circuit, inputs, proof) = create_test_statement();
+diff --git a/crates/devirgo/src/vpd.rs b/crates/devirgo/src/vpd.rs
+index 155b14e..2ba696b 100644
+--- a/crates/devirgo/src/vpd.rs
++++ b/crates/devirgo/src/vpd.rs
+@@ -1,18 +1,6 @@
+-//! VPD (Verifiable Polynomial Delegation) Implementation
+-//!
+-//! VPD is a commitment scheme for polynomials used in Virgo. It allows:
+-//! - Committing to a polynomial p(x)
+-//! - Proving evaluations p(r) at random points r
+-//! - Efficient verification using FRI
+-//!
+-//! This module follows the VPD scheme from the Virgo paper and
+-//! the implementation in vpd_prover.h / vpd_verifier.h.
+-//!
+-//! ## Protocol Overview
+-//!
+-//! 1. **Commit Phase**: Prover commits to polynomial using Merkle tree
+-//! 2. **Evaluation Phase**: Prover shows p(r) for verifier's r
+-//! 3. **Low-Degree Test**: FRI proves polynomial is low-degree
++//! Legacy Virgo-style codeword commitments. A Merkle path authenticates a leaf,
++//! not an arbitrary multilinear evaluation or inner product. Those opening
++//! operations fail closed until a complete reduction and proof format exist.
+ 
+ use crate::constants::{LOG_SLICE_NUMBER, RS_CODE_RATE};
+ use crate::error::{DeVirgoError, Result};
+@@ -58,7 +46,7 @@ pub struct FriQueryProofData {
+ 
+ /// VPD Prover
+ ///
+-/// Commits to polynomials and generates evaluation proofs.
++/// Commits to polynomial evaluations on an FFT domain.
+ pub struct VPDProver {
+     /// Polynomial coefficients
+     coefficients: Vec<FieldElement>,
+@@ -150,47 +138,13 @@ impl VPDProver {
+         Ok(())
+     }
+ 
+-    /// Generate evaluation proof for point r
++    /// No evaluation-opening format connects this commitment to a GKR claim.
+     pub fn prove_evaluation(
+         &self,
+-        r: &[FieldElement],
+-        transcript: &mut Transcript,
++        _point: &[FieldElement],
++        _transcript: &mut Transcript,
+     ) -> Result<VPDEvalProof> {
+-        // Evaluate polynomial at r
+-        let value = self.evaluate_polynomial(r);
+-
+-        // Generate Merkle proof
+-        // In practice, we'd query specific positions based on r
+-        let position = 0; // Simplified - would be computed from r
+-        let merkle_proof = self
+-            .merkle_tree
+-            .as_ref()
+-            .ok_or_else(|| DeVirgoError::InternalError("Not committed".into()))?
+-            .prove(position)?;
+-
+-        Ok(VPDEvalProof {
+-            value,
+-            merkle_proof,
+-            fri_proofs: Vec::new(),
+-        })
+-    }
+-
+-    /// Evaluate polynomial at a point using coefficients
+-    fn evaluate_polynomial(&self, point: &[FieldElement]) -> FieldElement {
+-        // For multilinear polynomials: evaluate using the multilinear extension
+-        // For univariate: use Horner's method
+-        let mut result = FieldElement::zero();
+-        let mut power = FieldElement::one();
+-
+-        // Assuming point is a single value for univariate case
+-        let x = point.first().copied().unwrap_or(FieldElement::one());
+-
+-        for coef in &self.coefficients {
+-            result += *coef * power;
+-            power *= x;
+-        }
+-
+-        result
++        Err(DeVirgoError::UnsupportedOpening("GKR terminal evaluation"))
+     }
+ 
+     /// Commit to private input array with masking (for zero-knowledge)
+@@ -205,115 +159,39 @@ impl VPDProver {
+     }
+ }
+ 
+-/// VPD Verifier
+-///
+-/// Verifies polynomial commitments and evaluation proofs.
+-pub struct VPDVerifier {
+-    /// Configuration
+-    security_bits: usize,
+-    /// Number of queries
+-    num_queries: usize,
+-}
++/// Decoder-side boundary for the legacy VPD proof format. A security parameter
++/// or query count does not make a committed opening verifiable.
++pub struct VPDVerifier;
+ 
+ impl VPDVerifier {
+-    /// Create a new VPD verifier
+-    pub fn new(security_bits: usize, num_queries: usize) -> Self {
+-        Self {
+-            security_bits,
+-            num_queries,
+-        }
++    pub fn new(_security_bits: usize, _num_queries: usize) -> Self {
++        Self
+     }
+ 
+-    /// Verify a VPD commitment and evaluation proof
++    /// Refuse the legacy evaluation format: it does not bind the requested point.
+     pub fn verify(
+         &self,
+-        commitment: &VPDCommitment,
+-        proof: &VPDEvalProof,
+-        point: &[FieldElement],
+-        transcript: &mut Transcript,
+-    ) -> Result<bool> {
+-        // Verify Merkle proof
+-        let leaf_hash = Sha3Hasher::hash_field_element(&proof.value);
+-        if !proof.merkle_proof.verify(leaf_hash) {
+-            return Err(DeVirgoError::VerificationError(
+-                "Merkle proof verification failed".into(),
+-            ));
+-        }
+-
+-        // Verify Merkle root matches commitment
+-        if proof.merkle_proof.root != commitment.merkle_root {
+-            return Err(DeVirgoError::VerificationError(
+-                "Merkle root mismatch".into(),
+-            ));
+-        }
+-
+-        // Verify FRI proofs (low-degree test)
+-        if let Some(ref fri_commitment) = commitment.fri_commitment {
+-            self.verify_fri_proofs(proof, fri_commitment, transcript)?;
+-        }
+-
+-        Ok(true)
+-    }
+-
+-    /// Verify FRI query proofs
+-    fn verify_fri_proofs(
+-        &self,
+-        proof: &VPDEvalProof,
+-        _fri_commitment: &FRICommitment,
++        _commitment: &VPDCommitment,
++        _proof: &VPDEvalProof,
++        _point: &[FieldElement],
+         _transcript: &mut Transcript,
+-    ) -> Result<()> {
+-        for (idx, query) in proof.fri_proofs.iter().enumerate() {
+-            // Verify consistency of values with folding
+-            // This is a simplified check - full implementation would:
+-            // 1. Verify Merkle authentication path
+-            // 2. Check folding consistency: f(x) + f(-x) = 2*g(x^2)
+-            // 3. Verify final polynomial is constant/low-degree
+-
+-            if query.auth_path.is_empty() {
+-                // Allow empty paths for initial testing
+-                continue;
+-            }
+-
+-            // Verify Merkle path
+-            let leaf_hash = Sha3Hasher::hash_field_elements(&[query.values.0, query.values.1]);
+-
+-            let mut current = leaf_hash;
+-            for sibling in &query.auth_path {
+-                // Combine with sibling
+-                current = Sha3Hasher::hash_two(&current, sibling);
+-            }
+-        }
+-
+-        Ok(())
++    ) -> Result<bool> {
++        Err(DeVirgoError::UnsupportedOpening("GKR terminal evaluation"))
+     }
+ 
+-    /// Verify inner product claim between private and public arrays
+-    ///
+-    /// This is used in Virgo to verify that <private, public> = claimed_sum
++    /// This API supplies no opening proof for the claimed inner product.
+     pub fn verify_inner_product(
+         &self,
+-        commitment: &VPDCommitment,
+-        public_array: &[FieldElement],
+-        claimed_sum: FieldElement,
+-        transcript: &mut Transcript,
++        _commitment: &VPDCommitment,
++        _public_array: &[FieldElement],
++        _claimed_sum: FieldElement,
++        _transcript: &mut Transcript,
+     ) -> Result<bool> {
+-        // The full implementation would:
+-        // 1. Verify FRI low-degree test on the committed polynomial
+-        // 2. Verify that the inner product equals claimed_sum
+-        // 3. Use the polynomial identity: <p, q> = p(ω) * q(ω^{-1}) evaluated specially
+-
+-        // Add commitment to transcript
+-        transcript.append_digest(b"vpd_commit", &commitment.merkle_root);
+-
+-        // Simplified verification
+-        Ok(true)
++        Err(DeVirgoError::UnsupportedOpening("committed inner product"))
+     }
+ }
+ 
+-/// Polynomial commitment scheme (wrapper around VPD)
+-///
+-/// This provides a higher-level interface for polynomial commitments
+-/// used in the GKR protocol.
++/// Legacy codeword commitment wrapper; not a GKR-to-FRI adapter.
+ pub struct PolyCommit {
+     prover: VPDProver,
+ }
+@@ -361,43 +239,31 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_vpd_eval_proof() {
+-        let coeffs = vec![
+-            FieldElement::new(1),
+-            FieldElement::new(2),
+-            FieldElement::new(3),
+-            FieldElement::new(4),
+-        ];
+-
+-        let mut prover = VPDProver::new(coeffs).unwrap();
+-        let _commitment = prover.commit().unwrap();
+-
+-        let point = vec![FieldElement::new(2)];
+-        let mut transcript = Transcript::new(b"test-vpd");
+-        let proof = prover.prove_evaluation(&point, &mut transcript).unwrap();
+-
+-        // p(2) = 1 + 2*2 + 3*4 + 4*8 = 1 + 4 + 12 + 32 = 49
+-        assert_eq!(proof.value.real, 49);
+-    }
+-
+-    #[test]
+-    fn test_vpd_verifier() {
+-        let coeffs = vec![FieldElement::new(1), FieldElement::new(2)];
+-
+-        let mut prover = VPDProver::new(coeffs).unwrap();
++    fn revision_commitment_is_not_an_mle_opening() {
++        let mut prover = VPDProver::new(vec![FieldElement::one(); 4]).unwrap();
+         let commitment = prover.commit().unwrap();
+-
+-        let point = vec![FieldElement::new(3)];
+-        let mut transcript = Transcript::new(b"test-vpd");
+-        let proof = prover.prove_evaluation(&point, &mut transcript).unwrap();
+-
+-        let verifier = VPDVerifier::new(128, 50);
+-        let mut verify_transcript = Transcript::new(b"test-vpd");
+-
+-        // Note: This simplified test may pass even if Merkle paths don't fully verify
+-        // A full implementation would have proper verification
+-        let result = verifier.verify(&commitment, &proof, &point, &mut verify_transcript);
+-        // The verification may fail due to simplified implementation, that's expected
+-        let _ = result;
++        let domain_value = prover.codeword[0];
++        let path = prover.merkle_tree.as_ref().unwrap().prove(0).unwrap();
++        assert!(path.verify(Sha3Hasher::hash_field_element(&domain_value)));
++        let leaf_opening = VPDEvalProof {
++            value: domain_value,
++            merkle_proof: path,
++            fri_proofs: Vec::new(),
++        };
++        let point = [FieldElement::new(3)];
++        let mut transcript = Transcript::new(b"opening-scope");
++        let verifier = VPDVerifier::new(128, 147);
++        assert!(matches!(
++            prover.prove_evaluation(&point, &mut transcript),
++            Err(DeVirgoError::UnsupportedOpening(_))
++        ));
++        assert!(matches!(
++            verifier.verify(&commitment, &leaf_opening, &point, &mut transcript),
++            Err(DeVirgoError::UnsupportedOpening(_))
++        ));
++        assert!(matches!(
++            verifier.verify_inner_product(&commitment, &point, domain_value, &mut transcript),
++            Err(DeVirgoError::UnsupportedOpening(_))
++        ));
+     }
+ }
+diff --git a/crates/evm-relation-bench/Cargo.toml b/crates/evm-relation-bench/Cargo.toml
+index 95ea75f..bf12755 100644
+--- a/crates/evm-relation-bench/Cargo.toml
++++ b/crates/evm-relation-bench/Cargo.toml
+@@ -11,6 +11,7 @@ serde = { version = "1.0", features = ["derive"] }
+ serde_json = "1.0"
+ anyhow = "1.0"
+ hex = "0.4"
++sha2 = "0.10"
+ sha3 = "0.10"
+ hostname = "0.4"
+ chrono = { version = "0.4", features = ["serde"] }
+diff --git a/crates/devirgo/examples/research_fri_q_sweep.rs b/crates/devirgo/examples/research_fri_q_sweep.rs
+new file mode 100644
+index 0000000..55184f8
+--- /dev/null
++++ b/crates/devirgo/examples/research_fri_q_sweep.rs
+@@ -0,0 +1,64 @@
++//! Offline plain univariate FRI only; no GKR, DEEP, gateway, or P128 timing.
++//! `cargo run -p devirgo --release --example research_fri_q_sweep -- [samples]`
++//! Emits one raw CSV observation per successful verification. Proof generation
++//! and input commitment construction are outside the timer; the input root is
++//! fixed across Q. This 512-point fixture is not either bridge benchmark.
++//! One untimed verification per proof precedes timed blocks. Five rotations
++//! followed by five reverse rotations balance Q across positions in ten blocks.
++
++use devirgo::research_fri::{verify, Bindings, CommittedWord, Fp8, Parameters};
++use sha3::{Digest, Sha3_256};
++use std::{env, error::Error, fmt::Write, time::Instant};
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let mut args = env::args().skip(1);
++    let samples = args.next().map(|s| s.parse::<usize>()).transpose()?.unwrap_or(1);
++    if args.next().is_some() || !(1..=100).contains(&samples) {
++        return Err("usage: research_fri_q_sweep [samples: 1..100]".into());
++    }
++
++    const K: u8 = 9;
++    let fixture = "512pt-c*x^31+x^4+11-v1";
++    let ids = Bindings::from_canonical(b"univariate RS proximity", fixture.as_bytes(), b"natural subgroup order");
++    let c = Fp8::from_coordinates([1, 2, 3, 4, 5, 6, 7, 8])?;
++    let values = Parameters::new(K, 1)?.domain_points().map(|x| {
++        let x2 = x * x;
++        let x4 = x2 * x2;
++        let x8 = x4 * x4;
++        let x16 = x8 * x8;
++        c * x16 * x8 * x4 * x2 * x + x4 + Fp8::from(11)
++    }).collect();
++    let word = CommittedWord::new(values)?;
++    let root = word.root();
++    let mut root_hex = String::with_capacity(128);
++    for b in root {
++        write!(&mut root_hex, "{b:02x}")?;
++    }
++
++    let mut cases = Vec::with_capacity(5);
++    for q in [24, 96, 128, 147, 160] {
++        let params = Parameters::new(K, q)?;
++        let proof = word.prove(&ids, params)?;
++        verify(&ids, params, &root, &proof)?;
++        let digest = format!("{:x}", Sha3_256::digest(&proof));
++        cases.push((q, params, proof, digest));
++    }
++
++    println!("component,fixture,input_root_hex,log_domain,degree_bound_exclusive,configured_queries,sample,checked_queries,authenticated_paths,encoded_bytes,verify_ns,proof_sha3_256");
++    let n = cases.len();
++    for block in 0..samples {
++        for position in 0..n {
++            let offset = if (block / n) % 2 == 0 { position } else { n - position };
++            let (q, params, proof, digest) = &cases[(block + offset) % n];
++            let sample = block + 1;
++            let start = Instant::now();
++            let checked = verify(&ids, *params, &root, proof)?;
++            let ns = start.elapsed().as_nanos();
++            println!(
++                "plain-univariate-binary-fri,{fixture},{root_hex},{K},32,{q},{sample},{},{},{},{ns},{digest}",
++                checked.checked_queries(), checked.authenticated_paths(), proof.len()
++            );
++        }
++    }
++    Ok(())
++}
+diff --git a/crates/devirgo/src/research_fri/field.rs b/crates/devirgo/src/research_fri/field.rs
+new file mode 100644
+index 0000000..f3f666d
+--- /dev/null
++++ b/crates/devirgo/src/research_fri/field.rs
+@@ -0,0 +1,118 @@
++use super::Error;
++use crate::{constants::MERSENNE_61_PRIME as P, field::FieldElement};
++use std::ops::{Add, Mul, Sub};
++
++/// Element of Fp2[w]/(w^4 - (4+i)), with i^2 = -1 and p = 2^61-1.
++///
++/// This is a component-specific basis, not a basis implied by the P128 analysis.
++/// The norm of a=4+i is 17, a nonsquare in Fp (p mod 17 = 14, a nonsquare
++/// mod 17, and 17 = 1 mod 4). Thus a is a nonsquare in Fp2. If v^2=a,
++/// the norm of v down to Fp2 is -a, also nonsquare since i^2=-1. Adjoining
++/// square roots v and then w of v therefore gives two quadratic extensions.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub struct Fp8([FieldElement; 4]);
++
++impl Fp8 {
++    /// Coefficients in the order 1, i, w, iw, w^2, iw^2, w^3, iw^3.
++    /// Returns an error for representatives >= p; wire decoding never reduces aliases.
++    pub fn from_coordinates(coordinates: [u64; 8]) -> Result<Self, Error> {
++        if coordinates.iter().any(|&c| c >= P) {
++            return Err(Error::Coordinate);
++        }
++        Ok(Self::from_reduced(coordinates))
++    }
++
++    fn from_reduced(c: [u64; 8]) -> Self {
++        Self(std::array::from_fn(|j| FieldElement {
++            real: c[2 * j],
++            img: c[2 * j + 1],
++        }))
++    }
++
++    pub(super) fn from_xof(bytes: &[u8; 384]) -> Self {
++        let mut coords = [0; 8];
++        for (coord, chunk) in coords.iter_mut().zip(bytes.chunks_exact(48)) {
++            let mut acc = 0u128;
++            for word in chunk.chunks_exact(8) {
++                let limb = u64::from_be_bytes(word.try_into().expect("eight-byte XOF limb"));
++                acc = ((acc << 64) | u128::from(limb)) % u128::from(P);
++            }
++            *coord = acc as u64;
++        }
++        Self::from_reduced(coords)
++    }
++
++    /// Returns all eight canonical base-field coordinates in wire order.
++    pub fn coordinates(self) -> [u64; 8] {
++        let mut coordinates = [0; 8];
++        for (dst, c) in coordinates.chunks_exact_mut(2).zip(self.0) {
++            dst.copy_from_slice(&[c.real, c.img]);
++        }
++        coordinates
++    }
++
++    /// Encodes each canonical coordinate as a big-endian u64 (64 bytes total).
++    pub fn to_bytes(self) -> [u8; 64] {
++        let mut bytes = [0; 64];
++        for (out, c) in bytes.chunks_exact_mut(8).zip(self.coordinates()) {
++            out.copy_from_slice(&c.to_be_bytes());
++        }
++        bytes
++    }
++
++    /// Decodes exactly eight canonical big-endian coordinates.
++    pub fn from_bytes(bytes: &[u8; 64]) -> Result<Self, Error> {
++        let mut coordinates = [0; 8];
++        for (c, word) in coordinates.iter_mut().zip(bytes.chunks_exact(8)) {
++            *c = u64::from_be_bytes(word.try_into().expect("eight-byte coordinate"));
++        }
++        Self::from_coordinates(coordinates)
++    }
++
++    pub(super) fn embed(c: FieldElement) -> Self {
++        let mut element = Self::default();
++        element.0[0] = c;
++        element
++    }
++
++    pub(super) fn scale(self, c: FieldElement) -> Self {
++        Self(self.0.map(|x| x * c))
++    }
++}
++
++impl From<u64> for Fp8 {
++    fn from(value: u64) -> Self {
++        Self::embed(FieldElement::new(value))
++    }
++}
++
++impl Add for Fp8 {
++    type Output = Self;
++    fn add(self, rhs: Self) -> Self {
++        Self(std::array::from_fn(|j| self.0[j] + rhs.0[j]))
++    }
++}
++
++impl Sub for Fp8 {
++    type Output = Self;
++    fn sub(self, rhs: Self) -> Self {
++        Self(std::array::from_fn(|j| self.0[j] - rhs.0[j]))
++    }
++}
++
++impl Mul for Fp8 {
++    type Output = Self;
++    fn mul(self, rhs: Self) -> Self {
++        let mut product = [FieldElement::new(0); 7];
++        for (j, a) in self.0.into_iter().enumerate() {
++            for (k, b) in rhs.0.iter().enumerate() {
++                product[j + k] += a * *b;
++            }
++        }
++        for k in 4..7 {
++            let carry = product[k] * FieldElement::new_ext(4, 1);
++            product[k - 4] += carry;
++        }
++        Self([product[0], product[1], product[2], product[3]])
++    }
++}
+diff --git a/crates/devirgo/src/research_fri/merkle.rs b/crates/devirgo/src/research_fri/merkle.rs
+new file mode 100644
+index 0000000..3e4f4f9
+--- /dev/null
++++ b/crates/devirgo/src/research_fri/merkle.rs
+@@ -0,0 +1,85 @@
++use super::{take, transcript::lp, Digest, Error, Fp8};
++use sha3::{digest::{ExtendableOutput, Update}, Shake256};
++
++// The two field wires and both child hashes are fixed-width. Digests always
++// use all 64 bytes: no reinterpretation as field elements or truncation.
++fn hash(label: &[u8], round: usize, index_or_height: usize, left: &[u8; 64], right: &[u8; 64]) -> Digest {
++    let mut h = Shake256::default();
++    lp(label, &mut |p| h.update(p));
++    h.update(&(round as u64).to_be_bytes());
++    h.update(&(index_or_height as u64).to_be_bytes());
++    h.update(left);
++    h.update(right);
++    let mut digest = [0; 64];
++    h.finalize_xof_into(&mut digest);
++    digest
++}
++
++pub(super) fn leaf(round: usize, pair_index: usize, lo: &[u8; 64], hi: &[u8; 64]) -> Digest {
++    hash(b"PiUniv-FRI-v1/leaf", round, pair_index, lo, hi)
++}
++
++pub(super) fn node(round: usize, height: usize, left: &Digest, right: &Digest) -> Digest {
++    hash(b"PiUniv-FRI-v1/node", round, height, left, right)
++}
++
++/// One leaf commits the ordered pair f(x), f(-x) at natural-order exponents
++/// j, j+n/2. The root commits the whole layer, not a prover-selected subset.
++pub(super) struct Layer {
++    pub(super) values: Vec<Fp8>,
++    nodes: Vec<Digest>,
++}
++
++impl Layer {
++    pub(super) fn new(round: usize, values: Vec<Fp8>) -> Self {
++        let half = values.len() / 2;
++        let mut nodes = vec![[0; 64]; values.len()];
++        for j in 0..half {
++            nodes[half + j] = leaf(round, j, &values[j].to_bytes(), &values[half + j].to_bytes());
++        }
++        for j in (1..half).rev() {
++            let height = (half.ilog2() - j.ilog2()) as usize;
++            nodes[j] = node(round, height, &nodes[2 * j], &nodes[2 * j + 1]);
++        }
++        Self { values, nodes }
++    }
++
++    pub(super) fn root(&self) -> Digest {
++        self.nodes[1]
++    }
++
++    pub(super) fn write_pair(&self, pair_index: usize, out: &mut Vec<u8>) {
++        let half = self.values.len() / 2;
++        out.extend_from_slice(&self.values[pair_index].to_bytes());
++        out.extend_from_slice(&self.values[half + pair_index].to_bytes());
++        let mut j = half + pair_index;
++        while j > 1 {
++            out.extend_from_slice(&self.nodes[j ^ 1]);
++            j >>= 1;
++        }
++    }
++}
++
++pub(super) fn read_pair(bytes: &mut &[u8], round: usize, height: usize, index: usize, root: &Digest) -> Result<(Fp8, Fp8), Error> {
++    if index >= 1 << height {
++        return Err(Error::Position);
++    }
++    let lo = take(bytes)?;
++    let hi = take(bytes)?;
++    let pair = (Fp8::from_bytes(lo)?, Fp8::from_bytes(hi)?);
++    let mut digest = leaf(round, index, lo, hi);
++    let mut j = index;
++    for h in 1..=height {
++        let sibling = take(bytes)?;
++        digest = if j & 1 == 0 {
++            node(round, h, &digest, sibling)
++        } else {
++            node(round, h, sibling, &digest)
++        };
++        j >>= 1;
++    }
++    if &digest != root {
++        return Err(Error::MerklePath);
++    }
++    Ok(pair)
++}
+diff --git a/crates/devirgo/src/research_fri/mod.rs b/crates/devirgo/src/research_fri/mod.rs
+new file mode 100644
+index 0000000..3cc6c60
+--- /dev/null
++++ b/crates/devirgo/src/research_fri/mod.rs
+@@ -0,0 +1,329 @@
++//! Offline univariate binary FRI component, independent of the bridge verifier.
++//!
++//! In the existing Fp2 basis (`i^2=-1`), let `g=2147483648+1033321771269002680*i`.
++//! The first generator is `omega=g^(2^(62-k))` ([`FieldElement::get_root_of_unity`]).
++//! For layer `j`, absorb its root under `fri/root`, index `j`, then sample its
++//! octic challenge under `fri/fold`, index `j`. The wire echo is checked, not
++//! reabsorbed. Absorb the final constant under `fri/final`, index `r`, then draw
++//! the complete position stream under `fri/query`, index zero.
++//!
++//! The caller pins three public identities, the input word's Merkle root, the domain
++//! size `N=2^k` and query count `Q`. The degree bound is **strictly less than N/16**.
++//! The domain is the order-N subgroup of Fp2 in natural exponent order. Starting
++//! with generator `omega`, each round uses the squared domain and folds the pair
++//! `(a,b)=(f(x),f(-x))` to `(a+b)/2 + beta*(a-b)/(2*x)`. There are `r=k-4`
++//! roots/fold challenges, then a single constant on the remaining 16-point domain.
++//! Each root precedes its challenge; the constant precedes *all* query draws.
++//!
++//! **Component wire v1.** With the [`Transcript`] grammar, the header is Init then
++//! `frame("research/univariate-binary-fri/v1", 0, u(k)||u(Q))`. Next, for each
++//! layer in order: 64-byte root and a 64-byte canonical echo of its rederived
++//! challenge. Then the 64-byte final constant. For each of the Q ordered draws:
++//! `u(position)` and, for each layer, the ordered 64-byte values `a,b`, followed
++//! by exactly `k-layer-1` 64-byte siblings from leaf to root. No padding, counts,
++//! orientation flags, deduplication or trailing bytes. The initial exponent index
++//! selects a pair modulo N/2; its low bits determine path directions. The next
++//! layer uses that pair index as its exponent. Leaf = SHAKE256(lp(leaf tag) ||
++//! u(layer) || u(pair index) || a || b, 64); internal node = SHAKE256(lp(node tag)
++//! || u(layer) || u(height above leaves) || left || right, 64). Tags are
++//! `PiUniv-FRI-v1/leaf` and `PiUniv-FRI-v1/node`.
++//!
++//! This is plain, non-hiding FRI on a separately committed **univariate word**.
++//! There is no GKR MLE reduction, DEEP quotient, proof of knowledge, concrete
++//! QROM bound, gateway integration or value-bearing authority. A successful
++//! sample is not a proof that every evaluation has the claimed degree. The
++//! manuscript's packed-byte model is not this component's serialization.
++
++mod field;
++mod merkle;
++mod transcript;
++
++pub use field::Fp8;
++pub use transcript::{Bindings, Transcript, PROFILE_ID};
++
++use crate::field::{Field, FieldElement};
++use merkle::Layer;
++
++/// An entire 512-bit SHAKE output; distinct from the crate's legacy HashDigest.
++pub type Digest = [u8; 64];
++
++const SUITE: &[u8] = b"research/univariate-binary-fri/v1";
++const HEADER_LEN: usize = 8 + transcript::FS.len() + 8 + PROFILE_ID.len() + 3 * 64
++    + 8 + SUITE.len() + 8 + 8 + 16;
++const LOG_BLOWUP: usize = 4;
++const LOG_DOMAIN: std::ops::RangeInclusive<u8> = 5..=26;
++
++/// Wire, public-policy and algebra errors for the isolated research component.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
++#[non_exhaustive]
++pub enum Error {
++    #[error("unsupported domain or query count")]
++    Parameters,
++    #[error("unexpected word or proof length")]
++    Shape,
++    #[error("wire header disagrees with public profile, identities or parameters")]
++    Header,
++    #[error("empty role is reserved for transcript commands")]
++    EmptyRole,
++    #[error("noncanonical base-field coordinate")]
++    Coordinate,
++    #[error("input root disagrees with external commitment")]
++    InputRoot,
++    #[error("fold challenge disagrees with transcript")]
++    Challenge,
++    #[error("incorrect query position")]
++    Position,
++    #[error("invalid binary Merkle path")]
++    MerklePath,
++    #[error("authenticated values disagree across a fold")]
++    Fold,
++    #[error("fold disagrees with the final constant")]
++    FinalDegree,
++}
++
++/// Verifier policy, supplied independently rather than parsed out of a proof.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct Parameters {
++    log_domain: u8,
++    queries: u16,
++}
++
++impl Parameters {
++    /// Requires 5..=26 domain bits (at least one fold) and 1..=256 draws.
++    /// The query ceiling bounds component work; it is not a security bound.
++    pub fn new(log_domain: u8, queries: u16) -> Result<Self, Error> {
++        if !LOG_DOMAIN.contains(&log_domain) || !(1..=256).contains(&queries) {
++            return Err(Error::Parameters);
++        }
++        Ok(Self { log_domain, queries })
++    }
++
++    fn wire(self) -> [u8; 16] {
++        let mut wire = [0; 16];
++        wire[..8].copy_from_slice(&u64::from(self.log_domain).to_be_bytes());
++        wire[8..].copy_from_slice(&u64::from(self.queries).to_be_bytes());
++        wire
++    }
++
++    fn rounds(self) -> usize {
++        usize::from(self.log_domain) - LOG_BLOWUP
++    }
++
++    fn omega(self) -> FieldElement {
++        FieldElement::get_root_of_unity(usize::from(self.log_domain))
++    }
++
++    /// Order for an externally constructed evaluation word: 1, omega, ..., omega^(N-1).
++    pub fn domain_points(self) -> impl ExactSizeIterator<Item = Fp8> {
++        let omega = self.omega();
++        let mut point = FieldElement::one();
++        (0..(1usize << self.log_domain)).map(move |_| {
++            let current = Fp8::embed(point);
++            point *= omega;
++            current
++        })
++    }
++
++    fn query_bytes(self) -> usize {
++        8 + (0..self.rounds()).map(|i| 64 * (2 + usize::from(self.log_domain) - i - 1)).sum::<usize>()
++    }
++
++    fn proof_bytes(self) -> usize {
++        HEADER_LEN + 128 * self.rounds() + 64 + usize::from(self.queries) * self.query_bytes()
++    }
++}
++
++fn header(ids: &Bindings, params: Parameters, mut put: impl FnMut(&[u8])) {
++    ids.init(&mut put);
++    transcript::frame(SUITE, 0, &params.wire(), &mut put);
++}
++
++fn start(ids: &Bindings, params: Parameters) -> Transcript {
++    let mut t = Transcript::new(ids);
++    t.absorb(SUITE, 0, &params.wire()).expect("nonempty component role");
++    t
++}
++
++fn fold_challenge(t: &mut Transcript, round: usize, root: &Digest) -> Result<Fp8, Error> {
++    t.absorb(b"fri/root", round as u64, root)?;
++    t.field_challenge(b"fri/fold", round as u64)
++}
++
++fn positions(t: &mut Transcript, params: Parameters, constant: Fp8) -> Result<Vec<u32>, Error> {
++    t.absorb(b"fri/final", params.rounds() as u64, &constant.to_bytes())?;
++    t.query_positions(b"fri/query", 0, params)
++}
++
++fn fold(a: Fp8, b: Fp8, beta: Fp8, inverse_x: FieldElement) -> Fp8 {
++    // 2^60 is 1/2 modulo 2^61-1; x is always a nonzero subgroup point.
++    (a + b + beta * (a - b).scale(inverse_x)).scale(FieldElement::new(1 << 60))
++}
++
++/// A committed input word. Its root can be pinned independently of the proof.
++/// Construction allocates the full first Merkle tree and is for offline use.
++pub struct CommittedWord(Layer);
++
++impl CommittedWord {
++    /// Commits the supplied evaluations (not coefficients) in natural exponent order.
++    pub fn new(values: Vec<Fp8>) -> Result<Self, Error> {
++        if !values.len().is_power_of_two() || !LOG_DOMAIN.contains(&(values.len().ilog2() as u8)) {
++            return Err(Error::Shape);
++        }
++        Ok(Self(Layer::new(0, values)))
++    }
++
++    /// Returns the complete input commitment, shared across Q settings for this word.
++    pub fn root(&self) -> Digest {
++        self.0.root()
++    }
++
++    /// Produces canonical component bytes. Rejects a nonconstant terminal layer.
++    /// An honest producer-side degree check does not replace verifier-side fold checks.
++    pub fn prove(&self, ids: &Bindings, params: Parameters) -> Result<Vec<u8>, Error> {
++        if self.0.values.len() != 1usize << params.log_domain {
++            return Err(Error::Shape);
++        }
++        let mut proof = Vec::with_capacity(params.proof_bytes());
++        header(ids, params, |p| proof.extend_from_slice(p));
++        let mut t = start(ids, params);
++        let mut layers = Vec::with_capacity(params.rounds() - 1);
++        let mut inverse_omega = params.omega().inv().expect("nonzero domain generator");
++        let constant = loop {
++            let i = layers.len();
++            let layer = layers.last().unwrap_or(&self.0);
++            let root = layer.root();
++            let beta = fold_challenge(&mut t, i, &root)?;
++            proof.extend_from_slice(&root);
++            proof.extend_from_slice(&beta.to_bytes());
++
++            let mut inverse_x = FieldElement::one();
++            let (lo, hi) = layer.values.split_at(layer.values.len() / 2);
++            let mut folded = lo.iter().zip(hi).map(|(&a, &b)| {
++                let value = fold(a, b, beta, inverse_x);
++                inverse_x *= inverse_omega;
++                value
++            });
++            if i + 1 == params.rounds() {
++                let c = folded.next().expect("final domain has sixteen points");
++                if folded.any(|v| v != c) {
++                    return Err(Error::FinalDegree);
++                }
++                break c;
++            }
++            let next = Layer::new(i + 1, folded.collect());
++            layers.push(next);
++            inverse_omega *= inverse_omega;
++        };
++        proof.extend_from_slice(&constant.to_bytes());
++        for pos in positions(&mut t, params, constant)? {
++            proof.extend_from_slice(&u64::from(pos).to_be_bytes());
++            let mut j = pos as usize;
++            for layer in std::iter::once(&self.0).chain(&layers) {
++                j %= layer.values.len() / 2;
++                layer.write_pair(j, &mut proof);
++            }
++        }
++        Ok(proof)
++    }
++}
++
++fn take<'a, const N: usize>(bytes: &mut &'a [u8]) -> Result<&'a [u8; N], Error> {
++    let (value, rest) = bytes.split_first_chunk::<N>().ok_or(Error::Shape)?;
++    *bytes = rest;
++    Ok(value)
++}
++
++struct Round<'a> {
++    root: &'a Digest,
++    beta: Fp8,
++    inverse_omega: FieldElement,
++    height: usize,
++}
++
++fn read_commitments<'a>(bytes: &mut &'a [u8], params: Parameters, input_root: &Digest, t: &mut Transcript) -> Result<(Vec<Round<'a>>, Fp8), Error> {
++    let mut inverse_omega = params.omega().inv().expect("nonzero domain generator");
++    let mut rounds = Vec::with_capacity(params.rounds());
++    for i in 0..params.rounds() {
++        let root = take(bytes)?;
++        if i == 0 && root != input_root {
++            return Err(Error::InputRoot);
++        }
++        let beta = fold_challenge(t, i, root)?;
++        if take::<64>(bytes)? != &beta.to_bytes() {
++            return Err(Error::Challenge);
++        }
++        rounds.push(Round { root, beta, inverse_omega, height: usize::from(params.log_domain) - i - 1 });
++        inverse_omega *= inverse_omega;
++    }
++    Ok((rounds, Fp8::from_bytes(take(bytes)?)?))
++}
++
++fn verify_query(bytes: &mut &[u8], mut pos: usize, rounds: &[Round<'_>], constant: Fp8) -> Result<usize, Error> {
++    let mut carry = None;
++    let mut paths = 0;
++    for (i, r) in rounds.iter().enumerate() {
++        let half = 1usize << r.height;
++        let j = pos % half;
++        let (a, b) = merkle::read_pair(bytes, i, r.height, j, r.root)?;
++        paths += 1;
++        let selected = if pos < half { a } else { b };
++        if carry.is_some_and(|v| v != selected) {
++            return Err(Error::Fold);
++        }
++        carry = Some(fold(a, b, r.beta, r.inverse_omega.pow(j as u64)));
++        pos = j;
++    }
++    if carry != Some(constant) {
++        return Err(Error::FinalDegree);
++    }
++    Ok(paths)
++}
++
++/// Counts from a completed original-byte verification, not advertised proof metadata.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct VerifiedQueries {
++    checked_queries: usize,
++    authenticated_paths: usize,
++}
++
++impl VerifiedQueries {
++    /// Counts checked draws with replacement, not distinct domain positions.
++    pub fn checked_queries(self) -> usize {
++        self.checked_queries
++    }
++
++    /// Counts full paths whose 512-bit roots matched (one per layer per draw).
++    pub fn authenticated_paths(self) -> usize {
++        self.authenticated_paths
++    }
++}
++
++/// Verifies the exact component bytes against external identities, policy and input root.
++/// Returns counters only after all expected openings, folds, terminal checks and EOF.
++/// Never derive `input_root` from the proof under verification.
++pub fn verify(ids: &Bindings, params: Parameters, input_root: &Digest, proof: &[u8]) -> Result<VerifiedQueries, Error> {
++    if proof.len() != params.proof_bytes() {
++        return Err(Error::Shape);
++    }
++    let mut tail = Some(proof);
++    header(ids, params, |part| tail = tail.and_then(|s| s.strip_prefix(part)));
++    let mut bytes = tail.ok_or(Error::Header)?;
++    let mut t = start(ids, params);
++    let (rounds, constant) = read_commitments(&mut bytes, params, input_root, &mut t)?;
++    let mut verified = VerifiedQueries { checked_queries: 0, authenticated_paths: 0 };
++    for expected in positions(&mut t, params, constant)? {
++        let from_wire = u64::from_be_bytes(*take(&mut bytes)?);
++        if from_wire != u64::from(expected) {
++            return Err(Error::Position);
++        }
++        verified.authenticated_paths += verify_query(&mut bytes, expected as usize, &rounds, constant)?;
++        verified.checked_queries += 1;
++    }
++    if !bytes.is_empty() {
++        return Err(Error::Shape);
++    }
++    Ok(verified)
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/crates/devirgo/src/research_fri/tests.rs b/crates/devirgo/src/research_fri/tests.rs
+new file mode 100644
+index 0000000..cace8ab
+--- /dev/null
++++ b/crates/devirgo/src/research_fri/tests.rs
+@@ -0,0 +1,192 @@
++use super::*;
++use crate::constants::MERSENNE_61_PRIME as P;
++use std::fmt::Write;
++
++fn bindings() -> Bindings {
++    Bindings {
++        relation: [1; 64],
++        statement: [2; 64],
++        public_inputs: [3; 64],
++    }
++}
++
++fn fixture(params: Parameters) -> CommittedWord {
++    let c = Fp8::from_coordinates([1, 2, 3, 4, 5, 6, 7, 8]).unwrap();
++    // Leading term c*x^7: all three binary folds matter on the 128-point domain.
++    let values = params
++        .domain_points()
++        .map(|x| {
++            let x2 = x * x;
++            c * x2 * x2 * x2 * x + x2 + Fp8::from(11)
++        })
++        .collect();
++    CommittedWord::new(values).unwrap()
++}
++
++#[test]
++fn sequential_wire_vector() {
++    // Independent hashlib.shake_256 / int.from_bytes(..., 'big') % p vectors.
++    let mut t = Transcript::new(&bindings());
++    t.absorb(b"fixture/root", 0, b"first\0root").unwrap();
++    assert_eq!(
++        t.field_challenge(b"alpha", 0).unwrap().coordinates(),
++        [
++            2093861168752816021, 737462594297976514, 1074303375655472445,
++            2061034390907814730, 1372584757956083534, 1659012245395157097,
++            2233685061124732265, 1264429278391856645,
++        ]
++    );
++    t.absorb(b"fixture/message", 1, b"after\xffchallenge").unwrap();
++    assert_eq!(
++        t.query_positions(b"query", 1, Parameters::new(5, 7).unwrap())
++            .unwrap(),
++        [26, 5, 29, 12, 9, 8, 0]
++    );
++    assert_eq!(t.absorb(b"", 0, b"reserved"), Err(Error::EmptyRole));
++}
++
++#[test]
++fn octic_basis_and_canonical_coordinates() {
++    let a = Fp8::from_coordinates([1, 2, 3, 4, 5, 6, 7, 8]).unwrap();
++    let b = Fp8::from_coordinates([8, 7, 6, 5, 4, 3, 2, 1]).unwrap();
++    // Schoolbook product over Z[i], reduce w^4 = 4+i, then reduce mod p.
++    assert_eq!((a * b).coordinates(), [P - 115, 561, P - 46, 358, P - 5, 231, 0, 204]);
++    let mut wire = a.to_bytes();
++    assert_eq!(wire[7], 1);
++    assert_eq!(wire[63], 8);
++    assert_eq!(Fp8::from_bytes(&wire).unwrap(), a);
++    wire[56..].copy_from_slice(&P.to_be_bytes());
++    assert_eq!(Fp8::from_bytes(&wire), Err(Error::Coordinate));
++    assert_eq!(FieldElement::new(17).pow((P - 1) / 2), FieldElement::new(P - 1));
++    for k in [5, 7, 26] {
++        let omega = FieldElement::get_root_of_unity(k);
++        assert_eq!(omega.pow(1 << (k - 1)), FieldElement::new(P - 1));
++        assert_eq!(omega.pow(1 << k), FieldElement::one());
++    }
++}
++
++#[test]
++fn merkle_full_digest_vectors() {
++    fn hex(bytes: &Digest) -> String {
++        let mut text = String::with_capacity(128);
++        for b in bytes {
++            write!(&mut text, "{b:02x}").unwrap();
++        }
++        text
++    }
++    let lo = Fp8::from_coordinates([0, 1, 2, 3, 4, 5, 6, 7]).unwrap().to_bytes();
++    let hi = Fp8::from_coordinates([8, 9, 10, 11, 12, 13, 14, 15]).unwrap().to_bytes();
++    let left = merkle::leaf(3, 0, &lo, &hi);
++    let right = merkle::leaf(3, 1, &hi, &lo);
++    assert_eq!(hex(&left), "850cd24e6e6a4c96ccf26202ec3233994e19f294b246e83aca7b7b1dcbdb5fc43c743c4883e7ab8884ff2affbf85bad08b91da0bf69c56674c0fd9984c818061");
++    assert_eq!(hex(&merkle::node(3, 1, &left, &right)), "06f06fa25917901ca3f4cb4f52ba2e730d8ece94c1c8c39b6f4fb5402d571134088537a393c1f72b94c028d70fab572b246a29fceb0f4cc2df10ba17d4ff8b53");
++}
++
++#[test]
++fn byte_verifier_requires_every_opening() {
++    let params = Parameters::new(7, 9).unwrap();
++    let ids = bindings();
++    let word = fixture(params);
++    let root = word.root();
++    let mut proof = word.prove(&ids, params).unwrap();
++    let verified = verify(&ids, params, &root, &proof).unwrap();
++    assert_eq!(verified.checked_queries(), 9);
++    assert_eq!(verified.authenticated_paths(), 27);
++
++    let mut other_ids = ids.clone();
++    std::mem::swap(&mut other_ids.statement, &mut other_ids.public_inputs);
++    assert_eq!(verify(&other_ids, params, &root, &proof), Err(Error::Header));
++    let mut other_root = root;
++    other_root[63] ^= 1;
++    assert_eq!(verify(&ids, params, &other_root, &proof), Err(Error::InputRoot));
++
++    let q0 = HEADER_LEN + 3 * (64 + 64) + 64;
++    let q1 = q0 + params.query_bytes();
++    // A changed upper-half sibling in the *last* round of the last query must reject.
++    let last = proof.len() - 1;
++    for (offset, error) in [
++        (HEADER_LEN + 64 + 63, Error::Challenge),
++        (q0 + 7, Error::Position),
++        (q1 + 8 + 63, Error::MerklePath),
++        (last, Error::MerklePath),
++    ] {
++        proof[offset] ^= 1;
++        assert_eq!(verify(&ids, params, &root, &proof), Err(error));
++        proof[offset] ^= 1;
++    }
++    assert_eq!(verify(&ids, params, &root, &proof[..last]), Err(Error::Shape));
++    proof.push(0);
++    assert_eq!(verify(&ids, params, &root, &proof), Err(Error::Shape));
++}
++
++#[test]
++fn folds_reach_the_claimed_constant() {
++    let params = Parameters::new(7, 3).unwrap();
++    let ids = bindings();
++    let word = fixture(params);
++    let root = word.root();
++    let proof = word.prove(&ids, params).unwrap();
++    let mut t = start(&ids, params);
++    let mut rest = &proof[HEADER_LEN..];
++    let (mut rounds, constant) = read_commitments(&mut rest, params, &root, &mut t).unwrap();
++    let pos = u64::from_be_bytes(*take(&mut rest).unwrap()) as usize;
++    let opening = rest;
++    // Hold the authenticated openings and positions fixed when isolating the algebra.
++    assert_eq!(verify_query(&mut rest, pos, &rounds, constant + Fp8::from(1)), Err(Error::FinalDegree));
++    rounds[0].beta = rounds[0].beta + Fp8::from(1);
++    assert_eq!(verify_query(&mut &opening[..], pos, &rounds, constant), Err(Error::Fold));
++
++    // x^8 exceeds degree < 8; after three honest folds it is X, not constant.
++    let high_degree = params.domain_points().map(|x| {
++        let x2 = x * x;
++        let x4 = x2 * x2;
++        x4 * x4
++    }).collect();
++    assert_eq!(CommittedWord::new(high_degree).unwrap().prove(&ids, params), Err(Error::FinalDegree));
++}
++
++#[test]
++fn shapes_are_verifier_policy_not_proof_metadata() {
++    for (k, q) in [(4, 1), (27, 1), (8, 0), (8, 257)] {
++        assert_eq!(Parameters::new(k, q), Err(Error::Parameters));
++    }
++    let params = Parameters::new(7, 2).unwrap();
++    let word = fixture(params);
++    let mut proof = word.prove(&bindings(), params).unwrap();
++    // Same length, changed declared Q; do not use it to drive the verifier.
++    proof[HEADER_LEN - 1] = 1;
++    assert_eq!(verify(&bindings(), params, &word.root(), &proof), Err(Error::Header));
++    proof[HEADER_LEN - 1] = 2;
++    let first_coordinate = HEADER_LEN + params.rounds() * 128 + 64 + 8;
++    proof[first_coordinate..first_coordinate + 8].copy_from_slice(&P.to_be_bytes());
++    assert_eq!(verify(&bindings(), params, &word.root(), &proof), Err(Error::Coordinate));
++}
++
++#[test]
++fn fold_matches_polynomial_parity() {
++    // f(X)=3+u*X+5*X^2+v*X^3. Its folded value at x^2 is
++    // (3+5*x^2) + beta*(u+v*x^2), independently of evaluation folding.
++    let u = Fp8::from_coordinates([2, 5, 0, 3, 4, 0, 7, 8]).unwrap();
++    let v = Fp8::from_coordinates([1, 0, 0, 1, 0, 0, 0, 3]).unwrap();
++    let beta = Fp8::from_coordinates([8, 7, 6, 5, 4, 3, 2, 1]).unwrap();
++    let point = FieldElement::new_ext(4, 9);
++    let x = Fp8::embed(point);
++    let f = |z: Fp8| ((v * z + Fp8::from(5)) * z + u) * z + Fp8::from(3);
++    let y = x * x;
++    let want = Fp8::from(3) + Fp8::from(5) * y + beta * (u + v * y);
++    assert_eq!(fold(f(x), f(Fp8::default() - x), beta, point.inv().unwrap()), want);
++}
++
++#[test]
++fn repeated_positions_still_require_all_query_paths() {
++    // 33 draws in a 32-point domain force a repeat. Each has its own wire opening.
++    let params = Parameters::new(5, 33).unwrap();
++    let word = CommittedWord::new(params.domain_points().collect()).unwrap();
++    let root = word.root();
++    let mut proof = word.prove(&bindings(), params).unwrap();
++    let checked = verify(&bindings(), params, &root, &proof).unwrap();
++    assert_eq!(checked.checked_queries(), 33);
++    assert_eq!(checked.authenticated_paths(), 33);
++    proof.truncate(proof.len() - params.query_bytes());
++    assert_eq!(verify(&bindings(), params, &root, &proof), Err(Error::Shape));
++}
+diff --git a/crates/devirgo/src/research_fri/transcript.rs b/crates/devirgo/src/research_fri/transcript.rs
+new file mode 100644
+index 0000000..a4ac625
+--- /dev/null
++++ b/crates/devirgo/src/research_fri/transcript.rs
+@@ -0,0 +1,141 @@
++use super::{Digest, Error, Fp8, Parameters};
++use sha3::{digest::{ExtendableOutput, Update}, Shake256};
++
++pub(super) const FS: &[u8] = b"PiUniv-FS-v2";
++/// Exact ASCII profile field in the transcript grammar. Not an execution allowlist.
++pub const PROFILE_ID: &[u8] = b"P128";
++
++pub(super) fn lp(bytes: &[u8], put: &mut impl FnMut(&[u8])) {
++    put(&(bytes.len() as u64).to_be_bytes());
++    put(bytes);
++}
++
++pub(super) fn frame(role: &[u8], i: u64, message: &[u8], put: &mut impl FnMut(&[u8])) {
++    lp(role, put);
++    put(&i.to_be_bytes());
++    lp(message, put);
++}
++
++/// Public identities established by the caller, never learned from proof bytes.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct Bindings {
++    /// Digest of the intended relation fingerprint.
++    pub relation: Digest,
++    /// Digest of the intended public statement.
++    pub statement: Digest,
++    /// Digest of the intended public input vector.
++    pub public_inputs: Digest,
++}
++
++impl Bindings {
++    /// Hashes already-canonical public bytes with separate identity domains.
++    /// Each digest is SHAKE256(lp(label) || lp(content), 64). This operation
++    /// does not canonicalise application data or establish where it came from.
++    pub fn from_canonical(relation: &[u8], statement: &[u8], public_inputs: &[u8]) -> Self {
++        fn digest(label: &[u8], content: &[u8]) -> Digest {
++            let mut h = Shake256::default();
++            lp(label, &mut |p| h.update(p));
++            lp(content, &mut |p| h.update(p));
++            let mut result = [0; 64];
++            h.finalize_xof_into(&mut result);
++            result
++        }
++        Self {
++            relation: digest(b"PiUniv-P128/relation", relation),
++            statement: digest(b"PiUniv-P128/statement", statement),
++            public_inputs: digest(b"PiUniv-P128/public-inputs", public_inputs),
++        }
++    }
++
++    pub(super) fn init(&self, put: &mut impl FnMut(&[u8])) {
++        lp(FS, put);
++        lp(PROFILE_ID, put);
++        put(&self.relation);
++        put(&self.statement);
++        put(&self.public_inputs);
++    }
++}
++
++/// Sequential public SHAKE256 prefix/fork/ratchet; not a proved QROM duplex.
++///
++/// `u(n)` is u64 big-endian, `lp(b) = u(len(b)) || b`. Start with prefix
++/// `lp("PiUniv-FS-v2") || lp("P128") || relation || statement || public_inputs`.
++/// Append each message as `lp(role) || u(i) || lp(message)`; roles cannot be empty.
++/// A challenge command is `u(0) || op || lp(distribution) || lp(role) || u(i)
++/// || u(width_in_bits) || u(count)`. The empty role encoding is reserved for
++/// commands. Squeeze `ceil(width*count/8)` bytes from SHAKE256 on a **copy**
++/// of the prefix with command `op='F'` appended. Ratchet the original prefix
++/// by appending command `op='R'` and `lp(all squeezed bytes)`, including any
++/// unused final bits. The next message or challenge sees that entire prefix.
++/// The consuming protocol fixes the roles, indices and order; proof metadata
++/// cannot select roles in the binary FRI verifier.
++#[derive(Clone)]
++pub struct Transcript {
++    prefix: Shake256,
++}
++
++impl Transcript {
++    /// Starts a fresh prefix with exactly the three external 64-byte identities.
++    pub fn new(bindings: &Bindings) -> Self {
++        let mut prefix = Shake256::default();
++        bindings.init(&mut |p| prefix.update(p));
++        Self { prefix }
++    }
++
++    /// Appends one prover message, including its non-empty role, index and length.
++    pub fn absorb(&mut self, role: &[u8], i: u64, message: &[u8]) -> Result<(), Error> {
++        if role.is_empty() {
++            return Err(Error::EmptyRole);
++        }
++        frame(role, i, message, &mut |p| self.prefix.update(p));
++        Ok(())
++    }
++
++    fn squeeze(&mut self, role: &[u8], i: u64, kind: &[u8], width: u64, count: u64, out: &mut [u8]) -> Result<(), Error> {
++        if role.is_empty() {
++            return Err(Error::EmptyRole);
++        }
++        let command = |state: &mut Shake256, op: u8| {
++            state.update(&0u64.to_be_bytes());
++            state.update(&[op]);
++            lp(kind, &mut |p| state.update(p));
++            lp(role, &mut |p| state.update(p));
++            state.update(&i.to_be_bytes());
++            state.update(&width.to_be_bytes());
++            state.update(&count.to_be_bytes());
++        };
++        let mut fork = self.prefix.clone();
++        command(&mut fork, b'F');
++        fork.finalize_xof_into(out);
++        command(&mut self.prefix, b'R');
++        lp(out, &mut |p| self.prefix.update(p));
++        Ok(())
++    }
++
++    /// Takes eight successive 48-byte big-endian chunks of one XOF stream and
++    /// reduces each mod p. The coordinates are independent in the ideal stream
++    /// model, not exactly uniform after reduction. None is projected away.
++    pub fn field_challenge(&mut self, role: &[u8], i: u64) -> Result<Fp8, Error> {
++        let mut bytes = [0; 384];
++        self.squeeze(role, i, b"fp8/mod-p", 384, 8, &mut bytes)?;
++        Ok(Fp8::from_xof(&bytes))
++    }
++
++    /// Reads consecutive log-domain-bit positions, MSB first, with replacement.
++    /// Bits after the last position are discarded, not reused for another draw.
++    pub fn query_positions(&mut self, role: &[u8], i: u64, params: Parameters) -> Result<Vec<u32>, Error> {
++        let bits = usize::from(params.log_domain);
++        let count = usize::from(params.queries);
++        let mut stream = vec![0; (bits * count).div_ceil(8)];
++        self.squeeze(role, i, b"index-bits", bits as u64, count as u64, &mut stream)?;
++        let mut cursor = 0;
++        Ok((0..count).map(|_| {
++            let mut pos = 0;
++            for _ in 0..bits {
++                pos = (pos << 1) | u32::from((stream[cursor / 8] >> (7 - cursor % 8)) & 1);
++                cursor += 1;
++            }
++            pos
++        }).collect())
++    }
++}

@@ -1,0 +1,16 @@
+{"depth":6,"iter":0,"prove_ms":185.102855,"bundle_check_ms":46.38282400000001}
+{"depth":6,"iter":1,"prove_ms":186.416171,"bundle_check_ms":45.205149999999996}
+{"depth":6,"iter":2,"prove_ms":183.500348,"bundle_check_ms":46.556192}
+{"depth":6,"iter":3,"prove_ms":175.491714,"bundle_check_ms":44.102646}
+{"depth":8,"iter":0,"prove_ms":174.07989500000002,"bundle_check_ms":40.302240000000005}
+{"depth":8,"iter":1,"prove_ms":164.051198,"bundle_check_ms":40.521329}
+{"depth":8,"iter":2,"prove_ms":161.740884,"bundle_check_ms":41.672633}
+{"depth":8,"iter":3,"prove_ms":161.249939,"bundle_check_ms":40.584185000000005}
+{"depth":6,"iter":0,"prove_ms":164.195865,"bundle_check_ms":42.520395}
+{"depth":6,"iter":1,"prove_ms":173.62572500000002,"bundle_check_ms":41.858435}
+{"depth":6,"iter":2,"prove_ms":164.69524199999998,"bundle_check_ms":43.034470999999996}
+{"depth":6,"iter":3,"prove_ms":183.81691999999998,"bundle_check_ms":42.413527}
+{"depth":8,"iter":0,"prove_ms":191.60530400000002,"bundle_check_ms":52.465862}
+{"depth":8,"iter":1,"prove_ms":209.121983,"bundle_check_ms":49.561732}
+{"depth":8,"iter":2,"prove_ms":183.824587,"bundle_check_ms":46.626483}
+{"depth":8,"iter":3,"prove_ms":181.635821,"bundle_check_ms":46.446219}

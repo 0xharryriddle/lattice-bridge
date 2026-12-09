@@ -1,0 +1,45 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1001
+INFO: Loaded 1 modules   (503 inline 8-bit counters): 503 [0x59b6965dca50, 0x59b6965dcc47), 
+INFO: Loaded 1 PC tables (503 PCs): 503 [0x59b6965dcc48,0x59b6965debb8), 
+INFO:        0 files found in /kaggle/working/fuzz-s1/corpus/parse_bridge_binary_proof
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 23 ft: 24 corp: 1/1b exec/s: 0 rss: 32Mb
+#5496	NEW    cov: 35 ft: 36 corp: 2/57b lim: 58 exec/s: 0 rss: 34Mb L: 56/56 MS: 4 InsertRepeatedBytes-ChangeByte-CopyPart-CopyPart-
+#9152	NEW    cov: 36 ft: 37 corp: 3/113b lim: 92 exec/s: 0 rss: 35Mb L: 56/56 MS: 1 ChangeBinInt-
+#99311	NEW    cov: 37 ft: 38 corp: 4/204b lim: 985 exec/s: 0 rss: 47Mb L: 91/91 MS: 4 CopyPart-InsertRepeatedBytes-ChangeBit-InsertByte-
+#99318	REDUCE cov: 37 ft: 38 corp: 4/181b lim: 985 exec/s: 0 rss: 47Mb L: 68/68 MS: 2 ChangeBit-EraseBytes-
+#99424	REDUCE cov: 37 ft: 38 corp: 4/176b lim: 985 exec/s: 0 rss: 47Mb L: 63/63 MS: 1 CrossOver-
+#99973	REDUCE cov: 37 ft: 38 corp: 4/170b lim: 985 exec/s: 0 rss: 47Mb L: 57/57 MS: 4 CrossOver-CopyPart-InsertByte-EraseBytes-
+#101515	REDUCE cov: 37 ft: 38 corp: 4/169b lim: 994 exec/s: 0 rss: 47Mb L: 56/56 MS: 2 EraseBytes-InsertByte-
+#102887	REDUCE cov: 38 ft: 39 corp: 5/247b lim: 1003 exec/s: 0 rss: 47Mb L: 78/78 MS: 2 ChangeBinInt-InsertRepeatedBytes-
+#103038	REDUCE cov: 40 ft: 41 corp: 6/317b lim: 1003 exec/s: 0 rss: 47Mb L: 70/78 MS: 1 InsertRepeatedBytes-
+#103094	REDUCE cov: 40 ft: 41 corp: 6/307b lim: 1003 exec/s: 0 rss: 47Mb L: 68/70 MS: 1 EraseBytes-
+#103110	REDUCE cov: 40 ft: 41 corp: 6/306b lim: 1003 exec/s: 0 rss: 47Mb L: 67/70 MS: 1 EraseBytes-
+#103365	REDUCE cov: 40 ft: 41 corp: 6/300b lim: 1003 exec/s: 0 rss: 48Mb L: 61/70 MS: 5 CrossOver-EraseBytes-EraseBytes-EraseBytes-EraseBytes-
+#103401	REDUCE cov: 40 ft: 41 corp: 6/289b lim: 1003 exec/s: 0 rss: 48Mb L: 59/61 MS: 1 EraseBytes-
+#104530	REDUCE cov: 40 ft: 41 corp: 6/285b lim: 1012 exec/s: 0 rss: 48Mb L: 57/59 MS: 4 ChangeASCIIInt-ChangeByte-ChangeASCIIInt-EraseBytes-
+#104816	REDUCE cov: 40 ft: 41 corp: 6/282b lim: 1012 exec/s: 0 rss: 48Mb L: 56/57 MS: 1 EraseBytes-
+#105112	REDUCE cov: 40 ft: 41 corp: 6/281b lim: 1012 exec/s: 0 rss: 48Mb L: 56/56 MS: 1 EraseBytes-
+#524288	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 262144 rss: 106Mb
+#1048576	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209715 rss: 178Mb
+#2097152	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209715 rss: 322Mb
+#4194304	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 199728 rss: 487Mb
+#8388608	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 195083 rss: 488Mb
+#16777216	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 192841 rss: 488Mb
+#33554432	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 190650 rss: 489Mb
+#67108864	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 188508 rss: 489Mb
+#134217728	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 185127 rss: 490Mb
+#268435456	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 185768 rss: 491Mb
+#536870912	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 186737 rss: 491Mb
+#1073741824	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 187749 rss: 492Mb
+#2147483648	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 184936 rss: 492Mb
+#4294967296	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 183545 rss: 492Mb
+#5606304442	DONE   cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 183206 rss: 492Mb
+Done 5606304442 runs in 30601 second(s)
+stat::number_of_executed_units: 5606304442
+stat::average_exec_per_sec:     183206
+stat::new_units_added:          16
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              492

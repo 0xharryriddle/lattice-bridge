@@ -1,0 +1,310 @@
+// LatticeBridge Prover - Distributed deVirgo RPC Protocol
+// 
+// This protocol defines the gRPC interface for distributed proof generation
+// between Master (Orchestrator) and Worker nodes.
+//
+// Architecture:
+//   Master Node (P0) ──────► Worker Nodes (P1..PN)
+//        │                        │
+//        │   ComputeLayer()       │
+//        │───────────────────────►│
+//        │                        │ (Generate partial proofs)
+//        │   LayerResponse        │
+//        │◄───────────────────────│
+//        │                        │
+//        │   CommitPoly()         │
+//        │───────────────────────►│
+//        │                        │ (FRI commitment on shard)
+//        │   CommitResponse       │
+//        │◄───────────────────────│
+
+syntax = "proto3";
+
+package devirgo;
+
+// ============================================================================
+// Trace Configuration (Hybrid Mode)
+// ============================================================================
+
+// TraceConfig determines how workers generate their witness traces.
+// This enables both scientific benchmarking and production scenarios.
+enum TraceConfig {
+    // Worker generates deterministic random trace from seed.
+    // Use case: Benchmarking compute performance without network overhead.
+    // The seed ensures reproducibility across benchmark runs.
+    DETERMINISTIC_SEED = 0;
+    
+    // Worker receives input data and expands to full trace locally.
+    // Use case: Production mode with real block header inputs.
+    // Only small inputs are sent; Worker expands to witness trace (GBs).
+    INPUT_STREAM = 1;
+}
+
+// ============================================================================
+// Common Types
+// ============================================================================
+
+// WorkerIdentity uniquely identifies a worker in the cluster.
+message WorkerIdentity {
+    // Worker index (0..N-1 for N workers)
+    uint32 worker_id = 1;
+    // Total number of workers in the cluster
+    uint32 total_workers = 2;
+    // Optional human-readable name
+    string name = 3;
+}
+
+// CircuitShard represents a portion of the circuit assigned to a worker.
+message CircuitShard {
+    // Shard index (determines which gates this worker processes)
+    uint32 shard_id = 1;
+    // Total number of shards (typically equals total_workers)
+    uint32 total_shards = 2;
+    // Number of layers in this shard
+    uint32 num_layers = 3;
+    // Start gate index within each layer
+    uint64 gate_offset = 4;
+    // Number of gates per layer in this shard
+    uint64 gates_per_layer = 5;
+}
+
+// FieldElementBytes represents a Mersenne-61 field element.
+// Serialized as 8 bytes (little-endian u64, value < 2^61 - 1).
+message FieldElementBytes {
+    bytes value = 1; // 8 bytes, little-endian
+}
+
+// PolynomialData contains serialized polynomial coefficients.
+// Uses rkyv zero-copy serialization for efficiency.
+message PolynomialData {
+    // Number of variables (for multilinear polynomials)
+    uint32 num_vars = 1;
+    // Serialized coefficients (rkyv format for zero-copy)
+    bytes coefficients = 2;
+    // Compression flag (if true, coefficients are compressed)
+    bool compressed = 3;
+}
+
+// ============================================================================
+// Layer Computation (Distributed Sumcheck)
+// ============================================================================
+
+// LayerRequest is sent by Master to Workers for distributed GKR layer proving.
+message LayerRequest {
+    // Request identifier for correlation
+    string request_id = 1;
+    
+    // Worker identity and shard assignment
+    WorkerIdentity worker = 2;
+    CircuitShard shard = 3;
+    
+    // Trace configuration (determines how worker generates witness)
+    TraceConfig trace_config = 4;
+    
+    // For DETERMINISTIC_SEED mode: random seed for trace generation
+    uint64 seed = 5;
+    
+    // For INPUT_STREAM mode: input data (block headers, NOT full trace)
+    // Worker expands this to full witness trace locally
+    bytes input_data = 6;
+    
+    // Current GKR layer being proved (0 = output layer)
+    uint32 layer_index = 7;
+    
+    // Random challenges from previous rounds (Fiat-Shamir)
+    repeated FieldElementBytes challenges = 8;
+    
+    // Polynomial from previous layer (for continuation)
+    PolynomialData previous_poly = 9;
+}
+
+// SumcheckRound contains data for one round of the sumcheck protocol.
+message SumcheckRound {
+    // Round index within this sumcheck
+    uint32 round_index = 1;
+    // Univariate polynomial evaluations at 0, 1, 2 (degree-2 sumcheck)
+    repeated FieldElementBytes poly_evals = 2;
+}
+
+// LayerProof contains the proof for one GKR layer from a worker's shard.
+message LayerProof {
+    // Layer index this proof corresponds to
+    uint32 layer_index = 1;
+    // Phase 1 sumcheck rounds (summing over u)
+    repeated SumcheckRound phase1_rounds = 2;
+    // Phase 2 sumcheck rounds (summing over v)  
+    repeated SumcheckRound phase2_rounds = 3;
+    // V(u) evaluation at final point
+    FieldElementBytes v_u = 4;
+    // V(v) evaluation at final point
+    FieldElementBytes v_v = 5;
+}
+
+// LayerResponse is returned by Workers after computing their shard.
+message LayerResponse {
+    // Correlation with request
+    string request_id = 1;
+    
+    // Worker that generated this response
+    WorkerIdentity worker = 2;
+    
+    // Success/failure status
+    bool success = 3;
+    string error_message = 4;
+    
+    // The partial proof for this layer
+    LayerProof partial_proof = 5;
+    
+    // Intermediate values needed for aggregation
+    // (serialized via rkyv for zero-copy)
+    bytes intermediate_data = 6;
+    
+    // Timing metrics for benchmarking
+    uint64 compute_time_us = 7;
+    uint64 memory_peak_bytes = 8;
+}
+
+// ============================================================================
+// Polynomial Commitment (Distributed FRI)
+// ============================================================================
+
+// CommitRequest asks a Worker to commit to its polynomial shard.
+message CommitRequest {
+    // Request identifier
+    string request_id = 1;
+    
+    // Worker identity
+    WorkerIdentity worker = 2;
+    
+    // The polynomial to commit (worker's shard)
+    PolynomialData polynomial = 3;
+    
+    // FRI parameters
+    uint32 fold_factor = 4;        // Typically 2 or 4
+    uint32 num_queries = 5;        // Number of query rounds
+    uint32 final_poly_degree = 6;  // Degree of final polynomial
+    
+    // Blowup factor for Reed-Solomon encoding
+    uint32 blowup_factor = 7;
+}
+
+// MerkleProof for FRI query authentication.
+message MerkleProof {
+    // Leaf index being proved
+    uint64 leaf_index = 1;
+    // Sibling hashes from leaf to root
+    repeated bytes siblings = 2;
+    // Root hash
+    bytes root = 3;
+}
+
+// FRILayer contains one layer of the FRI commitment.
+message FRILayer {
+    // Layer index (0 = original, increasing = more folded)
+    uint32 layer_index = 1;
+    // Merkle root of this layer's evaluations
+    bytes merkle_root = 2;
+    // Size of this layer (number of evaluations)
+    uint64 size = 3;
+}
+
+// FRIQueryResponse contains query results for verification.
+message FRIQueryResponse {
+    // Query index
+    uint32 query_index = 1;
+    // Evaluations at queried positions across all layers
+    repeated FieldElementBytes evaluations = 2;
+    // Merkle proofs for each layer
+    repeated MerkleProof merkle_proofs = 3;
+}
+
+// CommitResponse returns the FRI commitment from a Worker.
+message CommitResponse {
+    // Correlation with request
+    string request_id = 1;
+    
+    // Worker that generated this commitment
+    WorkerIdentity worker = 2;
+    
+    // Success/failure status
+    bool success = 3;
+    string error_message = 4;
+    
+    // FRI commitment data
+    repeated FRILayer fri_layers = 5;
+    // Final polynomial (low degree)
+    PolynomialData final_polynomial = 6;
+    // Pre-computed query responses
+    repeated FRIQueryResponse query_responses = 7;
+    
+    // Timing metrics
+    uint64 commit_time_us = 8;
+    uint64 memory_peak_bytes = 9;
+}
+
+// ============================================================================
+// Health & Coordination
+// ============================================================================
+
+// HealthRequest for liveness checks.
+message HealthRequest {
+    string request_id = 1;
+}
+
+// HealthResponse indicates worker status.
+message HealthResponse {
+    string request_id = 1;
+    bool healthy = 2;
+    WorkerIdentity worker = 3;
+    // Current load (0.0 - 1.0)
+    float load = 4;
+    // Available memory in bytes
+    uint64 available_memory = 5;
+}
+
+// SyncRequest for barrier synchronization.
+message SyncRequest {
+    string request_id = 1;
+    // Barrier identifier (all workers must reach same barrier)
+    string barrier_id = 2;
+    WorkerIdentity worker = 3;
+}
+
+// SyncResponse acknowledges barrier participation.
+message SyncResponse {
+    string request_id = 1;
+    string barrier_id = 2;
+    bool ready = 3;
+}
+
+// ============================================================================
+// Service Definition
+// ============================================================================
+
+// DeVirgoWorker service runs on each Worker node.
+// Master (Orchestrator) calls these RPCs to coordinate distributed proving.
+service DeVirgoWorker {
+    // Compute one layer of the GKR proof on this worker's shard.
+    // Called iteratively from output layer to input layer.
+    rpc ComputeLayer(LayerRequest) returns (LayerResponse);
+    
+    // Commit to a polynomial shard using FRI.
+    // Called after GKR layers are complete.
+    rpc CommitPoly(CommitRequest) returns (CommitResponse);
+    
+    // Health check for monitoring and load balancing.
+    rpc HealthCheck(HealthRequest) returns (HealthResponse);
+    
+    // Barrier synchronization for coordinated phases.
+    rpc Sync(SyncRequest) returns (SyncResponse);
+}
+
+// DeVirgoOrchestrator service runs on the Master node.
+// Workers can call back to report status or request coordination.
+service DeVirgoOrchestrator {
+    // Worker registers with the orchestrator on startup.
+    rpc RegisterWorker(WorkerIdentity) returns (HealthResponse);
+    
+    // Worker reports completion of an async task.
+    rpc ReportCompletion(LayerResponse) returns (HealthResponse);
+}

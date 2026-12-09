@@ -1,0 +1,19 @@
+ordinal,scenario,degree,rank,assumed_coordinate_width,flattened_m,model,call,finite_rop,estimator_beta,estimator_dimension,log2_rop,log2_red,wall_ns,process_cpu_ns,finite_default_MATZOV_extrapolation_past_fitted_beta_1024,same_case_as_Table_S3,S3_width,S3_beta,dimension_minus_S3_width,beta_minus_S3_beta,S3_displayed_log2_cost_same_model,log2_rop_minus_displayed_S3_same_model,rounded_log2_rop_minus_displayed_S3_same_model
+1,s3-degree-variant,2048,1,65536,65536,MATZOV/default,SIS.lattice(P),True,1631,11391,491.0191384688936,491.0191384688936,27723788,24666917,True,True,11392,1631,-1,0,,,
+2,s3-degree-variant,2048,1,65536,65536,ADPS16/classical,"SIS.lattice(P, red_cost_model=RC.ADPS16)",True,1631,11391,476.25199999999995,476.25199999999995,2159451,2000735,False,True,11392,1631,-1,0,476,0.252,0
+3,s3-degree-variant,2048,1,65536,65536,ADPS16/quantum,"SIS.lattice(P, red_cost_model=ADPS16(mode=""quantum""))",True,1631,11391,432.21500000000003,432.21500000000003,1804306,1999776,False,True,11392,1631,-1,0,432,0.215,0
+4,s3-target,4096,1,65536,65536,MATZOV/default,SIS.lattice(P),True,3877,22783,1126.6857663368883,1126.6857663368883,1719055,2000008,True,True,22785,3878,-2,-1,,,
+5,s3-target,4096,1,65536,65536,ADPS16/classical,"SIS.lattice(P, red_cost_model=RC.ADPS16)",True,3877,22783,1132.0839999999998,1132.0839999999998,1643836,999796,False,True,22785,3878,-2,-1,1132,0.084,0
+6,s3-target,4096,1,65536,65536,ADPS16/quantum,"SIS.lattice(P, red_cost_model=ADPS16(mode=""quantum""))",True,3877,22783,1027.405,1027.405,1641730,2000443,False,True,22785,3878,-2,-1,1028,-0.595,-1
+7,s3-rank-variant,4096,2,65536,65536,MATZOV/default,SIS.lattice(P),True,8946,45566,2567.906336830705,2567.906336830705,1708000,1999811,True,True,45567,8946,-1,0,,,
+8,s3-rank-variant,4096,2,65536,65536,ADPS16/classical,"SIS.lattice(P, red_cost_model=RC.ADPS16)",True,8946,45566,2612.232,2612.232,1654442,1000053,False,True,45567,8946,-1,0,2612,0.232,0
+9,s3-rank-variant,4096,2,65536,65536,ADPS16/quantum,"SIS.lattice(P, red_cost_model=ADPS16(mode=""quantum""))",True,8946,45566,2370.69,2370.69,1651926,1000402,False,True,45567,8946,-1,0,2371,-0.31,0
+10,five-ring-columns,4096,1,20480,20480,MATZOV/default,SIS.lattice(P),True,3938,20480,1143.7768046044077,1143.7768046044077,1677104,2000127,True,False,,,,,,,
+11,five-ring-columns,4096,1,20480,20480,ADPS16/classical,"SIS.lattice(P, red_cost_model=RC.ADPS16)",True,3938,20480,1149.896,1149.896,1686845,1999916,False,False,,,,,,,
+12,five-ring-columns,4096,1,20480,20480,ADPS16/quantum,"SIS.lattice(P, red_cost_model=ADPS16(mode=""quantum""))",True,3938,20480,1043.5700000000002,1043.5700000000002,1567447,1000008,False,False,,,,,,,
+13,one-coordinate-past-five,4096,1,20481,24576,MATZOV/default,SIS.lattice(P),True,3877,22783,1126.6857663368883,1126.6857663368883,1697765,1999971,True,False,,,,,,,
+14,one-coordinate-past-five,4096,1,20481,24576,ADPS16/classical,"SIS.lattice(P, red_cost_model=RC.ADPS16)",True,3877,22783,1132.0839999999998,1132.0839999999998,1631668,2000107,False,False,,,,,,,
+15,one-coordinate-past-five,4096,1,20481,24576,ADPS16/quantum,"SIS.lattice(P, red_cost_model=ADPS16(mode=""quantum""))",True,3877,22783,1027.405,1027.405,1622825,999640,False,False,,,,,,,
+16,two-ring-columns,4096,1,8192,8192,MATZOV/default,SIS.lattice(P),False,8192,8192,,,963167,0,False,False,,,,,,,
+17,two-ring-columns,4096,1,8192,8192,ADPS16/classical,"SIS.lattice(P, red_cost_model=RC.ADPS16)",False,8192,8192,,,898561,0,False,False,,,,,,,
+18,two-ring-columns,4096,1,8192,8192,ADPS16/quantum,"SIS.lattice(P, red_cost_model=ADPS16(mode=""quantum""))",False,8192,8192,,,899914,1000355,False,False,,,,,,,

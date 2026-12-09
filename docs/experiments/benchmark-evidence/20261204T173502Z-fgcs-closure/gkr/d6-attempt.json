@@ -1,0 +1,11 @@
+{
+  "available_before_kib": 2785696,
+  "virtual_memory_cap_bytes": 1644593152,
+  "fixture": "basic",
+  "seed": 42,
+  "depth": 6,
+  "started": "2026-12-04T17:38:27.673037+00:00",
+  "status": "failed",
+  "exit_code": 134,
+  "ended": "2026-12-04T17:38:30.645845+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "fixture": {
+    "depth": 8,
+    "seed": 42,
+    "variant": "basic"
+  },
+  "reason": "bridge fixture has nonzero constraint residuals",
+  "scenario": "bridge_fixture_gkr_only",
+  "status": "execution_failed",
+  "verification": null
+}

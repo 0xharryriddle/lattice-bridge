@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-04T20:58:35.620056+00:00",
+  "memory_max_bytes": 587202560,
+  "swap_max_bytes": 0,
+  "ram_floor_bytes": 1181116007,
+  "disk_floor_bytes": 2147483648,
+  "cpu_affinity": [
+    11
+  ],
+  "timeout_s": 35,
+  "before_available_mem_bytes": 1785982976,
+  "before_available_disk_bytes": 6719426560,
+  "min_sampled_available_mem_bytes": 1785982976,
+  "min_sampled_available_disk_bytes": 6719426560,
+  "admitted": false,
+  "stop_reason": "not admitted: memory or disk headroom",
+  "exit_code": 75,
+  "elapsed_s": 0.0003689610166475177,
+  "scope_memory_peak_bytes": 6426624,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  }
+}

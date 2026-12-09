@@ -1,0 +1,83 @@
+{
+  "retrieved_utc": "2026-12-04T17:49:37.051289+00:00",
+  "origin": "https://github.com/malb/lattice-estimator.git",
+  "commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+  "commit_time": "2026-11-27T14:42:27Z",
+  "root_tree_sha1": "78e72669c6ca50c398ccbfcb197c06b6ec45ed99",
+  "estimator_tree_sha1": "099ef4ee60dd8a5c4ea076bf334913f7acb6a444",
+  "tool": "git version 2.56.1",
+  "shallow_depth": 1,
+  "git_pack_bytes": 117660,
+  "verification": {
+    "canonical_commit_sha1_matches": true,
+    "git_fsck_full_exit": 0,
+    "git_verify_pack_exit": 0,
+    "git_verify_pack_summary": [
+      "non delta: 69 objects",
+      "chain length = 1: 6 objects"
+    ],
+    "zip_crc_check": "passed",
+    "git_archive_commit_comment": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+    "all_tracked_paths_and_git_blob_ids_verified": 63,
+    "scope": "transport/commit and content identity, not a signature trust assertion"
+  },
+  "archive": {
+    "file": "lattice-estimator-67e4e7d7f658b572128c22698a0fb6226e1e8358.zip",
+    "sha256": "cad30adae2fab7ed6015cb3ed4e31e4b09feb9d0a3dd345bfd816f9643521cd9",
+    "bytes": 126902,
+    "built_by": "git archive --format=zip <commit>",
+    "license_reference": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/README.rst#license"
+  },
+  "source_files": {
+    ".github/workflows/tests.yml": {
+      "sha256": "32de6b8cbb5532d1b31160a35f5add14bfbb8ba41ceb66ea0dfddf970230041a",
+      "git_blob_sha1": "a49bc85a7fe6e5b67930da0970bbe234f87079c8",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/.github/workflows/tests.yml"
+    },
+    "README.rst": {
+      "sha256": "9c813613ca13d00da3706f9376b905c2962bcaf448ff4443f3c2ebdefbc03d22",
+      "git_blob_sha1": "26dffbb37fa545bd00791c24d0753d71c6cbbbf1",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/README.rst"
+    },
+    "estimator/__init__.py": {
+      "sha256": "e002e825d7245ce39c9a388456b9ffb2a3ec326d39c14c4efb8f964843907cdd",
+      "git_blob_sha1": "1c7c11f514023b06d033a9755e672f38a5ccc83e",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/__init__.py"
+    },
+    "estimator/sis_parameters.py": {
+      "sha256": "726ae10ed711cf8f9a42efa07b6d7ed00c67dbb28f0f4f97bbac3bb7c8d59b4c",
+      "git_blob_sha1": "58086dda0c703dbffe3fa2e3b7171d82d36f8799",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis_parameters.py"
+    },
+    "estimator/sis.py": {
+      "sha256": "dc923211ffb56f9a37d69a5c3ec1fe4be07df1930c7f31aaf06268c462ca6168",
+      "git_blob_sha1": "19b88eac62a128c89e75e05cd96f28f6d85b10b9",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis.py"
+    },
+    "estimator/sis_lattice.py": {
+      "sha256": "106d465645dc12f8846d826dfcab6d8404f099d4f6b3458ac54c652525709d60",
+      "git_blob_sha1": "e1b2db1f44757a0f0377a962d4e22085ee11ed84",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis_lattice.py"
+    },
+    "estimator/sis_large_norm.py": {
+      "sha256": "0f0f0e00052896f48b3404e543ae3652f45c95e8b9e7365f0f9f5fd6bd7047db",
+      "git_blob_sha1": "58153f08ad5e10b0e7d428d650fb03f4a7dc481f",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis_large_norm.py"
+    },
+    "estimator/reduction.py": {
+      "sha256": "b1354702c88a8309f78d373ae7f4b0b4347799abfd1a13c07e0fa75bf87bd59a",
+      "git_blob_sha1": "56ddc0e782b0a45257722eabfad8599027dc2611",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/reduction.py"
+    },
+    "estimator/conf.py": {
+      "sha256": "b8270fcc702ef72e00308fc691112f374da4d0d0395665b7c244c9b99b77f7dd",
+      "git_blob_sha1": "702fe83c99499e81a55de5e27c23aafab32a2945",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/conf.py"
+    },
+    "estimator/cost.py": {
+      "sha256": "f1424722796fcdda2dd65957e317ae610af9c04cc2473c29b35ffc7ae0939f60",
+      "git_blob_sha1": "9501e1bf11a348a3bf922b90b67a46b44764c37f",
+      "url": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/cost.py"
+    }
+  }
+}

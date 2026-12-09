@@ -1,0 +1,93 @@
+{
+  "outcome": "native_OG_accepted_on_three_frozen_messages",
+  "source": {
+    "commit": "ec20ea40fe6be6260e3cdbb96dc5f9cae6bdca00",
+    "root_tree": "182d6492c6039d5661446783aec5717b37313b7b",
+    "trees_including_root": 25,
+    "verified_blobs": 78,
+    "archive_sha256": "fe491a85256aee4dc7c2d6d2a905016f98280ccd58e6c1f9c5f6c5781955d460",
+    "git_commit_id_recomputed": true,
+    "source_csv_sha256": "7e15c3baf710cfe310306276ac1483669f4bb48e6ad557e1af66075df2ac9468",
+    "upstream_lockfiles": 0,
+    "github_signature_report": "valid",
+    "offline_independent_gpg_key_check": false
+  },
+  "registry": {
+    "locked_archives": 101,
+    "locked_archive_bytes": 10195063,
+    "downloaded_archives": 1,
+    "accounted_https_response_bytes": 5413502
+  },
+  "fixture_sha256": "a4cf6fc57d855cb6eb8cfd8467d0cd3de55f6495f6b30b8691ec541d04cfe514",
+  "lock_sha256": "1a3e9b66caa86c7e1d08bf106d8a780e7aa10e9cb13d75450630c79871c6ee13",
+  "binary_sha256": "f5af471ab6a3959a32919fb716ed49db07bb5147d985706b35f1463bd2136db9",
+  "profile": "opt-level 3, no LTO, no incremental, codegen-units 16, panic abort; direct OG, no WHIR, no tracing subscriber; one logical CPU and one Rayon worker",
+  "attempts": {
+    "warmup_proofs_and_verifications": 3,
+    "timed_proofs_and_verifications": 18,
+    "separate_saved_proof_replays": 3,
+    "rejections": 0
+  },
+  "timer": "std::time::Instant around upstream prove()/verify() only. Independent sponge/reference state construction, challenge derivation, state comparisons, serialization, strict decoding and disk IO excluded.",
+  "wire": "Emitted OG FFI framing: one canonical little-endian 32-byte BN254 scalar per transcript element; exact OG grammar length; no public state, digest, padding or framing header counted.",
+  "scope": "Permutation batches only. Public padding, inter-block sponge linkage and final digest checked by harness against independently computed 25-lane reference states. Three distinct messages, only the 82-byte account message is the seed-42 bridge input; the other two are XKCP public boundary vectors. No bridge installation, matched speedup, P128, WHIR, recursive verification, folding, gas, or end-to-end result.",
+  "cases": [
+    {
+      "case": "basic-d6-s42-account",
+      "raw_bytes": 82,
+      "exact_permutations_per_proof": 1,
+      "timed_pairs": 6,
+      "accepted_timed_pairs": 6,
+      "canonical_proof_bytes": 200160,
+      "proof_sha256": "f451d46a250b04aa2a0f438e6890972c3d63faab9992ff611e2919ed77363e7b",
+      "prove_ns": {
+        "median": 123827610.5,
+        "min": 122228332,
+        "max": 125888952
+      },
+      "verify_ns": {
+        "median": 60410381.5,
+        "min": 59953579,
+        "max": 65390400
+      }
+    },
+    {
+      "case": "xkcp-1088",
+      "raw_bytes": 136,
+      "exact_permutations_per_proof": 2,
+      "timed_pairs": 6,
+      "accepted_timed_pairs": 6,
+      "canonical_proof_bytes": 217888,
+      "proof_sha256": "cb4e41f28105bcd47c506d75cfe39f1b0df3aecb6ddc37a5fcbae52dac6df38e",
+      "prove_ns": {
+        "median": 176336486.0,
+        "min": 172969124,
+        "max": 179579846
+      },
+      "verify_ns": {
+        "median": 66589514.0,
+        "min": 65315935,
+        "max": 70083362
+      }
+    },
+    {
+      "case": "xkcp-1096",
+      "raw_bytes": 137,
+      "exact_permutations_per_proof": 2,
+      "timed_pairs": 6,
+      "accepted_timed_pairs": 6,
+      "canonical_proof_bytes": 217888,
+      "proof_sha256": "b3fc37bdee2889ec9975049a4a7d74dc00c94aef04be7f638f74d0cb09e511a4",
+      "prove_ns": {
+        "median": 175771569.5,
+        "min": 174168852,
+        "max": 179967587
+      },
+      "verify_ns": {
+        "median": 66394464.0,
+        "min": 64852453,
+        "max": 67607201
+      }
+    }
+  ]
+}

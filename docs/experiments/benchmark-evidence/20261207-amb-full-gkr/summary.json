@@ -1,0 +1,69 @@
+{
+  "machine": {
+    "commit": "8ff89dca00c64a2820ee214f1ba1a15a7ba72b93",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "ram_total_mib": 15688,
+    "kernel": "7.0.0-44-generic",
+    "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+    "pinned_cpu": 11,
+    "rayon_num_threads": 1,
+    "binary_sha256": "8938e8f3b1d10e2c821dc6dd764319f83db77859ca49fc3de65734b91390210d"
+  },
+  "runs": 10,
+  "summary": [
+    {
+      "fixture": "fixed",
+      "op": "prove-tgk",
+      "n": 10,
+      "median_ms": 5723.263252,
+      "stdev_ms": 599.6095118937934,
+      "min_ms": 4998.176869,
+      "max_ms": 7213.046685,
+      "proof_bytes": [
+        2527049
+      ],
+      "max_rss_mib": 1197.484375
+    },
+    {
+      "fixture": "fixed",
+      "op": "prove-gkr",
+      "n": 10,
+      "median_ms": 6477.4595785,
+      "stdev_ms": 214.44566891455244,
+      "min_ms": 6330.089779,
+      "max_ms": 7043.824326,
+      "proof_bytes": [
+        1566301
+      ],
+      "max_rss_mib": 1194.37890625
+    },
+    {
+      "fixture": "fixed",
+      "op": "verify-tgk",
+      "n": 10,
+      "median_ms": 2428.4531964999996,
+      "stdev_ms": 115.4204792533864,
+      "min_ms": 2331.729584,
+      "max_ms": 2674.370054,
+      "proof_bytes": [
+        2527049
+      ],
+      "max_rss_mib": 787.3046875
+    },
+    {
+      "fixture": "fixed",
+      "op": "verify-gkr",
+      "n": 10,
+      "median_ms": 5586.588764,
+      "stdev_ms": 171.53476621644396,
+      "min_ms": 5226.033187,
+      "max_ms": 5755.360075,
+      "proof_bytes": [
+        1566301
+      ],
+      "max_rss_mib": 785.42578125
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,22 @@
+relation-test.log
+running 11 tests
+test fixture::tests::d6_d8_are_exact_inclusions_under_the_encoded_header ... ok
+test ir::circuit::tests::d6_d8_complete_assignments_have_zero_residuals ... ok
+test ir::circuit::tests::public_header_predicate_rejects_changed_assignments ... ok
+test ir::circuit::tests::trie_digest_is_checked_on_the_same_circuit_after_input_mutation ... ok
+test keccak::round::tests::chi_lane_circuit_matches_boolean_truth_table ... ok
+test keccak::round::tests::permutation_of_zero_matches_xkcp_lanes ... ok
+test keccak::round::tests::test_chi_eval_known ... ok
+test keccak::round::tests::test_iota_inplace ... ok
+test keccak::round::tests::test_pi_eval_permutation ... ok
+test keccak::round::tests::test_rho_eval_identity ... ok
+test keccak::round::tests::test_xor_field ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.21s
+
+vector-test.log
+running 3 tests
+test bit_padding_and_trace_count_full_permutations_not_rounds ... ok
+test ethereum_keccak_256_known_answers ... ok
+test rejects_noncanonical_public_padding_or_field_bits ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+

@@ -1,0 +1,21 @@
+{
+  "scenario": "bridge_fixture_gkr_only",
+  "variant": "basic",
+  "depth": 8,
+  "seed": 42,
+  "layers": 171,
+  "gates": 5977150,
+  "input_count": 13881,
+  "residual_count": 16910,
+  "build_time_ms": 87.496622,
+  "gkr_prove_ms": 1239.297982,
+  "statement_hash_check_ms": 655.952431,
+  "statement_hash_check_ok": true,
+  "gkr_public_verify_ms": 977.638142,
+  "gkr_public_verify_ok": true,
+  "proof_bundle_bincode_bytes": 406285,
+  "proof_bundle_json_pretty_bytes": 2806849,
+  "calldata_bytes": null,
+  "fixture_message_keccak_blocks": 1,
+  "fixture_mpt_keccak_blocks": 8
+}

@@ -1,0 +1,2 @@
+error: failed to download `p3-challenger v0.5.1`
+  attempting to make an HTTP request, but --offline was specified

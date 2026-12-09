@@ -1,0 +1,19 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/baseline-harness/Cargo.toml
+workspace: /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.27s
+     Running unittests src/lib.rs (target/release/deps/devirgo-98c26578c0a3f9b3)
+
+running 9 tests
+test gkr::rs_gkr::tests::honest_frame_accepts_and_every_part_is_bound ... ok
+test research_fri::tests::byte_verifier_requires_every_opening ... ok
+test research_fri::tests::fold_matches_polynomial_parity ... ok
+test research_fri::tests::folds_reach_the_claimed_constant ... ok
+test research_fri::tests::merkle_full_digest_vectors ... ok
+test research_fri::tests::octic_basis_and_canonical_coordinates ... ok
+test research_fri::tests::repeated_positions_still_require_all_query_paths ... ok
+test research_fri::tests::sequential_wire_vector ... ok
+test research_fri::tests::shapes_are_verifier_policy_not_proof_metadata ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 0.06s
+

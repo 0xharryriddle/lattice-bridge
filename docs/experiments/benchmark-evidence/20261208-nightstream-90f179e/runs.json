@@ -1,0 +1,109 @@
+{
+  "config": {
+    "commit": "7e5418035704e2bf6185b12165a0cb94b2e39b90"
+  },
+  "source_files_verified": 208,
+  "snapshot_tree": "0dcc8ed50c9a7f71b983a839c7df77e09dddff42",
+  "nightstream_bundle_sha256": "f65e6591418ef58df09810b481e72af13118654f5d241478c28e47a9a0424a51",
+  "toolchain": "rustc 1.97.0-nightly (f53b654a8 2026-04-30)\nbinary: rustc\ncommit-hash: f53b654a8882fd5fc036c4ca7a4ff41ce32497a6\ncommit-date: 2026-04-30\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.0-nightly\nLLVM version: 22.1.4",
+  "build_seconds": 181.2226643562317,
+  "nightstream_lock": "name = \"neo-ajtai\"\nversion = \"0.1.0\"\nsource = \"git+https://github.com/LFDT-Nightstream/Nightstream.git#90f179e5609a0207c1c3c2be6f4b5a3557d4cf46\"",
+  "cpu": "Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1658       23061           1        7836       30440\nSwap:              0           0           0",
+  "fresh_processes": [
+    {
+      "run": "warmup",
+      "exit": 0,
+      "wall_s": 257.1186554431915,
+      "max_rss_kib": 4797212,
+      "cpu_user_s": 248.326442,
+      "cpu_sys_s": 7.39684
+    },
+    {
+      "run": "r01",
+      "exit": 0,
+      "wall_s": 257.63929772377014,
+      "max_rss_kib": 4797012,
+      "cpu_user_s": 248.664109,
+      "cpu_sys_s": 7.655504
+    },
+    {
+      "run": "r02",
+      "exit": 0,
+      "wall_s": 252.56140422821045,
+      "max_rss_kib": 4797084,
+      "cpu_user_s": 243.530325,
+      "cpu_sys_s": 7.376029
+    },
+    {
+      "run": "r03",
+      "exit": 0,
+      "wall_s": 255.71711587905884,
+      "max_rss_kib": 4797156,
+      "cpu_user_s": 247.394107,
+      "cpu_sys_s": 7.264416
+    },
+    {
+      "run": "r04",
+      "exit": 0,
+      "wall_s": 264.4961106777191,
+      "max_rss_kib": 4797308,
+      "cpu_user_s": 253.7054,
+      "cpu_sys_s": 7.439133
+    },
+    {
+      "run": "r05",
+      "exit": 0,
+      "wall_s": 261.4306263923645,
+      "max_rss_kib": 4797104,
+      "cpu_user_s": 251.574061,
+      "cpu_sys_s": 7.665872
+    },
+    {
+      "run": "r06",
+      "exit": 0,
+      "wall_s": 273.8361008167267,
+      "max_rss_kib": 4797160,
+      "cpu_user_s": 259.740398,
+      "cpu_sys_s": 7.840048
+    },
+    {
+      "run": "r07",
+      "exit": 0,
+      "wall_s": 265.1087911128998,
+      "max_rss_kib": 4797092,
+      "cpu_user_s": 254.453395,
+      "cpu_sys_s": 7.570056
+    },
+    {
+      "run": "r08",
+      "exit": 0,
+      "wall_s": 258.0831813812256,
+      "max_rss_kib": 4797072,
+      "cpu_user_s": 249.383207,
+      "cpu_sys_s": 7.470186
+    },
+    {
+      "run": "r09",
+      "exit": 0,
+      "wall_s": 248.35734486579895,
+      "max_rss_kib": 4797012,
+      "cpu_user_s": 240.065798,
+      "cpu_sys_s": 7.408387
+    },
+    {
+      "run": "r10",
+      "exit": 0,
+      "wall_s": 252.36673307418823,
+      "max_rss_kib": 4797100,
+      "cpu_user_s": 244.695987,
+      "cpu_sys_s": 7.307689
+    }
+  ],
+  "group_b_process": {
+    "exit": 0,
+    "wall_s": 2543.918231487274,
+    "max_rss_kib": 4797148
+  }
+}

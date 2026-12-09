@@ -1,0 +1,795 @@
+{
+  "cells": {
+    "9628255/d6": {
+      "timed": {
+        "prove_ms": {
+          "n": 30,
+          "median": 200.09,
+          "stdev": 14.566,
+          "min": 188.357,
+          "max": 238.15
+        },
+        "bundle_check_ms": {
+          "n": 30,
+          "median": 48.744,
+          "stdev": 4.151,
+          "min": 44.169,
+          "max": 61.062
+        },
+        "gkr_verify_ms": {
+          "n": 30,
+          "median": 0.019,
+          "stdev": 0.003,
+          "min": 0.015,
+          "max": 0.025
+        },
+        "eval_ms": {
+          "n": 30,
+          "median": 2.869,
+          "stdev": 0.536,
+          "min": 2.265,
+          "max": 4.573
+        },
+        "bundle_new_ms": {
+          "n": 30,
+          "median": 49.264,
+          "stdev": 3.561,
+          "min": 44.722,
+          "max": 57.314
+        }
+      },
+      "warmup_first_iter": {
+        "prove_ms": {
+          "n": 3,
+          "median": 200.088,
+          "stdev": 7.97,
+          "min": 193.113,
+          "max": 209.014
+        },
+        "bundle_check_ms": {
+          "n": 3,
+          "median": 48.964,
+          "stdev": 2.277,
+          "min": 48.83,
+          "max": 52.839
+        },
+        "gkr_verify_ms": {
+          "n": 3,
+          "median": 0.018,
+          "stdev": 0.001,
+          "min": 0.017,
+          "max": 0.019
+        },
+        "eval_ms": {
+          "n": 3,
+          "median": 4.604,
+          "stdev": 0.615,
+          "min": 4.492,
+          "max": 5.609
+        },
+        "bundle_new_ms": {
+          "n": 3,
+          "median": 54.606,
+          "stdev": 2.557,
+          "min": 50.344,
+          "max": 54.922
+        }
+      },
+      "gkr_verifier_result": [
+        "Verification failed: invalid gate type Dummy in non-input layer 1"
+      ],
+      "proof_bytes_json_pretty_bincode": [
+        [
+          2594136,
+          377397
+        ]
+      ],
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 387.055,
+        "stdev": 0.018,
+        "min": 387.031,
+        "max": 387.066
+      }
+    },
+    "fc09bc3/d6": {
+      "timed": {
+        "prove_ms": {
+          "n": 30,
+          "median": 199.53,
+          "stdev": 26.081,
+          "min": 165.926,
+          "max": 252.002
+        },
+        "bundle_check_ms": {
+          "n": 30,
+          "median": 49.031,
+          "stdev": 5.354,
+          "min": 40.948,
+          "max": 63.485
+        },
+        "gkr_verify_ms": {
+          "n": 30,
+          "median": 0.017,
+          "stdev": 0.003,
+          "min": 0.015,
+          "max": 0.029
+        },
+        "eval_ms": {
+          "n": 30,
+          "median": 2.925,
+          "stdev": 0.493,
+          "min": 2.102,
+          "max": 4.274
+        },
+        "bundle_new_ms": {
+          "n": 30,
+          "median": 49.754,
+          "stdev": 6.464,
+          "min": 40.776,
+          "max": 71.219
+        }
+      },
+      "warmup_first_iter": {
+        "prove_ms": {
+          "n": 3,
+          "median": 177.318,
+          "stdev": 30.238,
+          "min": 175.323,
+          "max": 228.666
+        },
+        "bundle_check_ms": {
+          "n": 3,
+          "median": 45.681,
+          "stdev": 5.303,
+          "min": 42.809,
+          "max": 53.087
+        },
+        "gkr_verify_ms": {
+          "n": 3,
+          "median": 0.017,
+          "stdev": 0.002,
+          "min": 0.015,
+          "max": 0.018
+        },
+        "eval_ms": {
+          "n": 3,
+          "median": 5.657,
+          "stdev": 1.42,
+          "min": 4.651,
+          "max": 7.454
+        },
+        "bundle_new_ms": {
+          "n": 3,
+          "median": 47.219,
+          "stdev": 4.679,
+          "min": 45.933,
+          "max": 54.603
+        }
+      },
+      "gkr_verifier_result": [
+        "Verification failed: invalid gate type Dummy in non-input layer 1"
+      ],
+      "proof_bytes_json_pretty_bincode": [
+        [
+          2594120,
+          377397
+        ]
+      ],
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 387.043,
+        "stdev": 0.066,
+        "min": 387.004,
+        "max": 387.133
+      }
+    },
+    "fc09bc3/d8": {
+      "timed": {
+        "prove_ms": {
+          "n": 30,
+          "median": 201.453,
+          "stdev": 15.903,
+          "min": 172.431,
+          "max": 247.909
+        },
+        "bundle_check_ms": {
+          "n": 30,
+          "median": 50.667,
+          "stdev": 3.533,
+          "min": 44.987,
+          "max": 60.665
+        },
+        "gkr_verify_ms": {
+          "n": 30,
+          "median": 0.016,
+          "stdev": 0.003,
+          "min": 0.015,
+          "max": 0.032
+        },
+        "eval_ms": {
+          "n": 30,
+          "median": 2.75,
+          "stdev": 0.352,
+          "min": 2.228,
+          "max": 3.638
+        },
+        "bundle_new_ms": {
+          "n": 30,
+          "median": 50.117,
+          "stdev": 4.224,
+          "min": 44.993,
+          "max": 62.754
+        }
+      },
+      "warmup_first_iter": {
+        "prove_ms": {
+          "n": 3,
+          "median": 228.897,
+          "stdev": 13.801,
+          "min": 206.076,
+          "max": 230.932
+        },
+        "bundle_check_ms": {
+          "n": 3,
+          "median": 53.049,
+          "stdev": 3.323,
+          "min": 51.212,
+          "max": 57.662
+        },
+        "gkr_verify_ms": {
+          "n": 3,
+          "median": 0.02,
+          "stdev": 0.005,
+          "min": 0.016,
+          "max": 0.026
+        },
+        "eval_ms": {
+          "n": 3,
+          "median": 6.075,
+          "stdev": 0.662,
+          "min": 5.568,
+          "max": 6.879
+        },
+        "bundle_new_ms": {
+          "n": 3,
+          "median": 58.891,
+          "stdev": 4.53,
+          "min": 51.829,
+          "max": 60.274
+        }
+      },
+      "gkr_verifier_result": [
+        "Verification failed: invalid gate type Dummy in non-input layer 1"
+      ],
+      "proof_bytes_json_pretty_bincode": [
+        [
+          2594148,
+          377397
+        ]
+      ],
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 386.984,
+        "stdev": 0.169,
+        "min": 386.84,
+        "max": 387.176
+      }
+    },
+    "head-95b53d7/d6": {
+      "timed": {
+        "prove_ms": {
+          "n": 30,
+          "median": 215.281,
+          "stdev": 25.63,
+          "min": 181.65,
+          "max": 302.397
+        },
+        "bundle_check_ms": {
+          "n": 30,
+          "median": 51.571,
+          "stdev": 3.801,
+          "min": 44.938,
+          "max": 58.192
+        },
+        "gkr_verify_ms": {
+          "n": 30,
+          "median": 0.016,
+          "stdev": 0.002,
+          "min": 0.015,
+          "max": 0.026
+        },
+        "eval_ms": {
+          "n": 30,
+          "median": 2.695,
+          "stdev": 0.37,
+          "min": 2.357,
+          "max": 3.859
+        },
+        "bundle_new_ms": {
+          "n": 30,
+          "median": 51.771,
+          "stdev": 3.821,
+          "min": 44.773,
+          "max": 59.63
+        }
+      },
+      "warmup_first_iter": {
+        "prove_ms": {
+          "n": 3,
+          "median": 218.142,
+          "stdev": 14.79,
+          "min": 213.427,
+          "max": 241.074
+        },
+        "bundle_check_ms": {
+          "n": 3,
+          "median": 52.954,
+          "stdev": 2.536,
+          "min": 52.461,
+          "max": 57.079
+        },
+        "gkr_verify_ms": {
+          "n": 3,
+          "median": 0.021,
+          "stdev": 0.002,
+          "min": 0.017,
+          "max": 0.021
+        },
+        "eval_ms": {
+          "n": 3,
+          "median": 6.12,
+          "stdev": 0.102,
+          "min": 6.076,
+          "max": 6.27
+        },
+        "bundle_new_ms": {
+          "n": 3,
+          "median": 54.414,
+          "stdev": 1.697,
+          "min": 54.124,
+          "max": 57.198
+        }
+      },
+      "gkr_verifier_result": [
+        "Verification failed: invalid gate type Dummy in non-input layer 1"
+      ],
+      "proof_bytes_json_pretty_bincode": [
+        [
+          2594155,
+          377397
+        ]
+      ],
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 386.953,
+        "stdev": 0.04,
+        "min": 386.926,
+        "max": 387.004
+      }
+    },
+    "head-95b53d7/d8": {
+      "timed": {
+        "prove_ms": {
+          "n": 30,
+          "median": 192.026,
+          "stdev": 15.203,
+          "min": 178.609,
+          "max": 233.69
+        },
+        "bundle_check_ms": {
+          "n": 30,
+          "median": 47.25,
+          "stdev": 4.486,
+          "min": 41.727,
+          "max": 61.866
+        },
+        "gkr_verify_ms": {
+          "n": 30,
+          "median": 0.017,
+          "stdev": 0.003,
+          "min": 0.014,
+          "max": 0.027
+        },
+        "eval_ms": {
+          "n": 30,
+          "median": 2.563,
+          "stdev": 0.409,
+          "min": 2.2,
+          "max": 4.11
+        },
+        "bundle_new_ms": {
+          "n": 30,
+          "median": 46.411,
+          "stdev": 4.303,
+          "min": 41.015,
+          "max": 58.32
+        }
+      },
+      "warmup_first_iter": {
+        "prove_ms": {
+          "n": 3,
+          "median": 188.823,
+          "stdev": 16.188,
+          "min": 184.38,
+          "max": 214.374
+        },
+        "bundle_check_ms": {
+          "n": 3,
+          "median": 51.906,
+          "stdev": 7.477,
+          "min": 47.893,
+          "max": 62.376
+        },
+        "gkr_verify_ms": {
+          "n": 3,
+          "median": 0.016,
+          "stdev": 0.002,
+          "min": 0.015,
+          "max": 0.018
+        },
+        "eval_ms": {
+          "n": 3,
+          "median": 5.003,
+          "stdev": 0.767,
+          "min": 4.67,
+          "max": 6.134
+        },
+        "bundle_new_ms": {
+          "n": 3,
+          "median": 53.454,
+          "stdev": 3.381,
+          "min": 48.946,
+          "max": 55.566
+        }
+      },
+      "gkr_verifier_result": [
+        "Verification failed: invalid gate type Dummy in non-input layer 1"
+      ],
+      "proof_bytes_json_pretty_bincode": [
+        [
+          2594012,
+          377397
+        ]
+      ],
+      "peak_rss_mib": {
+        "n": 3,
+        "median": 387.102,
+        "stdev": 0.117,
+        "min": 386.914,
+        "max": 387.129
+      }
+    }
+  },
+  "structure": {
+    "9628255/d6": {
+      "build_ms": 182.96216700000002,
+      "depth": 6,
+      "gate_types_non_input": {
+        "Add": 266,
+        "Dummy": 1600,
+        "Naab": 38666,
+        "Not": 92,
+        "Relay": 232996,
+        "Sum": 3,
+        "Xor": 116320
+      },
+      "input_gates": 2442,
+      "keccak_circuit_input_bits": 2176,
+      "keccak_message_bits_after_fixture_pad": 1088,
+      "keccak_permutations_in_circuit": 1,
+      "kind": "structure",
+      "layers": 219,
+      "max_layer_gates": 4308,
+      "mpt_node_bytes": 0,
+      "mpt_nodes": 6,
+      "public_inputs": 1162,
+      "seed": 42,
+      "subcircuits": [
+        {
+          "gates": 4,
+          "input_gates": 1,
+          "layers": 3,
+          "name": "rlp"
+        },
+        {
+          "gates": 705,
+          "input_gates": 224,
+          "layers": 4,
+          "name": "mpt"
+        },
+        {
+          "gates": 391552,
+          "input_gates": 2176,
+          "layers": 219,
+          "name": "keccak"
+        },
+        {
+          "gates": 124,
+          "input_gates": 41,
+          "layers": 3,
+          "name": "finality"
+        }
+      ],
+      "total_gates": 392385,
+      "layer_gates_first4": [
+        2442,
+        4308,
+        1634,
+        1601
+      ],
+      "keccak_input_blocks_allocated": 2,
+      "keccak_blocks_absorbed": 1,
+      "correction_2026_12_03": "keccak_permutations_in_circuit was 2 = input blocks allocated (2176/1088); circuit absorbs 1 block and runs one 24-round gadget (219 = 3 + 24x9 layers). See runs_structure/."
+    },
+    "fc09bc3/d6": {
+      "build_ms": 171.959636,
+      "depth": 6,
+      "gate_types_non_input": {
+        "Add": 266,
+        "Dummy": 1600,
+        "Naab": 38666,
+        "Not": 92,
+        "Relay": 232996,
+        "Sum": 3,
+        "Xor": 116320
+      },
+      "input_gates": 2442,
+      "keccak_circuit_input_bits": 2176,
+      "keccak_message_bits_after_fixture_pad": 1088,
+      "keccak_permutations_in_circuit": 1,
+      "kind": "structure",
+      "layers": 219,
+      "max_layer_gates": 4308,
+      "mpt_node_bytes": 0,
+      "mpt_nodes": 6,
+      "public_inputs": 1162,
+      "seed": 42,
+      "subcircuits": [
+        {
+          "gates": 4,
+          "input_gates": 1,
+          "layers": 3,
+          "name": "rlp"
+        },
+        {
+          "gates": 705,
+          "input_gates": 224,
+          "layers": 4,
+          "name": "mpt"
+        },
+        {
+          "gates": 391552,
+          "input_gates": 2176,
+          "layers": 219,
+          "name": "keccak"
+        },
+        {
+          "gates": 124,
+          "input_gates": 41,
+          "layers": 3,
+          "name": "finality"
+        }
+      ],
+      "total_gates": 392385,
+      "layer_gates_first4": [
+        2442,
+        4308,
+        1634,
+        1601
+      ],
+      "keccak_input_blocks_allocated": 2,
+      "keccak_blocks_absorbed": 1,
+      "correction_2026_12_03": "keccak_permutations_in_circuit was 2 = input blocks allocated (2176/1088); circuit absorbs 1 block and runs one 24-round gadget (219 = 3 + 24x9 layers). See runs_structure/."
+    },
+    "fc09bc3/d8": {
+      "build_ms": 194.857048,
+      "depth": 8,
+      "gate_types_non_input": {
+        "Add": 330,
+        "Dummy": 1600,
+        "Naab": 38730,
+        "Not": 92,
+        "Relay": 232996,
+        "Sum": 3,
+        "Xor": 116320
+      },
+      "input_gates": 2506,
+      "keccak_circuit_input_bits": 2176,
+      "keccak_message_bits_after_fixture_pad": 1088,
+      "keccak_permutations_in_circuit": 1,
+      "kind": "structure",
+      "layers": 219,
+      "max_layer_gates": 4436,
+      "mpt_node_bytes": 0,
+      "mpt_nodes": 8,
+      "public_inputs": 1162,
+      "seed": 42,
+      "subcircuits": [
+        {
+          "gates": 4,
+          "input_gates": 1,
+          "layers": 3,
+          "name": "rlp"
+        },
+        {
+          "gates": 897,
+          "input_gates": 288,
+          "layers": 4,
+          "name": "mpt"
+        },
+        {
+          "gates": 391552,
+          "input_gates": 2176,
+          "layers": 219,
+          "name": "keccak"
+        },
+        {
+          "gates": 124,
+          "input_gates": 41,
+          "layers": 3,
+          "name": "finality"
+        }
+      ],
+      "total_gates": 392577,
+      "layer_gates_first4": [
+        2506,
+        4436,
+        1634,
+        1601
+      ],
+      "keccak_input_blocks_allocated": 2,
+      "keccak_blocks_absorbed": 1,
+      "correction_2026_12_03": "keccak_permutations_in_circuit was 2 = input blocks allocated (2176/1088); circuit absorbs 1 block and runs one 24-round gadget (219 = 3 + 24x9 layers). See runs_structure/."
+    },
+    "head-95b53d7/d6": {
+      "build_ms": 190.741439,
+      "depth": 6,
+      "gate_types_non_input": {
+        "Add": 266,
+        "Dummy": 1600,
+        "Naab": 38666,
+        "Not": 92,
+        "Relay": 232996,
+        "Sum": 3,
+        "Xor": 116320
+      },
+      "input_gates": 2442,
+      "keccak_circuit_input_bits": 2176,
+      "keccak_message_bits_after_fixture_pad": 1088,
+      "keccak_permutations_in_circuit": 1,
+      "kind": "structure",
+      "layers": 219,
+      "max_layer_gates": 4308,
+      "mpt_node_bytes": 0,
+      "mpt_nodes": 6,
+      "public_inputs": 1162,
+      "seed": 42,
+      "subcircuits": [
+        {
+          "gates": 4,
+          "input_gates": 1,
+          "layers": 3,
+          "name": "rlp"
+        },
+        {
+          "gates": 705,
+          "input_gates": 224,
+          "layers": 4,
+          "name": "mpt"
+        },
+        {
+          "gates": 391552,
+          "input_gates": 2176,
+          "layers": 219,
+          "name": "keccak"
+        },
+        {
+          "gates": 124,
+          "input_gates": 41,
+          "layers": 3,
+          "name": "finality"
+        }
+      ],
+      "total_gates": 392385,
+      "layer_gates_first4": [
+        2442,
+        4308,
+        1634,
+        1601
+      ],
+      "keccak_input_blocks_allocated": 2,
+      "keccak_blocks_absorbed": 1,
+      "correction_2026_12_03": "keccak_permutations_in_circuit was 2 = input blocks allocated (2176/1088); circuit absorbs 1 block and runs one 24-round gadget (219 = 3 + 24x9 layers). See runs_structure/."
+    },
+    "head-95b53d7/d8": {
+      "build_ms": 162.20862599999998,
+      "depth": 8,
+      "gate_types_non_input": {
+        "Add": 330,
+        "Dummy": 1600,
+        "Naab": 38730,
+        "Not": 92,
+        "Relay": 232996,
+        "Sum": 3,
+        "Xor": 116320
+      },
+      "input_gates": 2506,
+      "keccak_circuit_input_bits": 2176,
+      "keccak_message_bits_after_fixture_pad": 1088,
+      "keccak_permutations_in_circuit": 1,
+      "kind": "structure",
+      "layers": 219,
+      "max_layer_gates": 4436,
+      "mpt_node_bytes": 0,
+      "mpt_nodes": 8,
+      "public_inputs": 1162,
+      "seed": 42,
+      "subcircuits": [
+        {
+          "gates": 4,
+          "input_gates": 1,
+          "layers": 3,
+          "name": "rlp"
+        },
+        {
+          "gates": 897,
+          "input_gates": 288,
+          "layers": 4,
+          "name": "mpt"
+        },
+        {
+          "gates": 391552,
+          "input_gates": 2176,
+          "layers": 219,
+          "name": "keccak"
+        },
+        {
+          "gates": 124,
+          "input_gates": 41,
+          "layers": 3,
+          "name": "finality"
+        }
+      ],
+      "total_gates": 392577,
+      "layer_gates_first4": [
+        2506,
+        4436,
+        1634,
+        1601
+      ],
+      "keccak_input_blocks_allocated": 2,
+      "keccak_blocks_absorbed": 1,
+      "correction_2026_12_03": "keccak_permutations_in_circuit was 2 = input blocks allocated (2176/1088); circuit absorbs 1 block and runs one 24-round gadget (219 = 3 + 24x9 layers). See runs_structure/."
+    }
+  },
+  "failures": [
+    {
+      "cell": "9628255/d8",
+      "round": 1,
+      "stderr_tail": [
+        "\tSignals delivered: 0",
+        "\tPage size (bytes): 4096",
+        "\tExit status: 101"
+      ]
+    },
+    {
+      "cell": "9628255/d8",
+      "round": 2,
+      "stderr_tail": [
+        "\tSignals delivered: 0",
+        "\tPage size (bytes): 4096",
+        "\tExit status: 101"
+      ]
+    },
+    {
+      "cell": "9628255/d8",
+      "round": 3,
+      "stderr_tail": [
+        "\tSignals delivered: 0",
+        "\tPage size (bytes): 4096",
+        "\tExit status: 101"
+      ]
+    }
+  ]
+}

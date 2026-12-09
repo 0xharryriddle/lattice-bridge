@@ -1,0 +1,5 @@
+# Result lines from the raw TLC log; host paths omitted.
+TLC2 Version 2026.12.03.193208 (rev: 5073dc5)
+Model checking completed. No error has been found.
+686 states generated, 401 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "p3-challenger",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-challenger/p3-challenger-0.5.1.crate",
+    "bytes": 22810,
+    "sha256": "af9bbcb18fe90271668259aacfc43455e328673c2b5c926cff0663edc8653e4d"
+  },
+  {
+    "name": "p3-dft",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-dft/p3-dft-0.5.1.crate",
+    "bytes": 29808,
+    "sha256": "17e7ba0dc20be075eab3f88f0cb820a0901f86218a1c46134e7c817d41597989"
+  },
+  {
+    "name": "p3-goldilocks",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-goldilocks/p3-goldilocks-0.5.1.crate",
+    "bytes": 86384,
+    "sha256": "d8102a8c85acee1f896c3764bef5fac908e6026dadfc557c185294970cce0746"
+  },
+  {
+    "name": "p3-matrix",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-matrix/p3-matrix-0.5.1.crate",
+    "bytes": 36447,
+    "sha256": "72bb78444459155c2e4711d71abbfef7b04cc2ba1fa83751ccab241b01957095"
+  },
+  {
+    "name": "p3-mds",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-mds/p3-mds-0.5.1.crate",
+    "bytes": 20846,
+    "sha256": "3cd514bf3e9bf9f1b7db2db96e5bd2972d9963dd62430de1e193d74522ae96a6"
+  },
+  {
+    "name": "p3-monty-31",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-monty-31/p3-monty-31-0.5.1.crate",
+    "bytes": 88954,
+    "sha256": "0d9340a650f07a6cd42a4e877017ba7b206df87fe50dfc3cf110f01a3c370bd1"
+  },
+  {
+    "name": "p3-poseidon1",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-poseidon1/p3-poseidon1-0.5.1.crate",
+    "bytes": 32741,
+    "sha256": "6dd56ae3a51ded1b77f7b1b21d0b157ae82b9d5ca8f2cba347c0b821fe771a79"
+  },
+  {
+    "name": "p3-poseidon2",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-poseidon2/p3-poseidon2-0.5.1.crate",
+    "bytes": 25408,
+    "sha256": "858aa1c33ec983dfbb8cfc553a213de19d8fde96485e54e6e952b9ac5e70bd4e"
+  },
+  {
+    "name": "p3-symmetric",
+    "version": "0.5.1",
+    "url": "https://static.crates.io/crates/p3-symmetric/p3-symmetric-0.5.1.crate",
+    "bytes": 9232,
+    "sha256": "1a9a3b20bb8104e52d45219a78d80654c8ac6a4781be0eaa3f3e999f5ae4b9b2"
+  },
+  {
+    "name": "spin",
+    "version": "0.10.0",
+    "url": "https://static.crates.io/crates/spin/spin-0.10.0.crate",
+    "bytes": 39654,
+    "sha256": "d5fe4ccb98d9c292d56fec89a5e07da7fc4cf0dc11e156b41793132775d3e591"
+  }
+]

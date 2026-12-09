@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["gkr", "probe"]
+
+[workspace.dependencies]
+ark-bn254 = { version = "0.5.0", features = ["std"] }
+ark-ec = { version = "0.5.0", features = ["std"] }
+ark-ff = { version = "0.5.0", features = ["asm"] }
+hex = "0.4.3"
+keccak = "0.1.5"
+rayon = "1.10.0"
+tracing = "0.1.41"
+tracing-forest = "0.1.6"
+blake3 = "1.8.2"
+cbindgen = "0.29"
+const-oid = "0.9.6"
+hex-literal = "0.4.1"
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+lto = false
+codegen-units = 16
+incremental = false

@@ -1,0 +1,13 @@
+{
+  "commit": "4ecf9da07844bed7eaf8429831bb5fd0c02aa939",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "logical_cpus": 12,
+  "ram_total_mib": 15688,
+  "pinned_cpu": 11,
+  "rayon_num_threads": 1,
+  "memory_max": "4G",
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+  "binary_sha256": "3a6cb4dedee11025bdd680a3a0776049d98941036f6788365b5f36fe85d80d35",
+  "circuit": "chain:1",
+  "batch": 64
+}

@@ -1,0 +1,127 @@
+{
+  "machine": {
+    "commit": "82f97e11c783890e139cd0f6b1cb0157c0c83b97",
+    "source_files_verified": 185,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpus": 4,
+    "ram_total_mib": 32098,
+    "kernel": "6.18.55+",
+    "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+    "toolchain": "nightly-2025-03-06",
+    "pinned_cpu": null,
+    "rayon_num_threads": 1,
+    "binary_sha256": "0bed8ec8ee4e275d0ec7529c796d613121f9746878d8555a1aa4c6367bbf1edb",
+    "nightstream_bundle_sha256": "b7d5af92d13fb719b4ad3daa1c4d611f04eb99da08a8ea316fbf8d45dee27fab",
+    "build_seconds": 136.77,
+    "accelerator": "cpu_only (amb_gkr is pure CPU Rust with no CUDA/GPU kernel)"
+  },
+  "runs": 10,
+  "wall_seconds": 1672.047,
+  "summary": [
+    {
+      "fixture": "d6",
+      "op": "prove-tgk",
+      "n": 10,
+      "median_ms": 17117.540446500003,
+      "stdev_ms": 31.408681511032377,
+      "min_ms": 17058.187181,
+      "max_ms": 17178.036358,
+      "proof_bytes": [
+        2903369
+      ],
+      "max_rss_mib": 2243.0703125
+    },
+    {
+      "fixture": "d6",
+      "op": "prove-gkr",
+      "n": 10,
+      "median_ms": 18519.234304999998,
+      "stdev_ms": 78.47617226182432,
+      "min_ms": 18428.873080999998,
+      "max_ms": 18660.951396,
+      "proof_bytes": [
+        1663805
+      ],
+      "max_rss_mib": 2236.7890625
+    },
+    {
+      "fixture": "d6",
+      "op": "verify-tgk",
+      "n": 10,
+      "median_ms": 4401.6167265,
+      "stdev_ms": 33.720412956890264,
+      "min_ms": 4387.955800000001,
+      "max_ms": 4485.24458,
+      "proof_bytes": [
+        2903369
+      ],
+      "max_rss_mib": 1422.40625
+    },
+    {
+      "fixture": "d6",
+      "op": "verify-gkr",
+      "n": 10,
+      "median_ms": 9332.3575235,
+      "stdev_ms": 9.443488039995275,
+      "min_ms": 9323.714413,
+      "max_ms": 9354.106454,
+      "proof_bytes": [
+        1663805
+      ],
+      "max_rss_mib": 1419.09375
+    },
+    {
+      "fixture": "d8",
+      "op": "prove-tgk",
+      "n": 10,
+      "median_ms": 18152.192184499996,
+      "stdev_ms": 38.32036522594553,
+      "min_ms": 18123.255138,
+      "max_ms": 18246.456275,
+      "proof_bytes": [
+        2909513
+      ],
+      "max_rss_mib": 2544.87890625
+    },
+    {
+      "fixture": "d8",
+      "op": "prove-gkr",
+      "n": 10,
+      "median_ms": 19666.662635,
+      "stdev_ms": 41.462969539660925,
+      "min_ms": 19594.218389,
+      "max_ms": 19752.066961,
+      "proof_bytes": [
+        1670717
+      ],
+      "max_rss_mib": 2538.18359375
+    },
+    {
+      "fixture": "d8",
+      "op": "verify-tgk",
+      "n": 10,
+      "median_ms": 5177.1677095,
+      "stdev_ms": 22.010458189831613,
+      "min_ms": 5153.357276000001,
+      "max_ms": 5208.375615999999,
+      "proof_bytes": [
+        2909513
+      ],
+      "max_rss_mib": 1676.125
+    },
+    {
+      "fixture": "d8",
+      "op": "verify-gkr",
+      "n": 10,
+      "median_ms": 10800.344816,
+      "stdev_ms": 14.662000143490756,
+      "min_ms": 10783.145512000001,
+      "max_ms": 10830.701023,
+      "proof_bytes": [
+        1670717
+      ],
+      "max_rss_mib": 1673.06640625
+    }
+  ],
+  "failures": []
+}

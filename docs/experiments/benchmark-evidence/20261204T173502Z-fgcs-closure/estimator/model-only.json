@@ -1,0 +1,180 @@
+{
+  "kind": "independent_arithmetic_only",
+  "estimator_executed": false,
+  "runtime": null,
+  "upstream_commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+  "upstream_source_zip_sha256": "cad30adae2fab7ed6015cb3ed4e31e4b09feb9d0a3dd345bfd816f9643521cd9",
+  "parameter_budgets": {
+    "gamma_ext_assumed_not_derived": 65536,
+    "B2_assumed_not_verifier_enforced": 546000000,
+    "length_bound_2_times_gamma_ext_times_B2": 71565312000000
+  },
+  "requested_estimator_calls": [
+    "SIS.lattice(P)",
+    "SIS.lattice(P, red_cost_model=RC.ADPS16)",
+    "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))"
+  ],
+  "scope": "Synthetic widths only: m = d * ceil(width / d), not verifier exports. Generic flattened Euclidean SIS cost models; no matrix, keys, reduction run, Module-SIS structure, extractor, or P128 security bound.",
+  "scenarios": [
+    {
+      "scenario": "s3-degree-variant",
+      "ring_degree": 2048,
+      "module_rank": 1,
+      "coordinate_width_scenario": 65536,
+      "ring_columns": 32,
+      "parameters": {
+        "n": 2048,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 65536,
+        "norm": 2,
+        "tag": "s3-degree-variant"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 1631,
+        "w": 11392,
+        "log2_length": 46.0220465047014,
+        "log2_classical_cost": 476.252,
+        "log2_quantum_cost": 432.215
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 11391,
+        "required_log2_delta": 0.002020287061534954
+      }
+    },
+    {
+      "scenario": "s3-target",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 65536,
+      "ring_columns": 16,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 65536,
+        "norm": 2,
+        "tag": "s3-target"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 3878,
+        "w": 22785,
+        "log2_length": 46.01974323582474,
+        "log2_classical_cost": 1132.376,
+        "log2_quantum_cost": 1027.67
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 22783,
+        "required_log2_delta": 0.0010100991895957122
+      }
+    },
+    {
+      "scenario": "s3-rank-variant",
+      "ring_degree": 4096,
+      "module_rank": 2,
+      "coordinate_width_scenario": 65536,
+      "ring_columns": 16,
+      "parameters": {
+        "n": 8192,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 65536,
+        "norm": 2,
+        "tag": "s3-rank-variant"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 8946,
+        "w": 45567,
+        "log2_length": 46.02317234044257,
+        "log2_classical_cost": 2612.232,
+        "log2_quantum_cost": 2370.69
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 45566,
+        "required_log2_delta": 0.000505038510641271
+      }
+    },
+    {
+      "scenario": "five-ring-columns",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 20480,
+      "ring_columns": 5,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 20480,
+        "norm": 2,
+        "tag": "five-ring-columns"
+      },
+      "enough_columns_for_table_s3_optimum": false,
+      "paper_gsa": {
+        "b": 3938,
+        "w": 20480,
+        "log2_length": 46.02410114943669,
+        "log2_classical_cost": 1149.896,
+        "log2_quantum_cost": 1043.57
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 20480,
+        "required_log2_delta": 0.0009973302265854792
+      }
+    },
+    {
+      "scenario": "one-coordinate-past-five",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 20481,
+      "ring_columns": 6,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 24576,
+        "norm": 2,
+        "tag": "one-coordinate-past-five"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 3878,
+        "w": 22785,
+        "log2_length": 46.01974323582474,
+        "log2_classical_cost": 1132.376,
+        "log2_quantum_cost": 1027.67
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 22783,
+        "required_log2_delta": 0.0010100991895957122
+      }
+    },
+    {
+      "scenario": "two-ring-columns",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 8192,
+      "ring_columns": 2,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 8192,
+        "norm": 2,
+        "tag": "two-ring-columns"
+      },
+      "enough_columns_for_table_s3_optimum": false,
+      "paper_gsa": {
+        "b": null,
+        "w": null,
+        "reason": "no admissible (b,w) in this GSA model; not a hardness result"
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 8192,
+        "required_log2_delta": -0.00219456406907044
+      }
+    }
+  ]
+}

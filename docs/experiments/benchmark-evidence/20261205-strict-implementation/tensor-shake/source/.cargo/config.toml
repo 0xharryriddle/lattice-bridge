@@ -1,0 +1,4 @@
+# Enable native CPU optimizations for release builds (AVX-512, etc.)
+# This enables all instruction sets supported by the build machine.
+[build]
+rustflags = ["-C", "target-cpu=native"]

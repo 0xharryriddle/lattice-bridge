@@ -1,0 +1,41 @@
+Read-only check (no compiler, OG process, re-prove, network or Cargo cache)
+
+From the repository or reconstructed packet root, set P=docs/experiments/benchmark-evidence and N to this native directory, then run:
+  python3 -IB "$N/check.py" "$P"
+Requires Python 3.11+ and GNU patch. This checks the native SHA256SUMS, prior public input pins, exact patched main.rs, sibling fixture TSV, every original's canonical BN254 encoding/length, the full 200-byte permutation pairs in order, and the raw sample/replay rows against summary.json. It does NOT cryptographically reverify a proof. The separate fixture checker authenticates the construction of the AMB source messages.
+
+Original-host capture (offline, disposable, no overwrite)
+
+From the repository root:
+  set -eu
+  P=docs/experiments/benchmark-evidence
+  O=output/benchmark-evidence
+  N=$O/20261205-amb-keccak-component/native
+  A=$O/20261205-postrevision-public-probes/keccacheck/upstream.tar.gz
+  L=$O/20261204T173502Z-fgcs-closure/scratch
+  C=$O/20261205-strict-implementation/keccacheck/scratch/registry-archives
+  bash "$N/run.sh" capture "$N/scratch" "$P" "$A" "$L" "$C"
+The two read-only external inputs A and C are not bundled. Use the pre-existing shared locks L. The run requires an unprivileged Linux user with working user namespaces, bubblewrap, taskset, systemd --user/cgroup v2, the native compiler and stable Rust toolchain; see runtime.json for the versions used. No install, download, exposure of a credential directory, source patch to GKR, update of Cargo.lock or change to the earlier captures. There is no online flag. Missing prerequisites or a reserve refusal abort the run; no timer is synthesized.
+
+run.sh validates the archive and all 26 extracted GKR source members against the earlier public Git/sha256 ledger. The fixture-probe only replaces its input TSV and applies driver.patch to the pinned earlier driver. pin_registry.py checks the 101 cached archives against the frozen release records and Cargo.lock. See prior.sha256 for exact inputs relative to P. Pins/build/states/measure/replay stages use the unchanged guard.py; compilation and every native probe use the unchanged network-isolated sandbox.sh. The build holds build.lock exclusively and cpu.lock shared; the entire states, timing and fresh-process replay interval holds cpu.lock exclusively. Runs use the minimum available logical CPU and one Rayon worker. Host minima and workspace use in the guards are sampled; the cgroup peak includes file cache and is not prover-only RSS.
+
+Observed exception before any proof or timer: the first build was admitted, but guard.py failed closed when /usr/bin/du found that rustc had already removed a temporary object during a disk-usage traversal. build-interrupt.txt is a path-redacted stderr excerpt; build-attempt-1-guard.json records exit 73, no OOM kill and the sampled reserves. After comparing the staged tree, manifests, driver, fixture and guard with the pinned inputs, and checking the proof directory was empty, only the unchanged post-pin sequence was resumed in that same workspace. No resource threshold or compiler setting changed, no duplicate pin or timed run. These were the continuation commands (unique build-resume log/guard; run.sh itself has no automatic retry):
+  export here=$(realpath "$N"); export out=$here/scratch s=$here/scratch/scratch ws=$here/scratch/scratch/workspace locks=$(realpath "$L") mode=capture
+  awk '/^export RUST_TOOLCHAIN_PATH;/{postpin=1} postpin && !/^scope 128 pins /{if(/^scope 512 build /){sub(/^scope 512 build /,"scope 512 build-resume ");sub(/build\.log/,"build-resume.log")} print}' "$N/run.sh" | /usr/bin/bash -eCuo pipefail
+
+The prover takes the 25-lane inputs in block order. The verifier takes full independently assembled public states in lane-major order (lane * blocks + block). For each job the external input challenges are derived separately for prover and verifier using the pinned generate_r; there are no such challenge elements for one permutation. A measured row follows a real OG return, checks of the returned inputs/outputs, canonical encode/decode, successful native verify and byte equality with the saved warmup transcript. One OG proof represents one job's real batch; no dummy or padded permutation instances. Legacy Keccak-256 byte padding is distinct from dummy proof instances. Public message padding, linkage and final digest are not themselves OG constraints. These are seven jobs of one synthetic source fixture, not seven transfers or a verified AMB receipt. Timings bracket upstream prove or verify only, not checking, serialization, replay or I/O. No combined bridge throughput/security comparison follows.
+
+Original capture: copy the following results to previously unused paths. The stopped guard below is distinct from the completed build guard. build-interrupt.txt quotes just the du missing-file line and final CalledProcessError from scratch/build.log, substituting $RUN for the absolute scratch path.
+  R=$N/scratch
+  mkdir "$N/proofs"
+  cp -n "$R"/scratch/wire/*.og "$N/proofs/"
+  cp -n "$R"/{states.tsv,samples.csv,replay.tsv,registry.json,runtime.json,pins-guard.json,states-guard.json,measure-guard.json,replay-guard.json} "$N/"
+  cp -n "$R/build-guard.json" "$N/build-attempt-1-guard.json"
+  cp -n "$R/build-resume-guard.json" "$N/build-guard.json"
+  (set -C; python3 -IB "$N/check.py" --summary "$P" > "$N/summary.json")
+  (cd "$N" && set -C && find . -path ./scratch -prune -o -type f ! -name SHA256SUMS -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS)
+Never pack scratch/, the raw target/, an executable, the registry or the old benchmark corpus.
+
+Native saved-file replay (separate from the data-only check and from repeating the benchmark):
+  bash "$N/run.sh" replay NEW_UNUSED_DIRECTORY "$P" "$A" "$L" "$C"
+The replay checks the package first, performs the same locked offline build in new scratch, checks the same full states, copies exactly seven archived originals into its dedicated proof mount and runs native verify in a fresh process with that mount read-only. No prove/measure mode is invoked. Replay time is not a measurement result.

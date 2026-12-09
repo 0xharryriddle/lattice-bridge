@@ -1,0 +1,21 @@
+# M6: Publication parameter sweep configuration
+# Ring-degree and lattice capacity envelope exploration
+# Reference: plans/M6-ring-degree-norm-sweep.md
+
+[sweep]
+# Scenarios to test
+scenarios = ["basic"]
+
+# MPT depths to evaluate (both pass and fail regimes)
+depths = [6, 8]
+
+# Deterministic seed
+seed = 0
+
+# Lattice parameter grids
+ring_degrees = [512, 1024, 2048, 4096, 6144]
+modulus_bits = [61, 77, 91]
+decomposition_bases = [4294967296]  # 2^32
+
+# Output
+out_dir = "output/publication-evidence/$(date +%Y%m%d-%H%M%S)-param-sweep"

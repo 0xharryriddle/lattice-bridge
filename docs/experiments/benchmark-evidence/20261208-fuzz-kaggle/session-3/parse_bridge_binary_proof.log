@@ -1,0 +1,53 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3001
+INFO: Loaded 1 modules   (503 inline 8-bit counters): 503 [0x5aa3e03eba50, 0x5aa3e03ebc47), 
+INFO: Loaded 1 PC tables (503 PCs): 503 [0x5aa3e03ebc48,0x5aa3e03edbb8), 
+INFO:        0 files found in /kaggle/working/fuzz-s3/corpus/parse_bridge_binary_proof
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 23 ft: 24 corp: 1/1b exec/s: 0 rss: 32Mb
+#5483	NEW    cov: 35 ft: 36 corp: 2/57b lim: 58 exec/s: 0 rss: 34Mb L: 56/56 MS: 1 InsertRepeatedBytes-
+#14586	NEW    cov: 36 ft: 37 corp: 3/144b lim: 142 exec/s: 0 rss: 36Mb L: 87/87 MS: 3 EraseBytes-CopyPart-CMP- DE: "\000\000\000\001"-
+#14643	REDUCE cov: 36 ft: 37 corp: 3/136b lim: 142 exec/s: 0 rss: 36Mb L: 79/79 MS: 2 CopyPart-EraseBytes-
+#14663	REDUCE cov: 36 ft: 37 corp: 3/129b lim: 142 exec/s: 0 rss: 36Mb L: 72/72 MS: 5 PersAutoDict-ChangeBit-InsertRepeatedBytes-CopyPart-EraseBytes- DE: "\000\000\000\001"-
+#14746	REDUCE cov: 36 ft: 37 corp: 3/125b lim: 142 exec/s: 0 rss: 36Mb L: 68/68 MS: 3 PersAutoDict-CopyPart-CrossOver- DE: "\000\000\000\001"-
+#14854	REDUCE cov: 36 ft: 37 corp: 3/115b lim: 142 exec/s: 0 rss: 36Mb L: 58/58 MS: 3 CrossOver-ChangeBinInt-EraseBytes-
+#15012	REDUCE cov: 36 ft: 37 corp: 3/114b lim: 142 exec/s: 0 rss: 36Mb L: 57/57 MS: 3 ChangeByte-CMP-EraseBytes- DE: "\001\000\000\000\000\000\0008"-
+#15639	REDUCE cov: 36 ft: 37 corp: 3/113b lim: 142 exec/s: 0 rss: 36Mb L: 56/56 MS: 2 ChangeByte-EraseBytes-
+#524288	pulse  cov: 36 ft: 37 corp: 3/113b lim: 4096 exec/s: 262144 rss: 100Mb
+#1048576	pulse  cov: 36 ft: 37 corp: 3/113b lim: 4096 exec/s: 209715 rss: 166Mb
+#2097152	pulse  cov: 36 ft: 37 corp: 3/113b lim: 4096 exec/s: 209715 rss: 298Mb
+#2296229	REDUCE cov: 38 ft: 39 corp: 4/213b lim: 4096 exec/s: 208748 rss: 323Mb L: 100/100 MS: 5 InsertRepeatedBytes-ChangeBinInt-PersAutoDict-PersAutoDict-EraseBytes- DE: "\001\000\000\000\000\000\0008"-"\000\000\000\001"-
+#2296300	REDUCE cov: 38 ft: 39 corp: 4/193b lim: 4096 exec/s: 208754 rss: 323Mb L: 80/80 MS: 1 EraseBytes-
+#2296528	REDUCE cov: 38 ft: 39 corp: 4/172b lim: 4096 exec/s: 208775 rss: 323Mb L: 59/59 MS: 3 PersAutoDict-InsertByte-EraseBytes- DE: "\000\000\000\001"-
+#2296690	REDUCE cov: 39 ft: 40 corp: 5/231b lim: 4096 exec/s: 208790 rss: 323Mb L: 59/59 MS: 2 ChangeBinInt-ChangeBinInt-
+#2297327	REDUCE cov: 39 ft: 40 corp: 5/229b lim: 4096 exec/s: 208847 rss: 324Mb L: 57/59 MS: 2 ChangeBinInt-EraseBytes-
+#2297766	REDUCE cov: 39 ft: 40 corp: 5/228b lim: 4096 exec/s: 208887 rss: 324Mb L: 58/58 MS: 4 PersAutoDict-CopyPart-CMP-EraseBytes- DE: "\001\000\000\000\000\000\0008"-"())z"-
+#2297783	REDUCE cov: 39 ft: 40 corp: 5/227b lim: 4096 exec/s: 208889 rss: 324Mb L: 57/57 MS: 2 CopyPart-EraseBytes-
+#2297843	REDUCE cov: 40 ft: 41 corp: 6/284b lim: 4096 exec/s: 208894 rss: 324Mb L: 57/57 MS: 5 PersAutoDict-ShuffleBytes-ChangeASCIIInt-ShuffleBytes-PersAutoDict- DE: "\001\000\000\000\000\000\0008"-"\000\000\000\001"-
+#2298675	REDUCE cov: 40 ft: 41 corp: 6/283b lim: 4096 exec/s: 208970 rss: 324Mb L: 56/57 MS: 2 EraseBytes-InsertByte-
+#2298696	REDUCE cov: 40 ft: 41 corp: 6/282b lim: 4096 exec/s: 208972 rss: 324Mb L: 56/57 MS: 1 EraseBytes-
+#2303992	REDUCE cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209453 rss: 325Mb L: 56/56 MS: 1 EraseBytes-
+#4194304	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209715 rss: 492Mb
+#8388608	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209715 rss: 494Mb
+#16777216	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209715 rss: 494Mb
+#33554432	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 213722 rss: 494Mb
+#67108864	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 215784 rss: 494Mb
+#134217728	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 216480 rss: 494Mb
+#268435456	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 214576 rss: 495Mb
+#536870912	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 214319 rss: 495Mb
+#1073741824	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 213425 rss: 496Mb
+#2147483648	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 212537 rss: 496Mb
+#4294967296	pulse  cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 211117 rss: 496Mb
+#6406273472	DONE   cov: 40 ft: 41 corp: 6/281b lim: 4096 exec/s: 209348 rss: 496Mb
+###### Recommended dictionary. ######
+"\000\000\000\001" # Uses: 189049327
+"\001\000\000\000\000\000\0008" # Uses: 186914896
+"())z" # Uses: 188915893
+###### End of recommended dictionary. ######
+Done 6406273472 runs in 30601 second(s)
+stat::number_of_executed_units: 6406273472
+stat::average_exec_per_sec:     209348
+stat::new_units_added:          19
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              496

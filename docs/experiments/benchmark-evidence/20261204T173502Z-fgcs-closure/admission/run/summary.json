@@ -1,0 +1,58 @@
+{
+  "schema": "honest-rpc-verify/v1",
+  "windows": [
+    {
+      "offered_rps": 2,
+      "planned": 4,
+      "sent": 4,
+      "observed_send_rps": 2.000057385646509,
+      "transport_errors": 0,
+      "http_200": 4,
+      "admission_events": 4,
+      "admitted": 4,
+      "verifier_returns": 4,
+      "verifier_valid": 4,
+      "scheduled_to_terminal_ns": {
+        "n": 4,
+        "p50": 45500255,
+        "p99": 45679512
+      },
+      "send_to_terminal_ns": {
+        "n": 4,
+        "p50": 45301207,
+        "p99": 45502416
+      },
+      "bridge_executions": null
+    },
+    {
+      "offered_rps": 4,
+      "planned": 8,
+      "sent": 8,
+      "observed_send_rps": 4.000018315512436,
+      "transport_errors": 0,
+      "http_200": 8,
+      "admission_events": 8,
+      "admitted": 8,
+      "verifier_returns": 8,
+      "verifier_valid": 8,
+      "scheduled_to_terminal_ns": {
+        "n": 8,
+        "p50": 44115867,
+        "p99": 45184171
+      },
+      "send_to_terminal_ns": {
+        "n": 8,
+        "p50": 43944115,
+        "p99": 45019746
+      },
+      "bridge_executions": null
+    }
+  ],
+  "transport": "one test-owned HTTP/1.1 TCP loopback connection; no reconnects",
+  "unit": "one fixed arithmetic /verify, after one untimed /prove; same worker and proof",
+  "join": "unique SHA3-256 of unchanged response bytes on both sides, then unique event per worker-issued ID/stage",
+  "setup_server_id": 1,
+  "clock": "monotonic nanoseconds since client start; send = first HTTP write call; terminal = body read or transport error",
+  "quantiles": "nearest rank, no pooling; scheduled-to-terminal includes send failures, unsent slots excluded",
+  "limits": "two 2-second descriptive windows; one in flight; no capacity, policy gateway or execution measurement"
+}

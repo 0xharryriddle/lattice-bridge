@@ -1,0 +1,62 @@
+# Nightstream: one opened public instance; D6/D8 not admitted
+
+One nontrivial public circuit reached both the pinned optimized Nightstream reduction verifier **and its final public opening**. The same saved packet passed a separate read-only process. **No D6/D8 Nightstream proof, bridge comparison, native Symphony result, or new Group B sample was obtained.** The D6/D8 figures below are admission results, not verifier rejections. Historical evidence is unchanged.
+
+## What ran
+
+| Public case | Native result | Bytes |
+|---|---|---:|
+| `3 * 4 + (1 - 0) - 13 = 0` | Accepted; one proof, two verifications | 16,039 |
+| Change the public expected value to 12 | Native M61 residual 1; R1CS zero-output row 6 fails; original packet rejected for the changed public assignment | no new packet |
+| Substitute all four public inputs with zero | Native M61 residual 1; row 6 fails; original packet rejected for the substituted assignment | no new packet |
+| Basic D6 and D8, seed 42 | Not run: public input range, independently insufficient matrix memory | none |
+
+The last two small cases are **functional controls**, not attacks or security tests. The small relation is a native smoke fixture, not an EVM bridge. The separate mapping test compares every real computed wire with `LayeredCircuit::evaluate` on a reordered public input layer, including Dummy, zero padding, repeated operands, all supported transition gates, multiple outputs, and a nonzero product. The all-zero *intermediate* witness also fails these real CCS rows. The other mapping test rejects negative/overflowing integer results, extension components, above-range inputs and Lookup. `red.log` shows the old converter produced 0 rather than 1 for NOT(0); `compile.log` records **2 passed, 0 failed** on the new converter.
+
+`small.bin` has SHA-256 `0623570f6b4aaa55599c0ff13451140110e5f6b45329900dea14cf28275dd985`. It encodes the reduction proof, its one full CE output (including commitment and public projection), and the six disclosed wires `[12,1,13,13,13,0]`; the final length-prefixed vector occupies 56 bytes. The verifier independently selects the public circuit, input order, constant one, zero outputs and deterministic setup. The relation has 7 rows, 11 columns and 5 public columns including the constant. A bincode length for the reduction *alone* is not the size of this packet.
+
+The one unoptimized, single-CPU observation was **158.551 ms** to prove and **13.803 ms** to verify in the prover process. Independent read-only replay took **149.808 ms** to verify that same packet. The timer includes serialization on prove and decoding, original commitment, row, reduction and final-opening checks on verify; it excludes circuit conversion, setup, filesystem I/O and negative controls. These are individual timings, **not medians, release measurements, or comparative latency**. Raw values and all outcomes: `small.json`, `replay.json`, `run.json`.
+
+## Statement and final opening
+
+`crates/baseline-harness/src/r1cs_converter.rs` uses one shared column order for `x || w`, every CSC row, and `Z[i % 54, i / 54]`. The first public entry is 1, followed by the **whole ordered external input vector**; layer-zero Input gates address that vector by their explicit index. Dummy and padded wires in the reference circuit are literal zero, not fresh variables. Every real transition has its own output variable and every real final output has a constraint forcing it to zero. NOT is `1-u`; XOR uses `2uv = u+v-out`; NAAB uses `uv = v-out`. Sum is half-open. Unsupported transitions are rejected instead of skipped.
+
+This is a **fixed-public-instance** mapping, not a field embedding for arbitrary M61 witnesses. All input components must have zero imaginary part and the exact nonnegative integer evaluation of every real gate must be in `[0, 2^54-1]`. Inputs above this bound, a negative result, or modular wrap are not represented by a different residue. Products fit the checked integer calculation before projection. Inductively, the admitted integer wires reduce to the same M61 and Goldilocks values; a fixed input determines all intermediate variables in the target field. The bound also fits the pin's 54 signed base-two digits. No re-chunking, changing the public assignment, or replacing gates with an empty relation.
+
+The verifier opens the **original** deterministic Ajtai commitment on the disclosed packed witness, checks the public prefix and all rows, and calls `neo_reductions::api::verify`. That verifier replays the FE and NC sumchecks and checks the output row and column points against its own challenges. The adapter then opens **all ring coefficients and their constant terms** at the replayed row point with `compute_y_from_Z_and_r`, and the **balanced-digit** projection at the column point with `compute_y_zcol_from_witness_digits`. The plain scalar-column products in `neo_ccs::check_ce_consistency` are not the optimized ring/NC outputs at this pin. Empty-reduction acceptance, a checksum, or `verify()` by itself is not the final opening. The packet is a local, fully disclosed benchmark format, not a service endpoint, a canonical signed message, or a private or succinct proof. The parameter selector's `lambda` is not a security estimate for the bridge.
+
+## D6/D8 and Group B admission
+
+The analysis reads the archived R01 public vectors and shapes, **not** a newly constructed circuit or an old synthetic all-ones vector. `admission.json` records file sizes, SHA-256s of fixture descriptor/export/GKR bundle/metadata, the archived statement hashes, dimensions and the arithmetic below. `python3 -IB <this-directory>/admission.py` from the repository root reproduces it without proving.
+
+| Seed-42 fixture | Gates | Public inputs | Words above `2^54-1` | First unrepresentable input (index 0) | Conditional matrix subtotal |
+|---|---:|---:|---:|---:|---:|
+| D6 | 4,831,678 | 11,705 | 756 | 70,089,445,139,651,530 | at least 5,285,496,928 B (4.92 GiB) |
+| D8 | 5,977,150 | 13,881 | 816 | 70,089,445,145,218,928 | at least 6,539,070,560 B (6.09 GiB) |
+
+The public relation packs seven-byte words. Both archived vectors have only base-field components but exceed the native digit range (inclusive maximum 18,014,398,509,481,983). Range is independently decisive before a CCS or key is allocated. The matrix subtotal is **conditional on carrying these dimensions into native proving**, not measured RSS and not a prediction for a different limb encoding. For `G` real gates, `I` input gates and `O` real outputs this lowering has `T=G-I` transitions, `W=G+1` columns and `R=T+O` rows. Four co-resident payloads on this x86-64 layout are counted: `3*(W+1)*8` CSC pointers, `16*ceil(W/54)*54*8` Ajtai setup coefficients, `3*R*24` per-row vector headers in the matrix cache, and at least `T*(8+2*54*8)` for one cached C block per transition. Each such row has its own nonzero output-column coefficient. These are lower bounds even without A/B blocks, extra C blocks, over-allocation, full witness, circuit, oracle, or scratch space. Sources at the [exact pin](https://github.com/LFDT-Nightstream/Nightstream/tree/90f179e5609a0207c1c3c2be6f4b5a3557d4cf46): `neo-ajtai/src/commit.rs::setup`, `neo-reductions/src/superneo_eval.rs::{RowBlock,build_matrix_cache}`, `neo-math/src/ring.rs::Rq` (under `crates/`).
+
+The historical `--group-b --repetitions 10` workflow requests four workload/depth combinations, ten repetitions each. Its sparse workload has 391,627/391,629 rows, width 524,288 and an uncompressed compatibility setup with **3,623,878,656 B (3.375 GiB) of Ajtai coefficients alone**, plus 226,492,416 B of raw witness matrix. The setup alone exceeds observed headroom before the 1.1-GiB reserve. Its dense workload constructs three 4,000-by-4,096 zero matrices (393,216,000 B before conversion), identical for both depths. No partial run was substituted. `nightstream_sparse_stress` and `nightstream_dense_stress` now identify bare reductions; the latter is **not Symphony**. The compatibility witness places logical coefficient `c` on lane `c % 54`, not on row 0 for every coefficient; do not retrospectively validate old runs with this correction. Direct bare modules compiled (`stress-compile.log`) but did not execute. The complete legacy CLI was not built in this focused lane. The [Symphony paper](https://eprint.iacr.org/2025/1905) is distinct: the existing inventory supplied no admissible original implementation for this experiment. That is not a claim that no implementation exists anywhere.
+
+## Isolation, provenance and replay
+
+- Locked backend: LFDT-Nightstream/Nightstream `90f179e5609a0207c1c3c2be6f4b5a3557d4cf46`. `nightstream-public.tar.gz` retains the six unmodified dependency crates, workspace manifest, upstream toolchain file and license, from `git archive` at that object. `source.tar.gz` retains the exact 67 staged project/driver files; `source-files.json` pins each member. `workspace.Cargo.lock` and the **separate** trimmed `Cargo.lock` preserve both graphs. The sidecar compiles the actual converter, driver, evm-relation and devirgo, not the workspace's unrelated folding and Groth16 targets. All 220 registry package name/version/checksum triples in its lock match the workspace lock. No crypto sources patched; no global registry change.
+- The upstream workspace and neo-params/neo-math declare Rust 1.88; the repository retains `nightly-2025-03-06` (1.87). This optional isolated lane used the **already installed, already documented** `nightly-2026-05-01`, rustc 1.97.0-nightly `f53b654a8`, Cargo 1.97.0-nightly `eb9b60f1f`. This is neither a root-toolchain change nor evidence that the feature builds on 1.87. Ten immutable crates.io archives absent from the global cache were acquired by version URL and matched to workspace lock checksums: **392,284 bytes total** of the 100-MiB authorization, retained in `public-crates/` and listed in `downloads.json`. Other required public archives were present locally.
+- Build and execution used Bubblewrap `--unshare-all --die-with-parent --new-session --cap-drop ALL --clearenv`, no network or user home, one pinned logical CPU, one Rayon thread, one compiler, offline locked Cargo. The build only sees staged public sources, public toolchain and read-only index/archives, plus bounded scratch. The proof process only sees system binaries/libraries, `/proc`, `/dev`, the selected binary and its dedicated wire directory (read-only for replay). `guard.py` records cgroup memory/swap limits and enforces 1.1 GiB free RAM, 2 GiB available disk, 600 MiB scratch and a 32-MiB margin. Across the recorded jobs the minimum host available was 1,667,551,232 B and maximum sampled capture usage was 516,902,912 B. Cgroup peaks include cache and are not prover RSS. No production key, remote proving, signing, deployment or chain execution.
+
+To replay on this Linux machine, use a **fresh copy** of this packet and an already available public base Cargo cache. `stage.py` restores sources and assembles a local Cargo home without network. Let `B` be its absolute directory and `L` be `output/benchmark-evidence/20261204T173502Z-fgcs-closure/scratch` in the checkout. Only run resource-admitted commands under the indicated locks; do not use the following recipe for a large fixture.
+
+```sh
+(cd "$B" && sha256sum -c SHA256SUMS)
+python3 -IB "$B/stage.py"
+flock "$L/build.lock" flock -s "$L/cpu.lock" systemd-run --user --quiet --scope \
+  -p MemoryMax=512M -p MemorySwapMax=0 -p TasksMax=64 -- \
+  python3 -IB "$B/guard.py" replay-build-resources.json "$B/sandbox.sh" cargo /bin/sh -ec \
+  'cargo test --locked --offline -j1 --lib r1cs_converter::tests; cargo build --locked --offline -j1 --bin public_nightstream'
+cp "$B/small.bin" "$B/scratch/wire/saved.bin"
+flock -x "$L/cpu.lock" systemd-run --user --quiet --scope \
+  -p MemoryMax=128M -p MemorySwapMax=0 -p TasksMax=40 -- \
+  python3 -IB "$B/guard.py" replay-only-resources.json "$B/sandbox.sh" replay small verify /wire/saved.bin
+```
+
+Original guarded generation used `sandbox.sh run small prove /wire/small.bin` in place of the last command's replay arguments, with a new output file. `small.json` and `replay.json` record genuine verifier verdicts, `*-guard.json` the actual reserve decisions, `red.log` / `compile.log` the test/build attempts and `deps.tree` the resolved host graph. The native binary is identified by SHA-256 and byte length in `run.json`; the temporary compiler tree is not part of this packet.

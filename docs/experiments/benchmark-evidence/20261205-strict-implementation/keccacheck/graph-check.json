@@ -1,0 +1,14 @@
+{
+  "selected_release_packages_including_workspace": 82,
+  "compiled_registry_packages": 80,
+  "registry_pins_including_inactive_or_nonhost": 101,
+  "gkr_active_features": [],
+  "active_tree_has_whir": false,
+  "compiler_log": "build.log",
+  "feature_tree": "features.txt",
+  "source_authentication": "upstream commit/tree/blob identity; fresh official crates.io index checksum for every registry archive, including the one new release download",
+  "refused_before_build": [
+    "pin-project-lite@0.2.18 (yanked)",
+    "pin-project-lite@0.2.17 (yanked)"
+  ]
+}

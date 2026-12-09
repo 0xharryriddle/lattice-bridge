@@ -1,0 +1,480 @@
+{
+  "kind": "pinned_sage_estimator",
+  "estimator_executed": true,
+  "runtime": {
+    "sage": "10.10",
+    "python": "3.12.3",
+    "scipy": "1.17.1",
+    "real_field_precision_bits": 53,
+    "architecture": "x86_64"
+  },
+  "upstream_commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+  "upstream_source_zip_sha256": "cad30adae2fab7ed6015cb3ed4e31e4b09feb9d0a3dd345bfd816f9643521cd9",
+  "parameter_budgets": {
+    "gamma_ext_assumed_not_derived": 65536,
+    "B2_assumed_not_verifier_enforced": 546000000,
+    "length_bound_2_times_gamma_ext_times_B2": 71565312000000
+  },
+  "requested_estimator_calls": [
+    "SIS.lattice(P)",
+    "SIS.lattice(P, red_cost_model=RC.ADPS16)",
+    "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))"
+  ],
+  "scope": "Synthetic widths only: m = d * ceil(width / d), not verifier exports. Generic flattened Euclidean SIS cost models; no matrix, keys, reduction run, Module-SIS structure, extractor, or P128 security bound.",
+  "scenarios": [
+    {
+      "scenario": "s3-degree-variant",
+      "ring_degree": 2048,
+      "module_rank": 1,
+      "coordinate_width_scenario": 65536,
+      "ring_columns": 32,
+      "parameters": {
+        "n": 2048,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 65536,
+        "norm": 2,
+        "tag": "s3-degree-variant"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 1631,
+        "w": 11392,
+        "log2_length": 46.0220465047014,
+        "log2_classical_cost": 476.252,
+        "log2_quantum_cost": 432.215
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 11391,
+        "required_log2_delta": 0.002020287061534954
+      },
+      "estimates": {
+        "SIS.lattice(P)": {
+          "raw_fields": {
+            "rop": "6.47871870797515e147",
+            "red": "6.47871870797515e147",
+            "delta": "1.00140107525786",
+            "beta": "1631",
+            "d": "11391",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=2048, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-degree-variant')"
+          },
+          "finite_rop": true,
+          "log2_rop": 491.0191384688936,
+          "log2_red": 491.0191384688936,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": -1
+        },
+        "SIS.lattice(P, red_cost_model=RC.ADPS16)": {
+          "raw_fields": {
+            "rop": "2.32347227696177e143",
+            "red": "2.32347227696177e143",
+            "delta": "1.00140107525786",
+            "beta": "1631",
+            "d": "11391",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=2048, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-degree-variant')"
+          },
+          "finite_rop": true,
+          "log2_rop": 476.25199999999995,
+          "log2_red": 476.25199999999995,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": -1
+        },
+        "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))": {
+          "raw_fields": {
+            "rop": "1.28729942690369e130",
+            "red": "1.28729942690369e130",
+            "delta": "1.00140107525786",
+            "beta": "1631",
+            "d": "11391",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=2048, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-degree-variant')"
+          },
+          "finite_rop": true,
+          "log2_rop": 432.21500000000003,
+          "log2_red": 432.21500000000003,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": -1
+        }
+      }
+    },
+    {
+      "scenario": "s3-target",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 65536,
+      "ring_columns": 16,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 65536,
+        "norm": 2,
+        "tag": "s3-target"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 3878,
+        "w": 22785,
+        "log2_length": 46.01974323582474,
+        "log2_classical_cost": 1132.376,
+        "log2_quantum_cost": 1027.67
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 22783,
+        "required_log2_delta": 0.0010100991895957122
+      },
+      "estimates": {
+        "SIS.lattice(P)": {
+          "raw_fields": {
+            "rop": "1.46626124246859e339",
+            "red": "1.46626124246859e339",
+            "delta": "1.00070036980558",
+            "beta": "3877",
+            "d": "22783",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-target')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1126.6857663368883,
+          "log2_red": 1126.6857663368883,
+          "b_minus_paper_b": -1,
+          "d_minus_paper_w": -2
+        },
+        "SIS.lattice(P, red_cost_model=RC.ADPS16)": {
+          "raw_fields": {
+            "rop": "6.18360317162760e340",
+            "red": "6.18360317162760e340",
+            "delta": "1.00070036980558",
+            "beta": "3877",
+            "d": "22783",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-target')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1132.0839999999998,
+          "log2_red": 1132.0839999999998,
+          "b_minus_paper_b": -1,
+          "d_minus_paper_w": -2
+        },
+        "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))": {
+          "raw_fields": {
+            "rop": "1.90424443533207e309",
+            "red": "1.90424443533207e309",
+            "delta": "1.00070036980558",
+            "beta": "3877",
+            "d": "22783",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-target')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1027.405,
+          "log2_red": 1027.405,
+          "b_minus_paper_b": -1,
+          "d_minus_paper_w": -2
+        }
+      }
+    },
+    {
+      "scenario": "s3-rank-variant",
+      "ring_degree": 4096,
+      "module_rank": 2,
+      "coordinate_width_scenario": 65536,
+      "ring_columns": 16,
+      "parameters": {
+        "n": 8192,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 65536,
+        "norm": 2,
+        "tag": "s3-rank-variant"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 8946,
+        "w": 45567,
+        "log2_length": 46.02317234044257,
+        "log2_classical_cost": 2612.232,
+        "log2_quantum_cost": 2370.69
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 45566,
+        "required_log2_delta": 0.000505038510641271
+      },
+      "estimates": {
+        "SIS.lattice(P)": {
+          "raw_fields": {
+            "rop": "1.03952141756647e773",
+            "red": "1.03952141756647e773",
+            "delta": "1.00035010206382",
+            "beta": "8946",
+            "d": "45566",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=8192, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-rank-variant')"
+          },
+          "finite_rop": true,
+          "log2_rop": 2567.906336830705,
+          "log2_red": 2567.906336830705,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": -1
+        },
+        "SIS.lattice(P, red_cost_model=RC.ADPS16)": {
+          "raw_fields": {
+            "rop": "2.29185761689003e786",
+            "red": "2.29185761689003e786",
+            "delta": "1.00035010206382",
+            "beta": "8946",
+            "d": "45566",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=8192, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-rank-variant')"
+          },
+          "finite_rop": true,
+          "log2_rop": 2612.232,
+          "log2_red": 2612.232,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": -1
+        },
+        "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))": {
+          "raw_fields": {
+            "rop": "4.45451494809608e713",
+            "red": "4.45451494809608e713",
+            "delta": "1.00035010206382",
+            "beta": "8946",
+            "d": "45566",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=8192, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=65536, norm=2, tag='s3-rank-variant')"
+          },
+          "finite_rop": true,
+          "log2_rop": 2370.69,
+          "log2_red": 2370.69,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": -1
+        }
+      }
+    },
+    {
+      "scenario": "five-ring-columns",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 20480,
+      "ring_columns": 5,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 20480,
+        "norm": 2,
+        "tag": "five-ring-columns"
+      },
+      "enough_columns_for_table_s3_optimum": false,
+      "paper_gsa": {
+        "b": 3938,
+        "w": 20480,
+        "log2_length": 46.02410114943669,
+        "log2_classical_cost": 1149.896,
+        "log2_quantum_cost": 1043.57
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 20480,
+        "required_log2_delta": 0.0009973302265854792
+      },
+      "estimates": {
+        "SIS.lattice(P)": {
+          "raw_fields": {
+            "rop": "2.04704095018980e344",
+            "red": "2.04704095018980e344",
+            "delta": "1.00069149425164",
+            "beta": "3938",
+            "d": "20480",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=20480, norm=2, tag='five-ring-columns')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1143.7768046044077,
+          "log2_red": 1143.7768046044077,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": 0
+        },
+        "SIS.lattice(P, red_cost_model=RC.ADPS16)": {
+          "raw_fields": {
+            "rop": "1.42294427941537e346",
+            "red": "1.42294427941537e346",
+            "delta": "1.00069149425164",
+            "beta": "3938",
+            "d": "20480",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=20480, norm=2, tag='five-ring-columns')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1149.896,
+          "log2_red": 1149.896,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": 0
+        },
+        "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))": {
+          "raw_fields": {
+            "rop": "1.39917673442125e314",
+            "red": "1.39917673442125e314",
+            "delta": "1.00069149425164",
+            "beta": "3938",
+            "d": "20480",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=20480, norm=2, tag='five-ring-columns')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1043.5700000000002,
+          "log2_red": 1043.5700000000002,
+          "b_minus_paper_b": 0,
+          "d_minus_paper_w": 0
+        }
+      }
+    },
+    {
+      "scenario": "one-coordinate-past-five",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 20481,
+      "ring_columns": 6,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 24576,
+        "norm": 2,
+        "tag": "one-coordinate-past-five"
+      },
+      "enough_columns_for_table_s3_optimum": true,
+      "paper_gsa": {
+        "b": 3878,
+        "w": 22785,
+        "log2_length": 46.01974323582474,
+        "log2_classical_cost": 1132.376,
+        "log2_quantum_cost": 1027.67
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 22783,
+        "required_log2_delta": 0.0010100991895957122
+      },
+      "estimates": {
+        "SIS.lattice(P)": {
+          "raw_fields": {
+            "rop": "1.46626124246859e339",
+            "red": "1.46626124246859e339",
+            "delta": "1.00070036980558",
+            "beta": "3877",
+            "d": "22783",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=24576, norm=2, tag='one-coordinate-past-five')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1126.6857663368883,
+          "log2_red": 1126.6857663368883,
+          "b_minus_paper_b": -1,
+          "d_minus_paper_w": -2
+        },
+        "SIS.lattice(P, red_cost_model=RC.ADPS16)": {
+          "raw_fields": {
+            "rop": "6.18360317162760e340",
+            "red": "6.18360317162760e340",
+            "delta": "1.00070036980558",
+            "beta": "3877",
+            "d": "22783",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=24576, norm=2, tag='one-coordinate-past-five')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1132.0839999999998,
+          "log2_red": 1132.0839999999998,
+          "b_minus_paper_b": -1,
+          "d_minus_paper_w": -2
+        },
+        "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))": {
+          "raw_fields": {
+            "rop": "1.90424443533207e309",
+            "red": "1.90424443533207e309",
+            "delta": "1.00070036980558",
+            "beta": "3877",
+            "d": "22783",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=24576, norm=2, tag='one-coordinate-past-five')"
+          },
+          "finite_rop": true,
+          "log2_rop": 1027.405,
+          "log2_red": 1027.405,
+          "b_minus_paper_b": -1,
+          "d_minus_paper_w": -2
+        }
+      }
+    },
+    {
+      "scenario": "two-ring-columns",
+      "ring_degree": 4096,
+      "module_rank": 1,
+      "coordinate_width_scenario": 8192,
+      "ring_columns": 2,
+      "parameters": {
+        "n": 4096,
+        "q_decimal": "340282366920937405690175932772082720769",
+        "length_bound": 71565312000000,
+        "m": 8192,
+        "norm": 2,
+        "tag": "two-ring-columns"
+      },
+      "enough_columns_for_table_s3_optimum": false,
+      "paper_gsa": {
+        "b": null,
+        "w": null,
+        "reason": "no admissible (b,w) in this GSA model; not a hardness result"
+      },
+      "upstream_equation_arithmetic_only": {
+        "capped_dimension": 8192,
+        "required_log2_delta": -0.00219456406907044
+      },
+      "estimates": {
+        "SIS.lattice(P)": {
+          "raw_fields": {
+            "rop": "+Infinity",
+            "red": "+Infinity",
+            "delta": "1.00037696494037",
+            "beta": "8192",
+            "d": "8192",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=8192, norm=2, tag='two-ring-columns')"
+          },
+          "finite_rop": false,
+          "log2_rop": null,
+          "log2_red": null
+        },
+        "SIS.lattice(P, red_cost_model=RC.ADPS16)": {
+          "raw_fields": {
+            "rop": "+Infinity",
+            "red": "+Infinity",
+            "delta": "1.00037696494037",
+            "beta": "8192",
+            "d": "8192",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=8192, norm=2, tag='two-ring-columns')"
+          },
+          "finite_rop": false,
+          "log2_rop": null,
+          "log2_red": null
+        },
+        "SIS.lattice(P, red_cost_model=ADPS16(mode=\"quantum\"))": {
+          "raw_fields": {
+            "rop": "+Infinity",
+            "red": "+Infinity",
+            "delta": "1.00037696494037",
+            "beta": "8192",
+            "d": "8192",
+            "tag": "euclidean",
+            "problem": "SISParameters(n=4096, q=340282366920937405690175932772082720769, length_bound=71565312000000, m=8192, norm=2, tag='two-ring-columns')"
+          },
+          "finite_rop": false,
+          "log2_rop": null,
+          "log2_red": null
+        }
+      }
+    }
+  ]
+}

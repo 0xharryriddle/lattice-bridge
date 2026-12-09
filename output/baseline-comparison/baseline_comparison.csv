@@ -1,0 +1,15 @@
+fixture_id,baseline,assumption,status,implemented_native,cost_model_only,prover_ms,verifier_ms,peak_rss_mb,proof_bytes,calldata_bytes,constraint_count,notes
+depth6,hypernova,ClassicalDiscreteLog,PaperCostModel,false,true,607.0218500000001,40.87406555485337,,54144,54144,1591627,Classical recursion baseline (Nova/HyperNova/ProtoStar).
+depth6,keccacheck,PostQuantumLattice,PaperCostModel,false,true,27.296,10.4,,172288,172288,68240,Keccacheck (ePrint 2025/1764) deterministic cost model.
+depth6,neo_superneo,PostQuantumLattice,PaperCostModel,false,true,332.70045,39,,2249152,2249152,350211,Neo/SuperNeo (ePrint 2026/242) deterministic cost model.
+depth6,pi_univ,PostQuantumLattice,NativeMeasured,true,false,130.0,38.0,,2594136,,392385,Pi_univ native. GKR proof on Mersenne-61. Composite circuit 219 layers (RLP+MPT+Keccak+Finality).
+depth6,superneo_native,PostQuantumLattice,NativeMeasured,true,false,924.3366669999999,207.500313,,6191,,391627,SuperNeo native (Goldilocks, Ajtai commit). Prove: 924.3ms, Verify: 207.5ms, Proof: 6191B, Constraints: 391627
+depth6,symphony,PostQuantumLattice,PaperCostModel,false,true,254.39434,40.76,,2024576,2024576,310237,Symphony (ePrint 2025/1905) deterministic cost model.
+depth6,symphony_native,PostQuantumLattice,NativeMeasured,true,false,7.125116,1.9187500000000002,,4511,,4000,Symphony high-arity lattice folding (Goldilocks, Ajtai commit). Prove: 7.1ms, Verify: 1.9ms, Proof: 4511B, Constraints: 4000
+depth8,hypernova,ClassicalDiscreteLog,PaperCostModel,false,true,607.0249500000001,40.87408176375105,,56192,56192,1591629,Classical recursion baseline (Nova/HyperNova/ProtoStar).
+depth8,keccacheck,PostQuantumLattice,PaperCostModel,false,true,27.296,10.4,,172288,172288,68240,Keccacheck (ePrint 2025/1764) deterministic cost model.
+depth8,neo_superneo,PostQuantumLattice,PaperCostModel,false,true,332.7014,42,,2265536,2265536,350212,Neo/SuperNeo (ePrint 2026/242) deterministic cost model.
+depth8,pi_univ,PostQuantumLattice,NativeMeasured,true,false,1811.0,1269.0,,2594148,,392577,Pi_univ native bridge prover. GKR proof on Mersenne-61 field. Depth 8: MPT with 8 nodes. Measured on local machine (no AWS). MPT wire remapping bug FIXED.
+depth8,superneo_native,PostQuantumLattice,NativeMeasured,true,false,897.507829,195.719647,,6191,,391629,SuperNeo native (Goldilocks, Ajtai commit). Prove: 897.5ms, Verify: 195.7ms, Proof: 6191B, Constraints: 391629
+depth8,symphony,PostQuantumLattice,PaperCostModel,false,true,254.39515999999998,40.76,,2024576,2024576,310238,Symphony (ePrint 2025/1905) deterministic cost model.
+depth8,symphony_native,PostQuantumLattice,NativeMeasured,true,false,5.7175,1.927802,,4511,,4000,Symphony high-arity lattice folding (Goldilocks, Ajtai commit). Prove: 5.7ms, Verify: 1.9ms, Proof: 4511B, Constraints: 4000

@@ -1,0 +1,18 @@
+/target
+
+.env
+
+/external/Virgo
+
+venv/output/publication-evidence/**/server-metrics.jsonl
+output/publication-evidence/**/server.log
+output/admission-metrics/
+/output/editorial-private/
+/output/**/scratch/
+output/publication-evidence/20260822-185537/
+output/publication-evidence/20260822-185614/
+output/publication-evidence/20260822_185634/
+output/publication-evidence/20260822_185659/
+
+# Internal revision notes, purged from history (revision-2)
+/docs/paper/todo.txt

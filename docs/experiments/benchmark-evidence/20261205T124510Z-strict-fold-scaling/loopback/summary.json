@@ -1,0 +1,156 @@
+{
+  "schema": "honest-rpc-verify/v1",
+  "windows": [
+    {
+      "offered_rps": 2,
+      "planned": 4,
+      "sent": 4,
+      "client_skipped": 0,
+      "observed_send_rps": 1.9999851014443177,
+      "transport_errors": 0,
+      "http_200": 4,
+      "admission_events": 4,
+      "admitted": 4,
+      "verifier_returns": 4,
+      "verifier_valid": 4,
+      "scheduled_to_terminal_ns": {
+        "n": 4,
+        "p50": 44279039,
+        "p99": 45185757
+      },
+      "send_to_terminal_ns": {
+        "n": 4,
+        "p50": 44129690,
+        "p99": 45005881
+      },
+      "bridge_executions": null
+    },
+    {
+      "offered_rps": 4,
+      "planned": 8,
+      "sent": 8,
+      "client_skipped": 0,
+      "observed_send_rps": 3.9999106374250335,
+      "transport_errors": 0,
+      "http_200": 8,
+      "admission_events": 8,
+      "admitted": 8,
+      "verifier_returns": 8,
+      "verifier_valid": 8,
+      "scheduled_to_terminal_ns": {
+        "n": 8,
+        "p50": 45816249,
+        "p99": 48775386
+      },
+      "send_to_terminal_ns": {
+        "n": 8,
+        "p50": 45666126,
+        "p99": 48597175
+      },
+      "bridge_executions": null
+    },
+    {
+      "offered_rps": 8,
+      "planned": 16,
+      "sent": 16,
+      "client_skipped": 0,
+      "observed_send_rps": 8.000123466438799,
+      "transport_errors": 0,
+      "http_200": 16,
+      "admission_events": 16,
+      "admitted": 16,
+      "verifier_returns": 16,
+      "verifier_valid": 16,
+      "scheduled_to_terminal_ns": {
+        "n": 16,
+        "p50": 45712446,
+        "p99": 49474969
+      },
+      "send_to_terminal_ns": {
+        "n": 16,
+        "p50": 45559830,
+        "p99": 49323481
+      },
+      "bridge_executions": null
+    },
+    {
+      "offered_rps": 16,
+      "planned": 32,
+      "sent": 32,
+      "client_skipped": 0,
+      "observed_send_rps": 15.999988025815412,
+      "transport_errors": 0,
+      "http_200": 32,
+      "admission_events": 32,
+      "admitted": 32,
+      "verifier_returns": 32,
+      "verifier_valid": 32,
+      "scheduled_to_terminal_ns": {
+        "n": 32,
+        "p50": 44856621,
+        "p99": 47030524
+      },
+      "send_to_terminal_ns": {
+        "n": 32,
+        "p50": 44680553,
+        "p99": 46884629
+      },
+      "bridge_executions": null
+    },
+    {
+      "offered_rps": 32,
+      "planned": 64,
+      "sent": 32,
+      "client_skipped": 32,
+      "observed_send_rps": 15.999859234270707,
+      "transport_errors": 0,
+      "http_200": 32,
+      "admission_events": 32,
+      "admitted": 32,
+      "verifier_returns": 32,
+      "verifier_valid": 32,
+      "scheduled_to_terminal_ns": {
+        "n": 32,
+        "p50": 44677569,
+        "p99": 49309881
+      },
+      "send_to_terminal_ns": {
+        "n": 32,
+        "p50": 44511105,
+        "p99": 49173515
+      },
+      "bridge_executions": null
+    },
+    {
+      "offered_rps": 64,
+      "planned": 128,
+      "sent": 43,
+      "client_skipped": 85,
+      "observed_send_rps": 21.333869879483537,
+      "transport_errors": 0,
+      "http_200": 43,
+      "admission_events": 43,
+      "admitted": 43,
+      "verifier_returns": 43,
+      "verifier_valid": 43,
+      "scheduled_to_terminal_ns": {
+        "n": 43,
+        "p50": 44743396,
+        "p99": 46550035
+      },
+      "send_to_terminal_ns": {
+        "n": 43,
+        "p50": 44612672,
+        "p99": 46431598
+      },
+      "bridge_executions": null
+    }
+  ],
+  "transport": "one test-owned HTTP/1.1 TCP loopback connection; no reconnects",
+  "unit": "one fixed arithmetic /verify, after one untimed /prove; same worker and proof",
+  "join": "unique SHA3-256 of unchanged response bytes on both sides, then unique event per worker-issued ID/stage",
+  "setup_server_id": 1,
+  "clock": "monotonic nanoseconds since client start; send = first HTTP write call; terminal = body read or transport error",
+  "quantiles": "nearest rank, no pooling; scheduled-to-terminal includes send failures, unsent slots excluded",
+  "limits": "six 2-second descriptive windows; one connection, one in flight; skipped slots are not retried; no capacity, policy gateway or execution measurement"
+}

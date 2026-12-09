@@ -1,0 +1,318 @@
+{
+  "profile": "LB-TGK-2 / LB-TPC-1, SHAKE256 GKR, all real fixture inputs public",
+  "scope": "Local synthetic component GKR and tensor PCS only; no P128, folding, chain authentication, hidden input, network or settlement claim.",
+  "fixtures": 2,
+  "attempted_slots_including_replay_and_refusals": 22,
+  "planned_measurements": 20,
+  "accepted_measurements": 20,
+  "accepted_fresh_process_replays": 2,
+  "refused_or_failed": [],
+  "explicit_version_dispatch": [
+    {
+      "label": "d6-v1-verify-legacy",
+      "depth": 6,
+      "source_frame_tag": "LB-TGK-1",
+      "verifier_flag": "--verify-legacy",
+      "expected_accept": true,
+      "actual_exit": 0,
+      "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+      "original_sha256": "4995f56fc9efb0e6a41803951acb7ff50b4799f34832ec8c0a98521f32468225",
+      "fixture_sha256": "07141ea977be2f2d3f425e0a57757a0ba42dd827a6718d93ea98300c12b81cf9"
+    },
+    {
+      "label": "d6-v1-verify",
+      "depth": 6,
+      "source_frame_tag": "LB-TGK-1",
+      "verifier_flag": "--verify",
+      "expected_accept": false,
+      "actual_exit": 1,
+      "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+      "original_sha256": "4995f56fc9efb0e6a41803951acb7ff50b4799f34832ec8c0a98521f32468225",
+      "fixture_sha256": "07141ea977be2f2d3f425e0a57757a0ba42dd827a6718d93ea98300c12b81cf9"
+    },
+    {
+      "label": "d6-v2-verify-legacy",
+      "depth": 6,
+      "source_frame_tag": "LB-TGK-2",
+      "verifier_flag": "--verify-legacy",
+      "expected_accept": false,
+      "actual_exit": 1,
+      "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+      "original_sha256": "e3ebcce0d9c3e0795d58dea8051292b5945da031e38744779bacc98f3bf5ad05",
+      "fixture_sha256": "07141ea977be2f2d3f425e0a57757a0ba42dd827a6718d93ea98300c12b81cf9"
+    },
+    {
+      "label": "d8-v1-verify-legacy",
+      "depth": 8,
+      "source_frame_tag": "LB-TGK-1",
+      "verifier_flag": "--verify-legacy",
+      "expected_accept": true,
+      "actual_exit": 0,
+      "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+      "original_sha256": "2dd77ccb89fc05cdfb5832f90e81007483fbdec2df492077d1518b0d82ef7ea8",
+      "fixture_sha256": "aa5d636e3140c1ace444451193e065ef0a9cf1ce36054ff4abae28495ec35aed"
+    },
+    {
+      "label": "d8-v1-verify",
+      "depth": 8,
+      "source_frame_tag": "LB-TGK-1",
+      "verifier_flag": "--verify",
+      "expected_accept": false,
+      "actual_exit": 1,
+      "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+      "original_sha256": "2dd77ccb89fc05cdfb5832f90e81007483fbdec2df492077d1518b0d82ef7ea8",
+      "fixture_sha256": "aa5d636e3140c1ace444451193e065ef0a9cf1ce36054ff4abae28495ec35aed"
+    },
+    {
+      "label": "d8-v2-verify-legacy",
+      "depth": 8,
+      "source_frame_tag": "LB-TGK-2",
+      "verifier_flag": "--verify-legacy",
+      "expected_accept": false,
+      "actual_exit": 1,
+      "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+      "original_sha256": "7ade4c16d6e0f289c533e41e1bd415ea7a8758d6ad831609d08080b1ecfe722d",
+      "fixture_sha256": "aa5d636e3140c1ace444451193e065ef0a9cf1ce36054ff4abae28495ec35aed"
+    }
+  ],
+  "build": {
+    "base_commit": "95b53d7a9c051181e0ec727734405d391781c74c",
+    "working_tree_source_manifest_sha256": "79b1f123c49f04ebaff933bb91937ca0b60a0a15860e11ccd973e6007a8a9296",
+    "profile": "release: opt-level=3, fat LTO, codegen-units=1, target-cpu=native, stripped debuginfo",
+    "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+    "rustc_commit": "30f168ef811aec63124eac677e14699baa9395bd",
+    "rustc_binary_sha256": "23ec2b6b9c76abe46ebebf43f9fc8371bf7e7ddbe2b4075486db2040308cfdaa",
+    "rustc_host": "x86_64-unknown-linux-gnu",
+    "llvm": "20.1.0",
+    "cargo": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+    "linux_release": "7.0.0-44-generic",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpu": 11,
+    "rayon_threads": 1,
+    "example_sha256": "3d58f7f58d4ed06b4cf66b3ebc25f64576cede52f02ad7fbcc883601a4d68c8f",
+    "binary_sha256": "7e0b6a10ccc23838120365ea4a7ed0508bd06a5445ae03a19b8881b701dc14a1",
+    "linked_libraries": {
+      "evm_relation": {
+        "sha256": "be8548a552547550df6630afa3f13d36bb5dacba4fe9fa69f8c5342491da9e4e",
+        "features": []
+      },
+      "devirgo": {
+        "sha256": "6050d07631031df7f9d17b011d1fa6b29f11c3d3a82e9d737128ce43659903a3",
+        "features": [
+          "default",
+          "parallel",
+          "rayon"
+        ]
+      },
+      "sha3": {
+        "sha256": "bc7ff884f55e38c3e83552488682aa479eb1bfa2ae132f35336b5d436ec9c571",
+        "features": [
+          "default",
+          "std"
+        ]
+      },
+      "serde_json": {
+        "sha256": "0d580ff135a06d6607ff01e6b0af77073a99a425845efaf16cfd4af05b9e90e2",
+        "features": [
+          "default",
+          "std"
+        ]
+      },
+      "anyhow": {
+        "sha256": "e11b83698687374b0951028ecf68734d866401af5002ed3f694007806ac95abd",
+        "features": [
+          "default",
+          "std"
+        ]
+      }
+    },
+    "library_graph": {
+      "elapsed_s": "10.06",
+      "peak_rss_kib": "396052",
+      "exit": "0"
+    },
+    "binary_link": {
+      "elapsed_s": "6.46",
+      "peak_rss_kib": "249132",
+      "exit": "0"
+    }
+  },
+  "host_guards": {
+    "sample_interval_s": 0.2,
+    "required_ram_floor_bytes": 1181116007,
+    "required_disk_floor_bytes": 2147483648,
+    "min_sampled_available_mem_bytes_during_admitted_operations": 8955883520,
+    "min_sampled_available_disk_bytes_during_admitted_operations": 7886270464,
+    "max_build_scope_memory_peak_bytes": 335446016,
+    "max_run_scope_memory_peak_bytes": 461897728,
+    "oom_kills": 0
+  },
+  "depth": {
+    "6": {
+      "planned": 10,
+      "accepted_prove_and_verify": 10,
+      "complete": true,
+      "profile": "research-tensor-gkr/v2-shake256/all-inputs-public",
+      "frame_tag": "LB-TGK-2",
+      "input_wires": 11705,
+      "public_wires": 11705,
+      "expected_zero_outputs": 14222,
+      "original_bytes": 1492521,
+      "opening_bytes": 1147025,
+      "disclosed_rows": 128,
+      "query_draws": 334,
+      "frame": {
+        "frame_sha256": "e3ebcce0d9c3e0795d58dea8051292b5945da031e38744779bacc98f3bf5ad05",
+        "root_shake256_512": "904c2c8714f6287824c1f86233ceda76adaf904eefe5aeb4d2f3bcb66267a28be3e249b428e516e79d4f9c83ab65ad7ab66f5a39549e4f7edf6e3db49d32c971",
+        "whole_frame_bytes": 1492521,
+        "frame_tag_and_root_bytes": 72,
+        "gkr_arithmetic_bytes": 345424,
+        "opening_bytes": 1147025,
+        "opening_tag_bytes": 8,
+        "three_combination_rows_bytes": 6147,
+        "original_disclosed_rows_bytes": 262784,
+        "authenticated_draws_bytes": 878086,
+        "rows": 128,
+        "coefficients_per_row": 128,
+        "padded_input_capacity": 16384,
+        "encoded_columns": 512,
+        "merkle_path_height": 9,
+        "shared_draws": 334,
+        "distinct_columns": 238,
+        "repeated_draws": 96,
+        "independently_rehashed_paths": 334,
+        "terminal_points": 2
+      },
+      "distinct_measured_frame_digests": [
+        "e3ebcce0d9c3e0795d58dea8051292b5945da031e38744779bacc98f3bf5ad05"
+      ],
+      "independent_replay": {
+        "accepted": true,
+        "label": "replay-r01-d6",
+        "verified_sha256": "e3ebcce0d9c3e0795d58dea8051292b5945da031e38744779bacc98f3bf5ad05",
+        "original_verify_ms": 634.8342729999999,
+        "generated_new_proof": false
+      },
+      "measured_ms": {
+        "circuit_build_ms": {
+          "n": 10,
+          "min": 62.502137,
+          "max": 66.176686,
+          "median": 63.05413300000001,
+          "sample_sd": 1.1662546486136072
+        },
+        "fixture_witness_ms": {
+          "n": 10,
+          "min": 0.111637,
+          "max": 0.12290000000000001,
+          "median": 0.1132685,
+          "sample_sd": 0.00342126729119164
+        },
+        "prove_including_evaluate_commit_open_ms": {
+          "n": 10,
+          "min": 1210.077069,
+          "max": 1342.705144,
+          "median": 1241.7567330000002,
+          "sample_sd": 48.532387414090955
+        },
+        "verify_original_ms": {
+          "n": 10,
+          "min": 591.3853300000001,
+          "max": 634.208395,
+          "median": 595.1578870000001,
+          "sample_sd": 12.899970769177077
+        }
+      },
+      "process_peak_rss_kib": {
+        "n": 10,
+        "min": 342332,
+        "max": 342484,
+        "median": 342434.0,
+        "sample_sd": 53.63415164074307
+      }
+    },
+    "8": {
+      "planned": 10,
+      "accepted_prove_and_verify": 10,
+      "complete": true,
+      "profile": "research-tensor-gkr/v2-shake256/all-inputs-public",
+      "frame_tag": "LB-TGK-2",
+      "input_wires": 13881,
+      "public_wires": 13881,
+      "expected_zero_outputs": 16910,
+      "original_bytes": 1504937,
+      "opening_bytes": 1147025,
+      "disclosed_rows": 128,
+      "query_draws": 334,
+      "frame": {
+        "frame_sha256": "7ade4c16d6e0f289c533e41e1bd415ea7a8758d6ad831609d08080b1ecfe722d",
+        "root_shake256_512": "61b4e644454156e8dc217ae20f06b5774307ba99df18108dd6d33bb0cc90bdf8d1eb72f5bf838e3a0bc6e6906512d28732d17c1038ca5022e0a49f566020c7fc",
+        "whole_frame_bytes": 1504937,
+        "frame_tag_and_root_bytes": 72,
+        "gkr_arithmetic_bytes": 357840,
+        "opening_bytes": 1147025,
+        "opening_tag_bytes": 8,
+        "three_combination_rows_bytes": 6147,
+        "original_disclosed_rows_bytes": 262784,
+        "authenticated_draws_bytes": 878086,
+        "rows": 128,
+        "coefficients_per_row": 128,
+        "padded_input_capacity": 16384,
+        "encoded_columns": 512,
+        "merkle_path_height": 9,
+        "shared_draws": 334,
+        "distinct_columns": 240,
+        "repeated_draws": 94,
+        "independently_rehashed_paths": 334,
+        "terminal_points": 2
+      },
+      "distinct_measured_frame_digests": [
+        "7ade4c16d6e0f289c533e41e1bd415ea7a8758d6ad831609d08080b1ecfe722d"
+      ],
+      "independent_replay": {
+        "accepted": true,
+        "label": "replay-r01-d8",
+        "verified_sha256": "7ade4c16d6e0f289c533e41e1bd415ea7a8758d6ad831609d08080b1ecfe722d",
+        "original_verify_ms": 775.893244,
+        "generated_new_proof": false
+      },
+      "measured_ms": {
+        "circuit_build_ms": {
+          "n": 10,
+          "min": 75.571306,
+          "max": 79.046651,
+          "median": 78.0296065,
+          "sample_sd": 1.2701660234323728
+        },
+        "fixture_witness_ms": {
+          "n": 10,
+          "min": 0.114723,
+          "max": 0.12252699999999998,
+          "median": 0.116345,
+          "sample_sd": 0.0024900526745878677
+        },
+        "prove_including_evaluate_commit_open_ms": {
+          "n": 10,
+          "min": 1673.5081630000002,
+          "max": 1842.034548,
+          "median": 1704.798639,
+          "sample_sd": 55.5980720060275
+        },
+        "verify_original_ms": {
+          "n": 10,
+          "min": 724.561718,
+          "max": 796.6729849999999,
+          "median": 729.5633425,
+          "sample_sd": 23.58036993554469
+        }
+      },
+      "process_peak_rss_kib": {
+        "n": 10,
+        "min": 445808,
+        "max": 446028,
+        "median": 445964.0,
+        "sample_sd": 66.07201458341581
+      }
+    }
+  }
+}

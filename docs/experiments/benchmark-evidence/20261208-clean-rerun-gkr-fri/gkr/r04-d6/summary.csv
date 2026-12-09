@@ -1,0 +1,2 @@
+scenario,variant,depth,seed,layers,gates,input_count,residual_count,build_time_ms,gkr_prove_ms,statement_hash_check_ms,statement_hash_check_ok,gkr_public_verify_ms,gkr_public_verify_ok,proof_bundle_bincode_bytes,proof_bundle_json_pretty_bytes,calldata_bytes,fixture_message_keccak_blocks,fixture_mpt_keccak_blocks
+bridge_fixture_gkr_only,basic,6,42,171,4831678,11705,14222,71.081979,868.93506,525.416063,true,822.8076140000001,true,392317,2711001,,1,6

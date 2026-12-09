@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this artefact, please cite it as below."
+type: software
+title: "LatticeBridge: An Auditable Post-Quantum Lattice-Folding Architecture for Blockchain Bridges"
+version: "1.0.0"
+date-released: 2026-12-09
+repository-code: "https://github.com/0xharryriddle/lattice-bridge"
+authors:
+  - family-names: Tran
+    given-names: Tuan-Dung
+  - family-names: Nguyen
+    given-names: Thai Cong
+keywords:
+  - post-quantum cryptography
+  - blockchain bridge
+  - GKR
+  - FRI
+  - lattice-based folding
+abstract: >-
+  Research artifact for LatticeBridge, an auditable post-quantum lattice-folding
+  architecture for blockchain bridges, including the Rust prover codebase,
+  public EVM/AMB fixtures, and reproducible benchmark evidence
+  (docs/experiments/README.md). Research profile only; no P128 security claim.

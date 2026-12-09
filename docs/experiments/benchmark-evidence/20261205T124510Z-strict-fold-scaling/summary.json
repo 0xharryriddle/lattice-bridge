@@ -1,0 +1,692 @@
+{
+  "scope": "Strict research profile only (LB-TGK-2 over M61 + LB-FLD-2 Goldilocks v4 fold with full final opening), small public circuits, one Rayon thread, this host. Not P128, not an AMB relation, not a bridge throughput. Do not extrapolate to P128 or to the AMB fixture.",
+  "grid": {
+    "width_B1": [
+      {
+        "circuit": "chain:1",
+        "batch": 1,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 980376,
+        "l2_bytes_per_transfer": 980376,
+        "opening_share": 0.9743,
+        "l1_prove_ms_median": 0.083,
+        "l1_verify_ms_median": 2.267,
+        "adapter_ms_median": 5.648,
+        "l2_produce_ms_median": 30.504,
+        "l2_produce_ms_min_max": [
+          28.326,
+          31.949
+        ],
+        "l2_verify_ms_median": 22.289,
+        "l2_verify_ms_min_max": [
+          20.624,
+          23.58
+        ],
+        "peak_rss_mib": 21.4,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:2",
+        "batch": 1,
+        "width_columns": 13740,
+        "l1_frame_bytes": 50126,
+        "l2_frame_bytes": 2666144,
+        "l2_bytes_per_transfer": 2666144,
+        "opening_share": 0.9895,
+        "l1_prove_ms_median": 0.092,
+        "l1_verify_ms_median": 2.084,
+        "adapter_ms_median": 17.011,
+        "l2_produce_ms_median": 60.623,
+        "l2_produce_ms_min_max": [
+          59.562,
+          64.573
+        ],
+        "l2_verify_ms_median": 44.842,
+        "l2_verify_ms_min_max": [
+          43.587,
+          49.075
+        ],
+        "peak_rss_mib": 43.8,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:3",
+        "batch": 1,
+        "width_columns": 22505,
+        "l1_frame_bytes": 50222,
+        "l2_frame_bytes": 4351912,
+        "l2_bytes_per_transfer": 4351912,
+        "opening_share": 0.9929,
+        "l1_prove_ms_median": 0.085,
+        "l1_verify_ms_median": 2.032,
+        "adapter_ms_median": 32.161,
+        "l2_produce_ms_median": 110.909,
+        "l2_produce_ms_min_max": [
+          102.668,
+          127.756
+        ],
+        "l2_verify_ms_median": 71.96,
+        "l2_verify_ms_min_max": [
+          66.363,
+          82.552
+        ],
+        "peak_rss_mib": 81.6,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:4",
+        "batch": 1,
+        "width_columns": 31270,
+        "l1_frame_bytes": 50318,
+        "l2_frame_bytes": 6036712,
+        "l2_bytes_per_transfer": 6036712,
+        "opening_share": 0.9946,
+        "l1_prove_ms_median": 0.089,
+        "l1_verify_ms_median": 2.089,
+        "adapter_ms_median": 42.005,
+        "l2_produce_ms_median": 127.012,
+        "l2_produce_ms_min_max": [
+          125.069,
+          140.896
+        ],
+        "l2_verify_ms_median": 90.745,
+        "l2_verify_ms_min_max": [
+          85.171,
+          96.349
+        ],
+        "peak_rss_mib": 93.3,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:5",
+        "batch": 1,
+        "width_columns": 40035,
+        "l1_frame_bytes": 50414,
+        "l2_frame_bytes": 7722480,
+        "l2_bytes_per_transfer": 7722480,
+        "opening_share": 0.9954,
+        "l1_prove_ms_median": 0.097,
+        "l1_verify_ms_median": 2.104,
+        "adapter_ms_median": 59.307,
+        "l2_produce_ms_median": 231.983,
+        "l2_produce_ms_min_max": [
+          205.636,
+          286.645
+        ],
+        "l2_verify_ms_median": 142.804,
+        "l2_verify_ms_min_max": [
+          129.887,
+          164.685
+        ],
+        "peak_rss_mib": 150.1,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:6",
+        "batch": 1,
+        "width_columns": 48800,
+        "l1_frame_bytes": 50510,
+        "l2_frame_bytes": 9407280,
+        "l2_bytes_per_transfer": 9407280,
+        "opening_share": 0.996,
+        "l1_prove_ms_median": 0.127,
+        "l1_verify_ms_median": 2.569,
+        "adapter_ms_median": 74.706,
+        "l2_produce_ms_median": 241.327,
+        "l2_produce_ms_min_max": [
+          228.185,
+          272.27
+        ],
+        "l2_verify_ms_median": 160.54,
+        "l2_verify_ms_min_max": [
+          149.983,
+          196.488
+        ],
+        "peak_rss_mib": 154.8,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:7",
+        "batch": 1,
+        "width_columns": 57565,
+        "l1_frame_bytes": 50606,
+        "l2_frame_bytes": 11092080,
+        "l2_bytes_per_transfer": 11092080,
+        "opening_share": 0.9964,
+        "l1_prove_ms_median": 0.122,
+        "l1_verify_ms_median": 2.472,
+        "adapter_ms_median": 78.148,
+        "l2_produce_ms_median": 241.798,
+        "l2_produce_ms_min_max": [
+          224.511,
+          251.636
+        ],
+        "l2_verify_ms_median": 155.147,
+        "l2_verify_ms_min_max": [
+          148.091,
+          187.089
+        ],
+        "peak_rss_mib": 183.4,
+        "reps": 10
+      },
+      {
+        "circuit": "wide:1",
+        "batch": 1,
+        "width_columns": 22575,
+        "l1_frame_bytes": 71598,
+        "l2_frame_bytes": 4362664,
+        "l2_bytes_per_transfer": 4362664,
+        "opening_share": 0.9935,
+        "l1_prove_ms_median": 0.112,
+        "l1_verify_ms_median": 2.868,
+        "adapter_ms_median": 35.073,
+        "l2_produce_ms_median": 113.571,
+        "l2_produce_ms_min_max": [
+          101.399,
+          147.404
+        ],
+        "l2_verify_ms_median": 75.083,
+        "l2_verify_ms_min_max": [
+          69.157,
+          88.304
+        ],
+        "peak_rss_mib": 76.5,
+        "reps": 10
+      },
+      {
+        "circuit": "wide:2",
+        "batch": 1,
+        "width_columns": 41405,
+        "l1_frame_bytes": 77107,
+        "l2_frame_bytes": 7980144,
+        "l2_bytes_per_transfer": 7980144,
+        "opening_share": 0.9962,
+        "l1_prove_ms_median": 0.13,
+        "l1_verify_ms_median": 2.982,
+        "adapter_ms_median": 63.577,
+        "l2_produce_ms_median": 208.913,
+        "l2_produce_ms_min_max": [
+          193.851,
+          244.397
+        ],
+        "l2_verify_ms_median": 141.265,
+        "l2_verify_ms_min_max": [
+          117.388,
+          162.569
+        ],
+        "peak_rss_mib": 143.2,
+        "reps": 10
+      },
+      {
+        "circuit": "wide:3",
+        "batch": 1,
+        "width_columns": 60235,
+        "l1_frame_bytes": 98771,
+        "l2_frame_bytes": 11596656,
+        "l2_bytes_per_transfer": 11596656,
+        "opening_share": 0.9973,
+        "l1_prove_ms_median": 0.185,
+        "l1_verify_ms_median": 3.675,
+        "adapter_ms_median": 91.727,
+        "l2_produce_ms_median": 228.058,
+        "l2_produce_ms_min_max": [
+          212.504,
+          247.154
+        ],
+        "l2_verify_ms_median": 154.286,
+        "l2_verify_ms_min_max": [
+          144.118,
+          159.843
+        ],
+        "peak_rss_mib": 183.6,
+        "reps": 10
+      }
+    ],
+    "batch_chain1": [
+      {
+        "circuit": "chain:1",
+        "batch": 1,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 980376,
+        "l2_bytes_per_transfer": 980376,
+        "opening_share": 0.9743,
+        "l1_prove_ms_median": 0.086,
+        "l1_verify_ms_median": 2.074,
+        "adapter_ms_median": 5.025,
+        "l2_produce_ms_median": 28.067,
+        "l2_produce_ms_min_max": [
+          26.212,
+          43.737
+        ],
+        "l2_verify_ms_median": 20.831,
+        "l2_verify_ms_min_max": [
+          19.902,
+          33.401
+        ],
+        "peak_rss_mib": 21.2,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:1",
+        "batch": 2,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 1235388,
+        "l2_bytes_per_transfer": 617694,
+        "opening_share": 0.7732,
+        "l1_prove_ms_median": 0.065,
+        "l1_verify_ms_median": 2.114,
+        "adapter_ms_median": 5.179,
+        "l2_produce_ms_median": 462.911,
+        "l2_produce_ms_min_max": [
+          389.339,
+          489.723
+        ],
+        "l2_verify_ms_median": 151.649,
+        "l2_verify_ms_min_max": [
+          122.915,
+          156.001
+        ],
+        "peak_rss_mib": 118.0,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:1",
+        "batch": 4,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 1745412,
+        "l2_bytes_per_transfer": 436353,
+        "opening_share": 0.5473,
+        "l1_prove_ms_median": 0.061,
+        "l1_verify_ms_median": 2.031,
+        "adapter_ms_median": 4.984,
+        "l2_produce_ms_median": 1431.804,
+        "l2_produce_ms_min_max": [
+          1358.025,
+          1553.198
+        ],
+        "l2_verify_ms_median": 374.129,
+        "l2_verify_ms_min_max": [
+          354.882,
+          440.946
+        ],
+        "peak_rss_mib": 156.3,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:1",
+        "batch": 8,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 2765460,
+        "l2_bytes_per_transfer": 345682,
+        "opening_share": 0.3454,
+        "l1_prove_ms_median": 0.056,
+        "l1_verify_ms_median": 2.306,
+        "adapter_ms_median": 5.383,
+        "l2_produce_ms_median": 3391.769,
+        "l2_produce_ms_min_max": [
+          3157.718,
+          3958.394
+        ],
+        "l2_verify_ms_median": 805.854,
+        "l2_verify_ms_min_max": [
+          735.181,
+          905.37
+        ],
+        "peak_rss_mib": 169.0,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:1",
+        "batch": 16,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 4805556,
+        "l2_bytes_per_transfer": 300347,
+        "opening_share": 0.1988,
+        "l1_prove_ms_median": 0.05,
+        "l1_verify_ms_median": 2.028,
+        "adapter_ms_median": 4.828,
+        "l2_produce_ms_median": 8023.484,
+        "l2_produce_ms_min_max": [
+          7905.755,
+          8903.316
+        ],
+        "l2_verify_ms_median": 1776.416,
+        "l2_verify_ms_min_max": [
+          1637.039,
+          2012.014
+        ],
+        "peak_rss_mib": 185.8,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:1",
+        "batch": 32,
+        "width_columns": 4975,
+        "l1_frame_bytes": 50030,
+        "l2_frame_bytes": 8885748,
+        "l2_bytes_per_transfer": 277680,
+        "opening_share": 0.1075,
+        "l1_prove_ms_median": 0.062,
+        "l1_verify_ms_median": 2.413,
+        "adapter_ms_median": 5.804,
+        "l2_produce_ms_median": 17060.572,
+        "l2_produce_ms_min_max": [
+          15584.968,
+          18401.977
+        ],
+        "l2_verify_ms_median": 3692.396,
+        "l2_verify_ms_min_max": [
+          3365.835,
+          4040.975
+        ],
+        "peak_rss_mib": 213.5,
+        "reps": 10
+      }
+    ],
+    "batch_chain2": [
+      {
+        "circuit": "chain:2",
+        "batch": 1,
+        "width_columns": 13740,
+        "l1_frame_bytes": 50126,
+        "l2_frame_bytes": 2666144,
+        "l2_bytes_per_transfer": 2666144,
+        "opening_share": 0.9895,
+        "l1_prove_ms_median": 0.101,
+        "l1_verify_ms_median": 2.108,
+        "adapter_ms_median": 16.202,
+        "l2_produce_ms_median": 56.774,
+        "l2_produce_ms_min_max": [
+          52.117,
+          83.053
+        ],
+        "l2_verify_ms_median": 42.132,
+        "l2_verify_ms_min_max": [
+          38.161,
+          57.859
+        ],
+        "peak_rss_mib": 43.7,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:2",
+        "batch": 2,
+        "width_columns": 13740,
+        "l1_frame_bytes": 50126,
+        "l2_frame_bytes": 2952660,
+        "l2_bytes_per_transfer": 1476330,
+        "opening_share": 0.8935,
+        "l1_prove_ms_median": 0.084,
+        "l1_verify_ms_median": 2.436,
+        "adapter_ms_median": 19.202,
+        "l2_produce_ms_median": 861.932,
+        "l2_produce_ms_min_max": [
+          782.628,
+          918.081
+        ],
+        "l2_verify_ms_median": 163.665,
+        "l2_verify_ms_min_max": [
+          158.146,
+          198.703
+        ],
+        "peak_rss_mib": 293.2,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:2",
+        "batch": 4,
+        "width_columns": 13740,
+        "l1_frame_bytes": 50126,
+        "l2_frame_bytes": 3525692,
+        "l2_bytes_per_transfer": 881423,
+        "opening_share": 0.7482,
+        "l1_prove_ms_median": 0.064,
+        "l1_verify_ms_median": 2.189,
+        "adapter_ms_median": 16.683,
+        "l2_produce_ms_median": 2995.352,
+        "l2_produce_ms_min_max": [
+          2914.932,
+          3195.302
+        ],
+        "l2_verify_ms_median": 435.358,
+        "l2_verify_ms_min_max": [
+          411.549,
+          465.324
+        ],
+        "peak_rss_mib": 400.7,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:2",
+        "batch": 8,
+        "width_columns": 13740,
+        "l1_frame_bytes": 50126,
+        "l2_frame_bytes": 4671756,
+        "l2_bytes_per_transfer": 583970,
+        "opening_share": 0.5647,
+        "l1_prove_ms_median": 0.062,
+        "l1_verify_ms_median": 2.315,
+        "adapter_ms_median": 16.937,
+        "l2_produce_ms_median": 7740.341,
+        "l2_produce_ms_min_max": [
+          7298.197,
+          8420.494
+        ],
+        "l2_verify_ms_median": 982.588,
+        "l2_verify_ms_min_max": [
+          887.259,
+          1025.898
+        ],
+        "peak_rss_mib": 434.7,
+        "reps": 10
+      },
+      {
+        "circuit": "chain:2",
+        "batch": 16,
+        "width_columns": 13740,
+        "l1_frame_bytes": 50126,
+        "l2_frame_bytes": 6963884,
+        "l2_bytes_per_transfer": 435243,
+        "opening_share": 0.3788,
+        "l1_prove_ms_median": 0.058,
+        "l1_verify_ms_median": 2.085,
+        "adapter_ms_median": 15.163,
+        "l2_produce_ms_median": 17769.194,
+        "l2_produce_ms_min_max": [
+          16858.885,
+          21853.268
+        ],
+        "l2_verify_ms_median": 2079.759,
+        "l2_verify_ms_min_max": [
+          1962.921,
+          2662.03
+        ],
+        "peak_rss_mib": 465.4,
+        "reps": 10
+      }
+    ]
+  },
+  "bytes": {
+    "rule": "L2 frame length equals strict::frame_size (verify rejects any other length)",
+    "per_added_fold_bytes": {
+      "chain:1": 255012,
+      "chain:2": 286516
+    },
+    "note": "B=1 frame is dominated by the 192-byte-per-column final opening; each added original adds a fixed per-fold trace and shares one opening."
+  },
+  "models": [
+    {
+      "model": "l2_produce_ms ~ a*next_pow2(width) + b*width",
+      "fit_points": 7,
+      "coefficients": [
+        0.003064,
+        0.000758
+      ],
+      "held_out": [
+        {
+          "point": "wide:1 B=1",
+          "observed": 113.571,
+          "predicted": 117.529,
+          "relative_error": 0.0348
+        },
+        {
+          "point": "wide:2 B=1",
+          "observed": 208.913,
+          "predicted": 232.217,
+          "relative_error": 0.1116
+        },
+        {
+          "point": "wide:3 B=1",
+          "observed": 228.058,
+          "predicted": 246.495,
+          "relative_error": 0.0808
+        }
+      ],
+      "max_abs_relative_error": 0.1116
+    },
+    {
+      "model": "l2_verify_ms ~ a*next_pow2(width) + b*width",
+      "fit_points": 7,
+      "coefficients": [
+        0.001567,
+        0.00105
+      ],
+      "held_out": [
+        {
+          "point": "wide:1 B=1",
+          "observed": 75.083,
+          "predicted": 75.075,
+          "relative_error": -0.0001
+        },
+        {
+          "point": "wide:2 B=1",
+          "observed": 141.265,
+          "predicted": 146.216,
+          "relative_error": 0.035
+        },
+        {
+          "point": "wide:3 B=1",
+          "observed": 154.286,
+          "predicted": 165.994,
+          "relative_error": 0.0759
+        }
+      ],
+      "max_abs_relative_error": 0.0759
+    },
+    {
+      "model": "peak_rss_kib ~ c + b*width",
+      "fit_points": 7,
+      "coefficients": [
+        5228.035368,
+        3.240567
+      ],
+      "held_out": [
+        {
+          "point": "wide:1 B=1",
+          "observed": 78308,
+          "predicted": 78383.84,
+          "relative_error": 0.001
+        },
+        {
+          "point": "wide:2 B=1",
+          "observed": 146676,
+          "predicted": 139403.72,
+          "relative_error": -0.0496
+        },
+        {
+          "point": "wide:3 B=1",
+          "observed": 188028,
+          "predicted": 200423.6,
+          "relative_error": 0.0659
+        }
+      ],
+      "max_abs_relative_error": 0.0659
+    },
+    {
+      "model": "chain:1 l2_produce_ms ~ c + b*B",
+      "fit_points": 3,
+      "coefficients": [
+        -517.071183,
+        488.406947
+      ],
+      "held_out": [
+        {
+          "point": "chain:1 B=16",
+          "observed": 8023.484,
+          "predicted": 7297.44,
+          "relative_error": -0.0905
+        },
+        {
+          "point": "chain:1 B=32",
+          "observed": 17060.572,
+          "predicted": 15111.951,
+          "relative_error": -0.1142
+        }
+      ],
+      "max_abs_relative_error": 0.1142
+    },
+    {
+      "model": "chain:1 l2_verify_ms ~ c + b*B",
+      "fit_points": 3,
+      "coefficients": [
+        -64.213212,
+        108.87657
+      ],
+      "held_out": [
+        {
+          "point": "chain:1 B=16",
+          "observed": 1776.416,
+          "predicted": 1677.812,
+          "relative_error": -0.0555
+        },
+        {
+          "point": "chain:1 B=32",
+          "observed": 3692.396,
+          "predicted": 3419.837,
+          "relative_error": -0.0738
+        }
+      ],
+      "max_abs_relative_error": 0.0738
+    },
+    {
+      "model": "chain:2 l2_produce_ms ~ c + b*B",
+      "fit_points": 3,
+      "coefficients": [
+        -1510.562381,
+        1152.093731
+      ],
+      "held_out": [
+        {
+          "point": "chain:2 B=16",
+          "observed": 17769.194,
+          "predicted": 16922.937,
+          "relative_error": -0.0476
+        }
+      ],
+      "max_abs_relative_error": 0.0476
+    },
+    {
+      "model": "chain:2 l2_verify_ms ~ c + b*B",
+      "fit_points": 3,
+      "coefficients": [
+        -109.950052,
+        136.532958
+      ],
+      "held_out": [
+        {
+          "point": "chain:2 B=16",
+          "observed": 2079.759,
+          "predicted": 2074.577,
+          "relative_error": -0.0025
+        }
+      ],
+      "max_abs_relative_error": 0.0025
+    }
+  ]
+}

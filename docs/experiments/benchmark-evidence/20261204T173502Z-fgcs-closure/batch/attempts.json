@@ -1,0 +1,77 @@
+{
+  "scope": "offline, existing exact prototype batch; failures are not measurements; no P128 claim",
+  "attempts": [
+    {
+      "depth": 6,
+      "batch": 1,
+      "first_seed": 42,
+      "verified_batch": null,
+      "cap_bytes": 1644593152,
+      "status": "failed",
+      "exit_code": 134,
+      "stderr": "d6-b1.stderr",
+      "raw": "d6-b1.jsonl",
+      "rss": "d6-b1.rss"
+    },
+    {
+      "depth": 6,
+      "batch": 4,
+      "first_seed": 42,
+      "verified_batch": null,
+      "status": "not_run",
+      "reason": "no accepted B=1 under the recorded limit at this depth; no larger batch attempted"
+    },
+    {
+      "depth": 6,
+      "batch": 16,
+      "first_seed": 42,
+      "verified_batch": null,
+      "status": "not_run",
+      "reason": "no accepted B=1 under the recorded limit at this depth; no larger batch attempted"
+    },
+    {
+      "depth": 6,
+      "batch": 64,
+      "first_seed": 42,
+      "verified_batch": null,
+      "status": "not_run",
+      "reason": "no accepted B=1 under the recorded limit at this depth; no larger batch attempted"
+    },
+    {
+      "depth": 8,
+      "batch": 1,
+      "first_seed": 42,
+      "verified_batch": null,
+      "cap_bytes": 1644593152,
+      "status": "failed",
+      "exit_code": 134,
+      "stderr": "d8-b1.stderr",
+      "raw": "d8-b1.jsonl",
+      "rss": "d8-b1.rss"
+    },
+    {
+      "depth": 8,
+      "batch": 4,
+      "first_seed": 42,
+      "verified_batch": null,
+      "status": "not_run",
+      "reason": "no accepted B=1 under the recorded limit at this depth; no larger batch attempted"
+    },
+    {
+      "depth": 8,
+      "batch": 16,
+      "first_seed": 42,
+      "verified_batch": null,
+      "status": "not_run",
+      "reason": "no accepted B=1 under the recorded limit at this depth; no larger batch attempted"
+    },
+    {
+      "depth": 8,
+      "batch": 64,
+      "first_seed": 42,
+      "verified_batch": null,
+      "status": "not_run",
+      "reason": "no accepted B=1 under the recorded limit at this depth; no larger batch attempted"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+ "scope": "Cross-process replay-store behaviour of src/strict_bridge/store.rs via a test-only harness (src/strict_bridge/tests.rs::ledger_publication_and_rotation_across_os_processes). Real OS processes, each with its own Ledger::open, on one local filesystem. No proof is verified; receipts are built by the test-only CheckedReceipt constructor; production gains no receipt-minting API.",
+ "runs": 30,
+ "all_passed": true,
+ "distinct_pids_per_run": 10,
+ "same_key_race": {
+  "exactly_one_publisher_every_run": true,
+  "winner_counts": {
+   "race-a": 17,
+   "race-b": 13
+  },
+  "loser_error": "transfer already has a receipt"
+ },
+ "third_process_reads_receipt": true,
+ "distinct_key_control_both_publish": true,
+ "rotation": {
+  "install_epoch5_by_cas_in_fresh_process": "ok",
+  "old_epoch_record": "inactive checkpoint or policy",
+  "same_transfer_under_new_epoch": "transfer already has a receipt",
+  "rollback_to_epoch4": "active pin mismatch or non-increasing epoch"
+ },
+ "not_shown": [
+  "crash/power-loss durability (fsync ordering is code-reviewed, not fault-injected)",
+  "network or shared filesystems (flock semantics)",
+  "on-chain gateway atomicity or finality"
+ ],
+ "per_run": [
+  {
+   "run": "run-01",
+   "parent_pid": 390537,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-02",
+   "parent_pid": 390563,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-03",
+   "parent_pid": 390584,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-04",
+   "parent_pid": 390612,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-05",
+   "parent_pid": 390633,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-06",
+   "parent_pid": 390654,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-07",
+   "parent_pid": 390675,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-08",
+   "parent_pid": 390697,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-09",
+   "parent_pid": 390719,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-10",
+   "parent_pid": 390760,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-11",
+   "parent_pid": 390782,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-12",
+   "parent_pid": 390803,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-13",
+   "parent_pid": 390824,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-14",
+   "parent_pid": 390852,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-15",
+   "parent_pid": 390880,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-16",
+   "parent_pid": 390923,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-17",
+   "parent_pid": 390954,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-18",
+   "parent_pid": 390982,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-19",
+   "parent_pid": 391004,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-20",
+   "parent_pid": 391087,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-21",
+   "parent_pid": 391119,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-22",
+   "parent_pid": 391165,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-23",
+   "parent_pid": 391202,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-24",
+   "parent_pid": 391228,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-25",
+   "parent_pid": 391256,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-26",
+   "parent_pid": 391277,
+   "winner": "race-b"
+  },
+  {
+   "run": "run-27",
+   "parent_pid": 391298,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-28",
+   "parent_pid": 391319,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-29",
+   "parent_pid": 391342,
+   "winner": "race-a"
+  },
+  {
+   "run": "run-30",
+   "parent_pid": 391364,
+   "winner": "race-a"
+  }
+ ]
+}

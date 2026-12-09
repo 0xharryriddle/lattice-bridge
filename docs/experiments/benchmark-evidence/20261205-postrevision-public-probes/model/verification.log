@@ -1,0 +1,16 @@
+Artifact: finite-prefix replay/verification projection; no performance measurement.
+Toolchain pin: leanprover/lean4:v4.37.0-rc1
+1fb1c110b5eaf4a77293927eed94e81de46732018ae8c928526902d759b90fc8  docs/appendix_artifacts/LatticeBridgeBoundary.tla
+699dc25ae297cfd361ed1536858862408ac213da8bf8c77e1212893e9bbcd27a  output/benchmark-evidence/20261205-postrevision-public-probes/model/ReplayProjection.lean
+Checker command (model directory): env -u LEAN_PATH -u LEAN_SRC_PATH -u LEAN_SYSROOT LEAN_STACK_SIZE_KB=8192 MIMALLOC_ARENA_RESERVE=32M timeout -k 2s 30s prlimit --core=0 --as=805306368 -- elan run leanprover/lean4:v4.37.0-rc1 lean -j 1 -M 256 -DwarningAsError=true ReplayProjection.lean
+Lock order: existing build.lock exclusive, cpu.lock shared; no install/network.
+leanprover/lean4:v4.37.0-rc1
+MemAvailable_KiB=3090124 reserve_KiB=1153434 address_space_cap_KiB=786432 required_KiB=1939866
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+'ReplayProjection.reachable_invariant' does not depend on any axioms
+'ReplayProjection.ledger_delta' does not depend on any axioms
+'ReplayProjection.execute_delta' does not depend on any axioms
+'ReplayProjection.distinct_requests_different_keys' does not depend on any axioms
+'ReplayProjection.no_later_execution' does not depend on any axioms
+'ReplayProjection.admitting_prefix' does not depend on any axioms
+lean_exit=0

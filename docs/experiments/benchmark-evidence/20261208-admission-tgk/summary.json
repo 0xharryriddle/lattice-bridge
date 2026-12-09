@@ -1,0 +1,2398 @@
+{
+  "machine": {
+    "commit": "4ecf9da07844bed7eaf8429831bb5fd0c02aa939",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "ram_total_mib": 15688,
+    "server_cpus": "2-5,8-11",
+    "server_memory_max": "3G",
+    "generator_cpus": "0,1,6,7",
+    "rayon_num_threads": 1,
+    "verifier_slots": 4,
+    "queue_slots": 32,
+    "queue_wait_timeout_ms": 50,
+    "bridge_prover_sha256": "9470f9801e73410db9382757adc26747c8187e9c70b2c20206bca7fa022cb09d",
+    "verify_load_sha256": "929df86c68d68a1c6d1a32522b69b68b09aba271579a8be975833e9f7b967740",
+    "pool_sha256": "def6c0129a76886709f0b52545966ee8991ab0bdc9c8141de961ab9d87c7accb"
+  },
+  "analysis_commit": "4ecf9da07844bed7eaf8429831bb5fd0c02aa939",
+  "results": [
+    {
+      "workload": "valid-d6",
+      "concurrency": 16,
+      "duration_s": 10,
+      "trials": 10,
+      "per_trial": [
+        {
+          "trial": "warmup",
+          "scheduled": 2291,
+          "sent": 2291,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.04296875,
+          "outcomes": {
+            "queue:queue_timeout": 2236,
+            "verifier:accepted": 53,
+            "replay:nonce_claimed_or_accepted": 2
+          },
+          "joined": 2291,
+          "accepted": 53,
+          "executed": 53,
+          "rejected_before_execution": 2238,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 2,
+            "queue": 2236
+          },
+          "cpu_before_rejection_us_p50": 318,
+          "cpu_before_rejection_us_p99": 1598,
+          "verify_cpu_ms_p50": 760.17
+        },
+        {
+          "trial": "r01",
+          "scheduled": 2293,
+          "sent": 2293,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.80078125,
+          "outcomes": {
+            "queue:queue_timeout": 2238,
+            "verifier:accepted": 53,
+            "replay:nonce_claimed_or_accepted": 2
+          },
+          "joined": 2293,
+          "accepted": 53,
+          "executed": 53,
+          "rejected_before_execution": 2240,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 2,
+            "queue": 2238
+          },
+          "cpu_before_rejection_us_p50": 323,
+          "cpu_before_rejection_us_p99": 1599,
+          "verify_cpu_ms_p50": 764.887
+        },
+        {
+          "trial": "r02",
+          "scheduled": 2295,
+          "sent": 2295,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.62890625,
+          "outcomes": {
+            "queue:queue_timeout": 2238,
+            "verifier:accepted": 51,
+            "replay:nonce_claimed_or_accepted": 6
+          },
+          "joined": 2295,
+          "accepted": 51,
+          "executed": 51,
+          "rejected_before_execution": 2244,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 6,
+            "queue": 2238
+          },
+          "cpu_before_rejection_us_p50": 325,
+          "cpu_before_rejection_us_p99": 1643,
+          "verify_cpu_ms_p50": 768.623
+        },
+        {
+          "trial": "r03",
+          "scheduled": 2292,
+          "sent": 2292,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.828125,
+          "outcomes": {
+            "queue:queue_timeout": 2240,
+            "verifier:accepted": 52
+          },
+          "joined": 2292,
+          "accepted": 52,
+          "executed": 52,
+          "rejected_before_execution": 2240,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 0,
+            "queue": 2240
+          },
+          "cpu_before_rejection_us_p50": 323,
+          "cpu_before_rejection_us_p99": 1623,
+          "verify_cpu_ms_p50": 772.537
+        },
+        {
+          "trial": "r04",
+          "scheduled": 2290,
+          "sent": 2290,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.796875,
+          "outcomes": {
+            "queue:queue_timeout": 2238,
+            "verifier:accepted": 52
+          },
+          "joined": 2290,
+          "accepted": 52,
+          "executed": 52,
+          "rejected_before_execution": 2238,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 0,
+            "queue": 2238
+          },
+          "cpu_before_rejection_us_p50": 333,
+          "cpu_before_rejection_us_p99": 1687,
+          "verify_cpu_ms_p50": 774.749
+        },
+        {
+          "trial": "r05",
+          "scheduled": 2287,
+          "sent": 2286,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.8203125,
+          "outcomes": {
+            "queue:queue_timeout": 2234,
+            "verifier:accepted": 52,
+            "unjoined:window_closed": 1
+          },
+          "joined": 2286,
+          "accepted": 52,
+          "executed": 52,
+          "rejected_before_execution": 2234,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 0,
+            "queue": 2234
+          },
+          "cpu_before_rejection_us_p50": 344,
+          "cpu_before_rejection_us_p99": 1676,
+          "verify_cpu_ms_p50": 777.752
+        },
+        {
+          "trial": "r06",
+          "scheduled": 2288,
+          "sent": 2288,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.87109375,
+          "outcomes": {
+            "queue:queue_timeout": 2231,
+            "verifier:accepted": 50,
+            "replay:nonce_claimed_or_accepted": 7
+          },
+          "joined": 2288,
+          "accepted": 50,
+          "executed": 50,
+          "rejected_before_execution": 2238,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 7,
+            "queue": 2231
+          },
+          "cpu_before_rejection_us_p50": 334,
+          "cpu_before_rejection_us_p99": 1700,
+          "verify_cpu_ms_p50": 783.255
+        },
+        {
+          "trial": "r07",
+          "scheduled": 2283,
+          "sent": 2283,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.74609375,
+          "outcomes": {
+            "queue:queue_timeout": 2231,
+            "verifier:accepted": 52
+          },
+          "joined": 2283,
+          "accepted": 52,
+          "executed": 52,
+          "rejected_before_execution": 2231,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 0,
+            "queue": 2231
+          },
+          "cpu_before_rejection_us_p50": 350,
+          "cpu_before_rejection_us_p99": 1742,
+          "verify_cpu_ms_p50": 777.392
+        },
+        {
+          "trial": "r08",
+          "scheduled": 2289,
+          "sent": 2289,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.88671875,
+          "outcomes": {
+            "queue:queue_timeout": 2237,
+            "verifier:accepted": 52
+          },
+          "joined": 2289,
+          "accepted": 52,
+          "executed": 52,
+          "rejected_before_execution": 2237,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 0,
+            "queue": 2237
+          },
+          "cpu_before_rejection_us_p50": 343,
+          "cpu_before_rejection_us_p99": 1682,
+          "verify_cpu_ms_p50": 780.526
+        },
+        {
+          "trial": "r09",
+          "scheduled": 2284,
+          "sent": 2284,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.05859375,
+          "outcomes": {
+            "queue:queue_timeout": 2232,
+            "verifier:accepted": 52
+          },
+          "joined": 2284,
+          "accepted": 52,
+          "executed": 52,
+          "rejected_before_execution": 2232,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 0,
+            "queue": 2232
+          },
+          "cpu_before_rejection_us_p50": 328,
+          "cpu_before_rejection_us_p99": 1700,
+          "verify_cpu_ms_p50": 779.573
+        },
+        {
+          "trial": "r10",
+          "scheduled": 2290,
+          "sent": 2290,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.82421875,
+          "outcomes": {
+            "queue:queue_timeout": 2238,
+            "verifier:accepted": 50,
+            "replay:nonce_claimed_or_accepted": 2
+          },
+          "joined": 2290,
+          "accepted": 50,
+          "executed": 50,
+          "rejected_before_execution": 2240,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 2,
+            "queue": 2238
+          },
+          "cpu_before_rejection_us_p50": 322,
+          "cpu_before_rejection_us_p99": 1641,
+          "verify_cpu_ms_p50": 777.892
+        }
+      ],
+      "across_trials": {
+        "scheduled": {
+          "median": 2289.5,
+          "stdev": 3.784471194529326,
+          "min": 2283,
+          "max": 2295
+        },
+        "sent": {
+          "median": 2289.5,
+          "stdev": 3.858612300930075,
+          "min": 2283,
+          "max": 2295
+        },
+        "accepted": {
+          "median": 52.0,
+          "stdev": 0.9660917830792959,
+          "min": 50,
+          "max": 53
+        },
+        "executed": {
+          "median": 52.0,
+          "stdev": 0.9660917830792959,
+          "min": 50,
+          "max": 53
+        },
+        "rejected_before_execution": {
+          "median": 2238.0,
+          "stdev": 4.033195589934446,
+          "min": 2231,
+          "max": 2244
+        },
+        "client_errors": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_joined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_unjoined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "not_sent": {
+          "median": 0.0,
+          "stdev": 0.31622776601683794,
+          "min": 0,
+          "max": 1
+        },
+        "server_peak_rss_mib": {
+          "median": 1113.822265625,
+          "stdev": 0.10881942851808896,
+          "min": 1113.62890625,
+          "max": 1114.05859375
+        }
+      },
+      "pooled_timed": {
+        "requests": 22890,
+        "executed": 516,
+        "outcomes": {
+          "queue:queue_timeout": 22357,
+          "verifier:accepted": 516,
+          "replay:nonce_claimed_or_accepted": 17
+        },
+        "cpu_before_rejection_us_p50": 331,
+        "cpu_before_rejection_us_p99": 1676
+      },
+      "bad_workload_executed_zero": null
+    },
+    {
+      "workload": "malformed",
+      "concurrency": 16,
+      "duration_s": 10,
+      "trials": 10,
+      "per_trial": [
+        {
+          "trial": "warmup",
+          "scheduled": 38329,
+          "sent": 38328,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.78125,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38328,
+            "unjoined:window_closed": 1
+          },
+          "joined": 38328,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38328,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38328,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 292,
+          "cpu_before_rejection_us_p99": 1141,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r01",
+          "scheduled": 37711,
+          "sent": 37709,
+          "not_sent": 2,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.75390625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 37709,
+            "unjoined:window_closed": 2
+          },
+          "joined": 37709,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 37709,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 37709,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 372,
+          "cpu_before_rejection_us_p99": 1483,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r02",
+          "scheduled": 38504,
+          "sent": 38503,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.9609375,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38503,
+            "unjoined:window_closed": 1
+          },
+          "joined": 38503,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38503,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38503,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 335,
+          "cpu_before_rejection_us_p99": 1354,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r03",
+          "scheduled": 38377,
+          "sent": 38373,
+          "not_sent": 4,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.65625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38373,
+            "unjoined:window_closed": 4
+          },
+          "joined": 38373,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38373,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38373,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 313,
+          "cpu_before_rejection_us_p99": 1336,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r04",
+          "scheduled": 38895,
+          "sent": 38895,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.00390625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38895
+          },
+          "joined": 38895,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38895,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38895,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 325,
+          "cpu_before_rejection_us_p99": 1382,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r05",
+          "scheduled": 38333,
+          "sent": 38332,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.87109375,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38332,
+            "unjoined:window_closed": 1
+          },
+          "joined": 38332,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38332,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38332,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 354,
+          "cpu_before_rejection_us_p99": 1378,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r06",
+          "scheduled": 38514,
+          "sent": 38511,
+          "not_sent": 3,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.03515625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38511,
+            "unjoined:window_closed": 3
+          },
+          "joined": 38511,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38511,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38511,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 293,
+          "cpu_before_rejection_us_p99": 1127,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r07",
+          "scheduled": 36789,
+          "sent": 36789,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.96875,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 36789
+          },
+          "joined": 36789,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 36789,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 36789,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 343,
+          "cpu_before_rejection_us_p99": 1405,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r08",
+          "scheduled": 36720,
+          "sent": 36719,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.91015625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 36719,
+            "unjoined:window_closed": 1
+          },
+          "joined": 36719,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 36719,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 36719,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 361,
+          "cpu_before_rejection_us_p99": 1498,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r09",
+          "scheduled": 37705,
+          "sent": 37704,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.79296875,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 37704,
+            "unjoined:window_closed": 1
+          },
+          "joined": 37704,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 37704,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 37704,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 339,
+          "cpu_before_rejection_us_p99": 1307,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r10",
+          "scheduled": 38710,
+          "sent": 38708,
+          "not_sent": 2,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.921875,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 38708,
+            "unjoined:window_closed": 2
+          },
+          "joined": 38708,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 38708,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 38708,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 339,
+          "cpu_before_rejection_us_p99": 1391,
+          "verify_cpu_ms_p50": null
+        }
+      ],
+      "across_trials": {
+        "scheduled": {
+          "median": 38355.0,
+          "stdev": 770.6538061210681,
+          "min": 36720,
+          "max": 38895
+        },
+        "sent": {
+          "median": 38352.5,
+          "stdev": 770.2558088785252,
+          "min": 36719,
+          "max": 38895
+        },
+        "accepted": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "executed": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "rejected_before_execution": {
+          "median": 38352.5,
+          "stdev": 770.2558088785252,
+          "min": 36719,
+          "max": 38895
+        },
+        "client_errors": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_joined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_unjoined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "not_sent": {
+          "median": 1.0,
+          "stdev": 1.2692955176439846,
+          "min": 0,
+          "max": 4
+        },
+        "server_peak_rss_mib": {
+          "median": 1113.916015625,
+          "stdev": 0.11998682020359339,
+          "min": 1113.65625,
+          "max": 1114.03515625
+        }
+      },
+      "pooled_timed": {
+        "requests": 380243,
+        "executed": 0,
+        "outcomes": {
+          "frame:frame_shape_or_encoding": 380243
+        },
+        "cpu_before_rejection_us_p50": 337,
+        "cpu_before_rejection_us_p99": 1384
+      },
+      "bad_workload_executed_zero": true
+    },
+    {
+      "workload": "high-entropy-random",
+      "concurrency": 16,
+      "duration_s": 10,
+      "trials": 10,
+      "per_trial": [
+        {
+          "trial": "warmup",
+          "scheduled": 865,
+          "sent": 855,
+          "not_sent": 10,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.02734375,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 855,
+            "unjoined:window_closed": 10
+          },
+          "joined": 855,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 855,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 855,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 128,
+          "cpu_before_rejection_us_p99": 914,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r01",
+          "scheduled": 892,
+          "sent": 889,
+          "not_sent": 3,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.640625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 889,
+            "unjoined:window_closed": 3
+          },
+          "joined": 889,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 889,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 889,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 130,
+          "cpu_before_rejection_us_p99": 856,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r02",
+          "scheduled": 871,
+          "sent": 871,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.796875,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 871
+          },
+          "joined": 871,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 871,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 871,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 129,
+          "cpu_before_rejection_us_p99": 852,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r03",
+          "scheduled": 860,
+          "sent": 850,
+          "not_sent": 10,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.234375,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 850,
+            "unjoined:window_closed": 10
+          },
+          "joined": 850,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 850,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 850,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 128,
+          "cpu_before_rejection_us_p99": 830,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r04",
+          "scheduled": 830,
+          "sent": 830,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.0390625,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 830
+          },
+          "joined": 830,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 830,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 830,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 132,
+          "cpu_before_rejection_us_p99": 858,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r05",
+          "scheduled": 857,
+          "sent": 857,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.9921875,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 857
+          },
+          "joined": 857,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 857,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 857,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 135,
+          "cpu_before_rejection_us_p99": 950,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r06",
+          "scheduled": 934,
+          "sent": 933,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.80859375,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 933,
+            "unjoined:window_closed": 1
+          },
+          "joined": 933,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 933,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 933,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 127,
+          "cpu_before_rejection_us_p99": 873,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r07",
+          "scheduled": 932,
+          "sent": 931,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.796875,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 931,
+            "unjoined:window_closed": 1
+          },
+          "joined": 931,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 931,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 931,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 128,
+          "cpu_before_rejection_us_p99": 761,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r08",
+          "scheduled": 852,
+          "sent": 852,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.859375,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 852
+          },
+          "joined": 852,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 852,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 852,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 137,
+          "cpu_before_rejection_us_p99": 900,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r09",
+          "scheduled": 891,
+          "sent": 891,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.0078125,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 891
+          },
+          "joined": 891,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 891,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 891,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 134,
+          "cpu_before_rejection_us_p99": 885,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r10",
+          "scheduled": 846,
+          "sent": 846,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.83203125,
+          "outcomes": {
+            "frame:frame_shape_or_encoding": 846
+          },
+          "joined": 846,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 846,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 846,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 130,
+          "cpu_before_rejection_us_p99": 903,
+          "verify_cpu_ms_p50": null
+        }
+      ],
+      "across_trials": {
+        "scheduled": {
+          "median": 865.5,
+          "stdev": 35.29636430757895,
+          "min": 830,
+          "max": 934
+        },
+        "sent": {
+          "median": 864.0,
+          "stdev": 35.45262880082222,
+          "min": 830,
+          "max": 933
+        },
+        "accepted": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "executed": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "rejected_before_execution": {
+          "median": 864.0,
+          "stdev": 35.45262880082222,
+          "min": 830,
+          "max": 933
+        },
+        "client_errors": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_joined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_unjoined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "not_sent": {
+          "median": 0.0,
+          "stdev": 3.13581462037113,
+          "min": 0,
+          "max": 10
+        },
+        "server_peak_rss_mib": {
+          "median": 1113.845703125,
+          "stdev": 0.1681372297803031,
+          "min": 1113.640625,
+          "max": 1114.234375
+        }
+      },
+      "pooled_timed": {
+        "requests": 8750,
+        "executed": 0,
+        "outcomes": {
+          "frame:frame_shape_or_encoding": 8750
+        },
+        "cpu_before_rejection_us_p50": 131,
+        "cpu_before_rejection_us_p99": 870
+      },
+      "bad_workload_executed_zero": true
+    },
+    {
+      "workload": "replay-payload",
+      "concurrency": 16,
+      "duration_s": 10,
+      "trials": 10,
+      "per_trial": [
+        {
+          "trial": "warmup",
+          "scheduled": 26725,
+          "sent": 26724,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.85546875,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 26723,
+            "verifier:accepted": 1,
+            "unjoined:window_closed": 1
+          },
+          "joined": 26724,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 26723,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 26723,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 675,
+          "cpu_before_rejection_us_p99": 2183,
+          "verify_cpu_ms_p50": 820.539
+        },
+        {
+          "trial": "r01",
+          "scheduled": 26893,
+          "sent": 26893,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.93359375,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 26892,
+            "verifier:accepted": 1
+          },
+          "joined": 26893,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 26892,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 26892,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 640,
+          "cpu_before_rejection_us_p99": 1983,
+          "verify_cpu_ms_p50": 928.428
+        },
+        {
+          "trial": "r02",
+          "scheduled": 26669,
+          "sent": 26669,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.6875,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 26668,
+            "verifier:accepted": 1
+          },
+          "joined": 26669,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 26668,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 26668,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 637,
+          "cpu_before_rejection_us_p99": 2060,
+          "verify_cpu_ms_p50": 900.987
+        },
+        {
+          "trial": "r03",
+          "scheduled": 27078,
+          "sent": 27077,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.01171875,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 27076,
+            "verifier:accepted": 1,
+            "unjoined:window_closed": 1
+          },
+          "joined": 27077,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 27076,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 27076,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 644,
+          "cpu_before_rejection_us_p99": 1964,
+          "verify_cpu_ms_p50": 945.965
+        },
+        {
+          "trial": "r04",
+          "scheduled": 26971,
+          "sent": 26971,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.96484375,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 26970,
+            "verifier:accepted": 1
+          },
+          "joined": 26971,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 26970,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 26970,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 689,
+          "cpu_before_rejection_us_p99": 2129,
+          "verify_cpu_ms_p50": 966.898
+        },
+        {
+          "trial": "r05",
+          "scheduled": 26766,
+          "sent": 26765,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.7734375,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 26764,
+            "verifier:accepted": 1,
+            "unjoined:window_closed": 1
+          },
+          "joined": 26765,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 26764,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 26764,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 734,
+          "cpu_before_rejection_us_p99": 2330,
+          "verify_cpu_ms_p50": 986.701
+        },
+        {
+          "trial": "r06",
+          "scheduled": 27061,
+          "sent": 27054,
+          "not_sent": 7,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.81640625,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 27053,
+            "verifier:accepted": 1,
+            "unjoined:window_closed": 7
+          },
+          "joined": 27054,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 27053,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 27053,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 670,
+          "cpu_before_rejection_us_p99": 2065,
+          "verify_cpu_ms_p50": 973.984
+        },
+        {
+          "trial": "r07",
+          "scheduled": 26971,
+          "sent": 26962,
+          "not_sent": 9,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.984375,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 26961,
+            "verifier:accepted": 1,
+            "unjoined:window_closed": 9
+          },
+          "joined": 26962,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 26961,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 26961,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 709,
+          "cpu_before_rejection_us_p99": 2185,
+          "verify_cpu_ms_p50": 868.348
+        },
+        {
+          "trial": "r08",
+          "scheduled": 27198,
+          "sent": 27198,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.0859375,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 27197,
+            "verifier:accepted": 1
+          },
+          "joined": 27198,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 27197,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 27197,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 656,
+          "cpu_before_rejection_us_p99": 2019,
+          "verify_cpu_ms_p50": 988.939
+        },
+        {
+          "trial": "r09",
+          "scheduled": 27522,
+          "sent": 27522,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.03125,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 27521,
+            "verifier:accepted": 1
+          },
+          "joined": 27522,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 27521,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 27521,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 669,
+          "cpu_before_rejection_us_p99": 2051,
+          "verify_cpu_ms_p50": 953.524
+        },
+        {
+          "trial": "r10",
+          "scheduled": 27283,
+          "sent": 27283,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.1171875,
+          "outcomes": {
+            "replay:nonce_claimed_or_accepted": 27282,
+            "verifier:accepted": 1
+          },
+          "joined": 27283,
+          "accepted": 1,
+          "executed": 1,
+          "rejected_before_execution": 27282,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 27282,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 639,
+          "cpu_before_rejection_us_p99": 1940,
+          "verify_cpu_ms_p50": 977.625
+        }
+      ],
+      "across_trials": {
+        "scheduled": {
+          "median": 27016.0,
+          "stdev": 249.9012249314161,
+          "min": 26669,
+          "max": 27522
+        },
+        "sent": {
+          "median": 27012.5,
+          "stdev": 250.24840991835825,
+          "min": 26669,
+          "max": 27522
+        },
+        "accepted": {
+          "median": 1.0,
+          "stdev": 0.0,
+          "min": 1,
+          "max": 1
+        },
+        "executed": {
+          "median": 1.0,
+          "stdev": 0.0,
+          "min": 1,
+          "max": 1
+        },
+        "rejected_before_execution": {
+          "median": 27011.5,
+          "stdev": 250.24840991835825,
+          "min": 26668,
+          "max": 27521
+        },
+        "client_errors": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_joined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_unjoined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "not_sent": {
+          "median": 0.0,
+          "stdev": 3.32665998663324,
+          "min": 0,
+          "max": 9
+        },
+        "server_peak_rss_mib": {
+          "median": 1113.974609375,
+          "stdev": 0.13966687487554091,
+          "min": 1113.6875,
+          "max": 1114.1171875
+        }
+      },
+      "pooled_timed": {
+        "requests": 270394,
+        "executed": 10,
+        "outcomes": {
+          "replay:nonce_claimed_or_accepted": 270384,
+          "verifier:accepted": 10
+        },
+        "cpu_before_rejection_us_p50": 667,
+        "cpu_before_rejection_us_p99": 2097
+      },
+      "bad_workload_executed_zero": null
+    },
+    {
+      "workload": "saturated-partition",
+      "concurrency": 64,
+      "duration_s": 10,
+      "trials": 10,
+      "per_trial": [
+        {
+          "trial": "warmup",
+          "scheduled": 21563,
+          "sent": 21561,
+          "not_sent": 2,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.1171875,
+          "outcomes": {
+            "queue:queue_full": 15022,
+            "queue:queue_timeout": 6120,
+            "replay:nonce_claimed_or_accepted": 383,
+            "verifier:accepted": 36,
+            "unjoined:window_closed": 2
+          },
+          "joined": 21561,
+          "accepted": 36,
+          "executed": 36,
+          "rejected_before_execution": 21525,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 383,
+            "queue": 21142
+          },
+          "cpu_before_rejection_us_p50": 484,
+          "cpu_before_rejection_us_p99": 1905,
+          "verify_cpu_ms_p50": 1134.757
+        },
+        {
+          "trial": "r01",
+          "scheduled": 21431,
+          "sent": 21424,
+          "not_sent": 7,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.00390625,
+          "outcomes": {
+            "queue:queue_full": 14873,
+            "queue:queue_timeout": 6131,
+            "replay:nonce_claimed_or_accepted": 381,
+            "verifier:accepted": 39,
+            "unjoined:window_closed": 7
+          },
+          "joined": 21424,
+          "accepted": 39,
+          "executed": 39,
+          "rejected_before_execution": 21385,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 381,
+            "queue": 21004
+          },
+          "cpu_before_rejection_us_p50": 463,
+          "cpu_before_rejection_us_p99": 1841,
+          "verify_cpu_ms_p50": 992.292
+        },
+        {
+          "trial": "r02",
+          "scheduled": 21901,
+          "sent": 21882,
+          "not_sent": 19,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.9921875,
+          "outcomes": {
+            "queue:queue_timeout": 6131,
+            "queue:queue_full": 15326,
+            "replay:nonce_claimed_or_accepted": 389,
+            "verifier:accepted": 36,
+            "unjoined:window_closed": 19
+          },
+          "joined": 21882,
+          "accepted": 36,
+          "executed": 36,
+          "rejected_before_execution": 21846,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 389,
+            "queue": 21457
+          },
+          "cpu_before_rejection_us_p50": 482,
+          "cpu_before_rejection_us_p99": 1898,
+          "verify_cpu_ms_p50": 1163.582
+        },
+        {
+          "trial": "r03",
+          "scheduled": 21627,
+          "sent": 21622,
+          "not_sent": 5,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.93359375,
+          "outcomes": {
+            "queue:queue_full": 15077,
+            "queue:queue_timeout": 6128,
+            "replay:nonce_claimed_or_accepted": 383,
+            "verifier:accepted": 34,
+            "unjoined:window_closed": 5
+          },
+          "joined": 21622,
+          "accepted": 34,
+          "executed": 34,
+          "rejected_before_execution": 21588,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 383,
+            "queue": 21205
+          },
+          "cpu_before_rejection_us_p50": 480,
+          "cpu_before_rejection_us_p99": 1859,
+          "verify_cpu_ms_p50": 1316.571
+        },
+        {
+          "trial": "r04",
+          "scheduled": 20808,
+          "sent": 20808,
+          "not_sent": 0,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.1484375,
+          "outcomes": {
+            "queue:queue_full": 14327,
+            "queue:queue_timeout": 6078,
+            "replay:nonce_claimed_or_accepted": 367,
+            "verifier:accepted": 36
+          },
+          "joined": 20808,
+          "accepted": 36,
+          "executed": 36,
+          "rejected_before_execution": 20772,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 367,
+            "queue": 20405
+          },
+          "cpu_before_rejection_us_p50": 495,
+          "cpu_before_rejection_us_p99": 1905,
+          "verify_cpu_ms_p50": 1095.602
+        },
+        {
+          "trial": "r05",
+          "scheduled": 21711,
+          "sent": 21704,
+          "not_sent": 7,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.59765625,
+          "outcomes": {
+            "queue:queue_timeout": 6122,
+            "queue:queue_full": 15158,
+            "replay:nonce_claimed_or_accepted": 387,
+            "verifier:accepted": 37,
+            "unjoined:window_closed": 7
+          },
+          "joined": 21704,
+          "accepted": 37,
+          "executed": 37,
+          "rejected_before_execution": 21667,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 387,
+            "queue": 21280
+          },
+          "cpu_before_rejection_us_p50": 470,
+          "cpu_before_rejection_us_p99": 1889,
+          "verify_cpu_ms_p50": 1044.968
+        },
+        {
+          "trial": "r06",
+          "scheduled": 21653,
+          "sent": 21652,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.80859375,
+          "outcomes": {
+            "queue:queue_timeout": 6113,
+            "queue:queue_full": 15118,
+            "replay:nonce_claimed_or_accepted": 385,
+            "verifier:accepted": 36,
+            "unjoined:window_closed": 1
+          },
+          "joined": 21652,
+          "accepted": 36,
+          "executed": 36,
+          "rejected_before_execution": 21616,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 385,
+            "queue": 21231
+          },
+          "cpu_before_rejection_us_p50": 477,
+          "cpu_before_rejection_us_p99": 1872,
+          "verify_cpu_ms_p50": 1021.549
+        },
+        {
+          "trial": "r07",
+          "scheduled": 21495,
+          "sent": 21494,
+          "not_sent": 1,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.9609375,
+          "outcomes": {
+            "queue:queue_timeout": 6128,
+            "queue:queue_full": 14944,
+            "replay:nonce_claimed_or_accepted": 384,
+            "verifier:accepted": 38,
+            "unjoined:window_closed": 1
+          },
+          "joined": 21494,
+          "accepted": 38,
+          "executed": 38,
+          "rejected_before_execution": 21456,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 384,
+            "queue": 21072
+          },
+          "cpu_before_rejection_us_p50": 449,
+          "cpu_before_rejection_us_p99": 1803,
+          "verify_cpu_ms_p50": 976.082
+        },
+        {
+          "trial": "r08",
+          "scheduled": 21830,
+          "sent": 21818,
+          "not_sent": 12,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.203125,
+          "outcomes": {
+            "queue:queue_full": 15289,
+            "queue:queue_timeout": 6108,
+            "replay:nonce_claimed_or_accepted": 385,
+            "verifier:accepted": 36,
+            "unjoined:window_closed": 12
+          },
+          "joined": 21818,
+          "accepted": 36,
+          "executed": 36,
+          "rejected_before_execution": 21782,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 385,
+            "queue": 21397
+          },
+          "cpu_before_rejection_us_p50": 478,
+          "cpu_before_rejection_us_p99": 1871,
+          "verify_cpu_ms_p50": 1045.392
+        },
+        {
+          "trial": "r09",
+          "scheduled": 21493,
+          "sent": 21491,
+          "not_sent": 2,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.93359375,
+          "outcomes": {
+            "queue:queue_full": 14952,
+            "queue:queue_timeout": 6116,
+            "replay:nonce_claimed_or_accepted": 384,
+            "verifier:accepted": 39,
+            "unjoined:window_closed": 2
+          },
+          "joined": 21491,
+          "accepted": 39,
+          "executed": 39,
+          "rejected_before_execution": 21452,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 384,
+            "queue": 21068
+          },
+          "cpu_before_rejection_us_p50": 476,
+          "cpu_before_rejection_us_p99": 1897,
+          "verify_cpu_ms_p50": 989.033
+        },
+        {
+          "trial": "r10",
+          "scheduled": 21836,
+          "sent": 21820,
+          "not_sent": 16,
+          "client_errors": 0,
+          "client_errors_joined": 0,
+          "client_errors_unjoined": 0,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.1640625,
+          "outcomes": {
+            "queue:queue_full": 15281,
+            "queue:queue_timeout": 6116,
+            "replay:nonce_claimed_or_accepted": 387,
+            "verifier:accepted": 36,
+            "unjoined:window_closed": 16
+          },
+          "joined": 21820,
+          "accepted": 36,
+          "executed": 36,
+          "rejected_before_execution": 21784,
+          "rejected_by_tier": {
+            "http": 0,
+            "frame": 0,
+            "replay": 387,
+            "queue": 21397
+          },
+          "cpu_before_rejection_us_p50": 494,
+          "cpu_before_rejection_us_p99": 1893,
+          "verify_cpu_ms_p50": 1053.601
+        }
+      ],
+      "across_trials": {
+        "scheduled": {
+          "median": 21640.0,
+          "stdev": 314.24203340030044,
+          "min": 20808,
+          "max": 21901
+        },
+        "sent": {
+          "median": 21637.0,
+          "stdev": 309.6030612825971,
+          "min": 20808,
+          "max": 21882
+        },
+        "accepted": {
+          "median": 36.0,
+          "stdev": 1.5670212364724212,
+          "min": 34,
+          "max": 39
+        },
+        "executed": {
+          "median": 36.0,
+          "stdev": 1.5670212364724212,
+          "min": 34,
+          "max": 39
+        },
+        "rejected_before_execution": {
+          "median": 21602.0,
+          "stdev": 309.89668529294653,
+          "min": 20772,
+          "max": 21846
+        },
+        "client_errors": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_joined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "client_errors_unjoined": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "not_sent": {
+          "median": 6.0,
+          "stdev": 6.666666666666667,
+          "min": 0,
+          "max": 19
+        },
+        "server_peak_rss_mib": {
+          "median": 1113.9765625,
+          "stdev": 0.18033971682830105,
+          "min": 1113.59765625,
+          "max": 1114.203125
+        }
+      },
+      "pooled_timed": {
+        "requests": 215715,
+        "executed": 367,
+        "outcomes": {
+          "queue:queue_full": 150345,
+          "queue:queue_timeout": 61171,
+          "replay:nonce_claimed_or_accepted": 3832,
+          "verifier:accepted": 367
+        },
+        "cpu_before_rejection_us_p50": 476,
+        "cpu_before_rejection_us_p99": 1873
+      },
+      "bad_workload_executed_zero": null
+    },
+    {
+      "workload": "oversized-proof",
+      "concurrency": 16,
+      "duration_s": 10,
+      "trials": 10,
+      "per_trial": [
+        {
+          "trial": "warmup",
+          "scheduled": 5843,
+          "sent": 5843,
+          "not_sent": 0,
+          "client_errors": 509,
+          "client_errors_joined": 416,
+          "client_errors_unjoined": 93,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.65625,
+          "outcomes": {
+            "http:body_limit": 5750,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 93
+          },
+          "joined": 5750,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5750,
+          "rejected_by_tier": {
+            "http": 5750,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 125,
+          "cpu_before_rejection_us_p99": 1726,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r01",
+          "scheduled": 5981,
+          "sent": 5981,
+          "not_sent": 0,
+          "client_errors": 555,
+          "client_errors_joined": 469,
+          "client_errors_unjoined": 86,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.9140625,
+          "outcomes": {
+            "http:body_limit": 5895,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 86
+          },
+          "joined": 5895,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5895,
+          "rejected_by_tier": {
+            "http": 5895,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 127,
+          "cpu_before_rejection_us_p99": 1438,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r02",
+          "scheduled": 5989,
+          "sent": 5987,
+          "not_sent": 2,
+          "client_errors": 527,
+          "client_errors_joined": 438,
+          "client_errors_unjoined": 89,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.05859375,
+          "outcomes": {
+            "http:body_limit": 5898,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 89,
+            "unjoined:window_closed": 2
+          },
+          "joined": 5898,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5898,
+          "rejected_by_tier": {
+            "http": 5898,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 129,
+          "cpu_before_rejection_us_p99": 1492,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r03",
+          "scheduled": 6008,
+          "sent": 6005,
+          "not_sent": 3,
+          "client_errors": 505,
+          "client_errors_joined": 413,
+          "client_errors_unjoined": 92,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.80078125,
+          "outcomes": {
+            "http:body_limit": 5913,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 92,
+            "unjoined:window_closed": 3
+          },
+          "joined": 5913,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5913,
+          "rejected_by_tier": {
+            "http": 5913,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 128,
+          "cpu_before_rejection_us_p99": 1408,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r04",
+          "scheduled": 5923,
+          "sent": 5923,
+          "not_sent": 0,
+          "client_errors": 535,
+          "client_errors_joined": 452,
+          "client_errors_unjoined": 83,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.70703125,
+          "outcomes": {
+            "http:body_limit": 5840,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 83
+          },
+          "joined": 5840,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5840,
+          "rejected_by_tier": {
+            "http": 5840,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 123,
+          "cpu_before_rejection_us_p99": 1407,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r05",
+          "scheduled": 6016,
+          "sent": 6015,
+          "not_sent": 1,
+          "client_errors": 530,
+          "client_errors_joined": 454,
+          "client_errors_unjoined": 76,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.0546875,
+          "outcomes": {
+            "http:body_limit": 5939,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 76,
+            "unjoined:window_closed": 1
+          },
+          "joined": 5939,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5939,
+          "rejected_by_tier": {
+            "http": 5939,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 122,
+          "cpu_before_rejection_us_p99": 1323,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r06",
+          "scheduled": 5988,
+          "sent": 5988,
+          "not_sent": 0,
+          "client_errors": 541,
+          "client_errors_joined": 468,
+          "client_errors_unjoined": 73,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.94140625,
+          "outcomes": {
+            "http:body_limit": 5915,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 73
+          },
+          "joined": 5915,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5915,
+          "rejected_by_tier": {
+            "http": 5915,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 123,
+          "cpu_before_rejection_us_p99": 1227,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r07",
+          "scheduled": 5985,
+          "sent": 5985,
+          "not_sent": 0,
+          "client_errors": 510,
+          "client_errors_joined": 406,
+          "client_errors_unjoined": 104,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.80859375,
+          "outcomes": {
+            "http:body_limit": 5881,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 104
+          },
+          "joined": 5881,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5881,
+          "rejected_by_tier": {
+            "http": 5881,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 141,
+          "cpu_before_rejection_us_p99": 1751,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r08",
+          "scheduled": 5736,
+          "sent": 5735,
+          "not_sent": 1,
+          "client_errors": 529,
+          "client_errors_joined": 376,
+          "client_errors_unjoined": 153,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.91015625,
+          "outcomes": {
+            "http:body_limit": 5582,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 145,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): connection closed before message completed": 8,
+            "unjoined:window_closed": 1
+          },
+          "joined": 5582,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5582,
+          "rejected_by_tier": {
+            "http": 5582,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 138,
+          "cpu_before_rejection_us_p99": 1805,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r09",
+          "scheduled": 5199,
+          "sent": 5199,
+          "not_sent": 0,
+          "client_errors": 463,
+          "client_errors_joined": 339,
+          "client_errors_unjoined": 124,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1113.98828125,
+          "outcomes": {
+            "http:body_limit": 5075,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 121,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): connection closed before message completed": 3
+          },
+          "joined": 5075,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5075,
+          "rejected_by_tier": {
+            "http": 5075,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 149,
+          "cpu_before_rejection_us_p99": 2265,
+          "verify_cpu_ms_p50": null
+        },
+        {
+          "trial": "r10",
+          "scheduled": 5146,
+          "sent": 5144,
+          "not_sent": 2,
+          "client_errors": 504,
+          "client_errors_joined": 439,
+          "client_errors_unjoined": 65,
+          "server_records_without_client": 0,
+          "server_peak_rss_mib": 1114.140625,
+          "outcomes": {
+            "http:body_limit": 5079,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): error writing a body to connection: Broken pipe (os error 32)": 64,
+            "unjoined:error sending request for url (http://127.0.0.1:18081/api/v1/proof/verify-tgk): connection closed before message completed": 1,
+            "unjoined:window_closed": 2
+          },
+          "joined": 5079,
+          "accepted": 0,
+          "executed": 0,
+          "rejected_before_execution": 5079,
+          "rejected_by_tier": {
+            "http": 5079,
+            "frame": 0,
+            "replay": 0,
+            "queue": 0
+          },
+          "cpu_before_rejection_us_p50": 146,
+          "cpu_before_rejection_us_p99": 1871,
+          "verify_cpu_ms_p50": null
+        }
+      ],
+      "across_trials": {
+        "scheduled": {
+          "median": 5983.0,
+          "stdev": 339.2850162064665,
+          "min": 5146,
+          "max": 6016
+        },
+        "sent": {
+          "median": 5983.0,
+          "stdev": 339.32868366166093,
+          "min": 5144,
+          "max": 6015
+        },
+        "accepted": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "executed": {
+          "median": 0.0,
+          "stdev": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "rejected_before_execution": {
+          "median": 5888.0,
+          "stdev": 344.5554462717946,
+          "min": 5075,
+          "max": 5939
+        },
+        "client_errors": {
+          "median": 528.0,
+          "stdev": 25.714025571876356,
+          "min": 463,
+          "max": 555
+        },
+        "client_errors_joined": {
+          "median": 438.5,
+          "stdev": 42.19057293335141,
+          "min": 339,
+          "max": 469
+        },
+        "client_errors_unjoined": {
+          "median": 87.5,
+          "stdev": 26.45436321919946,
+          "min": 65,
+          "max": 153
+        },
+        "not_sent": {
+          "median": 0.5,
+          "stdev": 1.1005049346146119,
+          "min": 0,
+          "max": 3
+        },
+        "server_peak_rss_mib": {
+          "median": 1113.927734375,
+          "stdev": 0.13404566898523024,
+          "min": 1113.70703125,
+          "max": 1114.140625
+        }
+      },
+      "pooled_timed": {
+        "requests": 57017,
+        "executed": 0,
+        "outcomes": {
+          "http:body_limit": 57017
+        },
+        "cpu_before_rejection_us_p50": 132,
+        "cpu_before_rejection_us_p99": 1628
+      },
+      "bad_workload_executed_zero": true
+    }
+  ]
+}

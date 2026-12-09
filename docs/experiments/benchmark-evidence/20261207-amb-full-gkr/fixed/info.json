@@ -1,0 +1,27 @@
+{
+  "circuit_build_ms": 336.300002,
+  "gates": 16960553,
+  "input_wires": 14340,
+  "keccak_f_permutations": 11,
+  "label": "amb-fixed-leaf",
+  "layers": 678,
+  "max_rss_kib": 1211452,
+  "mpt_depth": 1,
+  "preimage_bytes": {
+    "account_nodes": [
+      108
+    ],
+    "header_rlp": 500,
+    "mapping_preimage": 64,
+    "message": 256,
+    "slot": 32,
+    "source_amb": 20,
+    "storage_nodes": [
+      69
+    ]
+  },
+  "residuals_nonzero_honest": 0,
+  "zero_residuals": 16444,
+  "exit": 0,
+  "time_v_max_rss_kib": 1211452
+}

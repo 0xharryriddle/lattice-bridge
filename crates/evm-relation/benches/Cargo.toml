@@ -1,0 +1,16 @@
+[package]
+name = "evm-relation-bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+lattice-prover = { path = "../../" }
+evm-relation = { path = "../" }
+devirgo = { path = "../../crates/devirgo" }
+criterion = "0.5"
+rand_chacha = "0.3"
+hex = "0.4"
+
+[[bench]]
+name = "keccak_bench"
+harness = false

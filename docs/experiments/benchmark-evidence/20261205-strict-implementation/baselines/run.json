@@ -1,0 +1,378 @@
+{
+  "capture": "strict-implementation/baselines",
+  "created_utc": "2026-12-04T21:21:09.048485+00:00",
+  "scope": "single fully disclosed fixed-instance Nightstream reduction; public D6/D8 preflight only",
+  "source": {
+    "workspace_head": "95b53d7a9c051181e0ec727734405d391781c74c",
+    "working_tree_source": true,
+    "staged_source": {
+      "archive": "source.tar.gz",
+      "bytes": 173825,
+      "sha256": "3e605dfa831123653dbec3714ab8e5b2ea712aa6dd0ce9cff0d4cf5c5d0effdb",
+      "member_ledger": "source-files.json",
+      "files": 67
+    },
+    "workspace_lock": {
+      "bytes": 131974,
+      "sha256": "ad7fa620af382ee50be60e43fd1e3a4c4f16b97dbeb8898a6e9ba3da9567e9ea"
+    },
+    "sidecar_lock": {
+      "bytes": 55547,
+      "sha256": "a387aeb86ad326b9cb7bdb28c0f8bb7fb6d79053fdd59c895eaf2e8a8769640a"
+    },
+    "registry_package_versions_and_sha256_match_workspace_lock": 220,
+    "nightstream": {
+      "upstream": "https://github.com/LFDT-Nightstream/Nightstream",
+      "git_commit": "90f179e5609a0207c1c3c2be6f4b5a3557d4cf46",
+      "workspace_manifest_git_blob": "0360b92dc1aa3fd0f121cb2d0403adbbd888285e",
+      "crate_tree_ids": {
+        "neo-ajtai": "6a06dafaac883cfb551a7aea25b2adb5c46e8829",
+        "neo-ccs": "8c250a72b43b124768db48e37d68b62e725235b8",
+        "neo-math": "89647918cd52f5a23a5e85cbf58cd0805552046a",
+        "neo-params": "0b3e71b8f9a5ed040a44c0e988f818b6d63a1f26",
+        "neo-reductions": "a7838c806dac067a3ecfc03b2d1d6f00fa62444b",
+        "neo-transcript": "cd224a5cd483c2e4f0ddcd774a4b773c0e97c5f7"
+      },
+      "public_archive_sources": "exact git archive of six crates and workspace manifest, no backend code patch"
+    },
+    "runner_source": {
+      "bytes": 3861,
+      "sha256": "1e22a2b6cda1898082a3e61b033f0407aab34c613c109e54aeb0d1ae5c71235d"
+    },
+    "converter_source": {
+      "bytes": 11897,
+      "sha256": "dd666465c427cefe07d1829caa0dd58e13f137990631b7c6b9d5d81e3425a81a"
+    },
+    "bare_source": {
+      "crates/baseline-harness/src/superneo_native.rs": {
+        "bytes": 8094,
+        "sha256": "2c7a5c726b27986925dc3feafee16a3efb97112de50d902700d6671b3122fbb2"
+      },
+      "crates/baseline-harness/src/nightstream_dense.rs": {
+        "bytes": 4452,
+        "sha256": "f1ff8750c6ab2135fa6b02f5940af649372f648fcf7907d7a1e45f07635ba80c"
+      },
+      "crates/baseline-harness/src/bin/baseline_compare.rs": {
+        "bytes": 18717,
+        "sha256": "4c560fde29581794b02831ec83fa461a75a8400e07e62ba0eb2c2006856cccb7"
+      },
+      "crates/baseline-harness/src/lib.rs": {
+        "bytes": 2408,
+        "sha256": "cbfa4ceb85f56e3222d1f2abb12f04604fbfd8197c1331a710855519c868aa1c"
+      }
+    },
+    "public_inputs_archive": "admission.json"
+  },
+  "environment": {
+    "os_arch": "Linux x86_64",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "cpu_affinity_logical_core": 0,
+    "backend_rustc": "rustc 1.97.0-nightly (f53b654a8 2026-04-30)\nbinary: rustc\ncommit-hash: f53b654a8882fd5fc036c4ca7a4ff41ce32497a6\ncommit-date: 2026-04-30\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.0-nightly\nLLVM version: 22.1.4",
+    "backend_cargo": "cargo 1.97.0-nightly (eb9b60f1f 2026-04-24)",
+    "root_toolchain_unchanged": "nightly-2025-03-06 (rustc 1.87.0-nightly)",
+    "backend_upstream_rust_version": "1.88 (neo-params/neo-math); optional lane only",
+    "profile": "dev; opt-level=0, debug=0, incremental=false; target-cpu default",
+    "binary": {
+      "bytes": 7951392,
+      "sha256": "56008028169e939f6adec544270626e54424289894f4fa5ec67bf7ec2d20920a"
+    },
+    "cargo_flags": [
+      "--offline",
+      "--locked",
+      "-j1"
+    ],
+    "rayon_num_threads": 1,
+    "bubblewrap": "--unshare-all --new-session --die-with-parent --cap-drop ALL --clearenv; no user home/network in build or proof",
+    "compile_locks": [
+      "build.lock",
+      "shared cpu.lock"
+    ],
+    "timed_run_lock": "exclusive cpu.lock",
+    "additional_verified_download_bytes": 392284,
+    "additional_verified_downloads": 10,
+    "download_budget_bytes": 104857600,
+    "additional_scratch_budget_bytes": 629145600,
+    "minimum_host_reserve_bytes": 1181116007,
+    "minimum_disk_reserve_bytes": 2147483648,
+    "minimum_host_available_bytes": 1667551232,
+    "minimum_available_disk_bytes": 6717513728,
+    "maximum_sampled_workspace_bytes": 516902912
+  },
+  "attempts": [
+    {
+      "kind": "test of old converter",
+      "result": "observed failing: NOT(0) witness 0 instead of 1",
+      "log": "red.log",
+      "native_proof_attempted": false
+    },
+    {
+      "kind": "mapped differential and range tests",
+      "result": "2 passed, 0 failed",
+      "log": "compile.log"
+    },
+    {
+      "kind": "functional single-instance proof and verification",
+      "result": {
+        "columns": 11,
+        "fixture": "small",
+        "negative_functional_controls": [
+          {
+            "case": "wrong_public_expected_value",
+            "m61_output": 1,
+            "packet_replay": "disclosed intermediate wires differ from the public evaluation",
+            "prover_admission": "required R1CS output/gate row: relation failed at row 6: residual is nonzero",
+            "required_output": 0
+          },
+          {
+            "case": "all_zero_public_substitution",
+            "m61_output": 1,
+            "packet_replay": "disclosed intermediate wires differ from the public evaluation",
+            "prover_admission": "required R1CS output/gate row: relation failed at row 6: residual is nonzero",
+            "required_output": 0
+          }
+        ],
+        "operation": "prove",
+        "packet_bytes": 16039,
+        "profile": "public_opened_nightstream_pi_ccs_single_instance",
+        "prover_ms": 158.551401,
+        "public_columns_including_one": 5,
+        "reduction_and_terminal_opening_accepted": true,
+        "rows": 7,
+        "setup_seed": 42,
+        "verifier_ms": 13.803246999999999
+      },
+      "resources": "small-guard.json"
+    },
+    {
+      "kind": "fresh-process read-only replay of saved packet",
+      "result": {
+        "columns": 11,
+        "fixture": "small",
+        "negative_functional_controls": [
+          {
+            "case": "wrong_public_expected_value",
+            "m61_output": 1,
+            "packet_replay": "disclosed intermediate wires differ from the public evaluation",
+            "prover_admission": "required R1CS output/gate row: relation failed at row 6: residual is nonzero",
+            "required_output": 0
+          },
+          {
+            "case": "all_zero_public_substitution",
+            "m61_output": 1,
+            "packet_replay": "disclosed intermediate wires differ from the public evaluation",
+            "prover_admission": "required R1CS output/gate row: relation failed at row 6: residual is nonzero",
+            "required_output": 0
+          }
+        ],
+        "operation": "verify",
+        "packet_bytes": 16039,
+        "profile": "public_opened_nightstream_pi_ccs_single_instance",
+        "prover_ms": null,
+        "public_columns_including_one": 5,
+        "reduction_and_terminal_opening_accepted": true,
+        "rows": 7,
+        "setup_seed": 42,
+        "verifier_ms": 149.808441
+      },
+      "resources": "replay-guard.json"
+    },
+    {
+      "kind": "direct bare runner modules compile-only",
+      "result": "passed; actual metrics, cost_model, superneo_native and nightstream_dense compiled. No Group B runner executed.",
+      "log": "stress-compile.log"
+    }
+  ],
+  "small_packet": {
+    "file": "small.bin",
+    "bytes": 16039,
+    "sha256": "0623570f6b4aaa55599c0ff13451140110e5f6b45329900dea14cf28275dd985",
+    "format": "bincode 1 fixed-int little-endian (PiCcsProof, one output CeClaim, length-prefixed Vec<Goldilocks> of all intermediate wires); reject trailing bytes",
+    "last_disclosed_witness_bytes_including_vec_length": 56,
+    "intermediate_wires": [
+      12,
+      1,
+      13,
+      13,
+      13,
+      0
+    ],
+    "public_input_excluding_constant": [
+      3,
+      4,
+      13,
+      0
+    ],
+    "expected_m61_output": 0,
+    "positive_proof_instances": 1,
+    "successful_full_verifications_of_that_packet": 2,
+    "params": {
+      "routine": "goldilocks_auto_r1cs_ccs(7)",
+      "b": 2,
+      "d": 54,
+      "kappa": 16,
+      "s": 2,
+      "lambda_selected_by_source_formula": 120,
+      "independent_concrete_security_estimate": false
+    }
+  },
+  "admission": {
+    "scope": "immutable seed-42 assignments; no fresh circuit construction, timings, or D6/D8 proof attempts",
+    "archived_gkr_provenance": {
+      "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/summary.json",
+      "sha256": "1bb20ac487ac78aeb2912c8494a16f0259121ac25441bd8bd38af67c33c6a15b",
+      "bytes": 9352
+    },
+    "same_statement": [
+      {
+        "depth": 6,
+        "input_source": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d6/depth6-basic/layer1_gkr_export.json",
+          "sha256": "21b145ce887bdf7377f0bb5b10f124c6323d59ecb9ce8fafcd188dbca906e550",
+          "bytes": 543260
+        },
+        "fixture": {
+          "path": "fixtures/evm-bridge/depth6.json",
+          "sha256": "07141ea977be2f2d3f425e0a57757a0ba42dd827a6718d93ea98300c12b81cf9",
+          "bytes": 44
+        },
+        "metrics": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d6/depth6-basic/metrics.json",
+          "sha256": "5cb84ca2f05d69107a1b1dc989ae9a18eba90d475abf8e87fe151f423e0f2d84",
+          "bytes": 570
+        },
+        "gkr_bundle": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d6/depth6-basic/proof.bundle.bin",
+          "sha256": "5fb0d8a171c97d8230df424ee3c894bc3282f7162a7b07f1c866c81d0bfb2ad3",
+          "bytes": 392317
+        },
+        "gkr_run_meta": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d6/run.meta.json",
+          "sha256": "171815a0b90827cb5e62b4237e7625715682bdfba7500b93c92a4bfc9f7c2396",
+          "bytes": 10333
+        },
+        "archived_gkr_statement_hash": "82b081f08b69dad67159eab8775bbee9051af81dca11f6e1393012a6bdd23017",
+        "gates": 4831678,
+        "public_inputs": 11705,
+        "required_zero_outputs": 14222,
+        "imaginary_nonzero": 0,
+        "native_input_representable_max": 18014398509481983,
+        "unsupported_input_count": 756,
+        "first_unsupported_input": {
+          "index": 0,
+          "real": 70089445139651530,
+          "img": 0
+        },
+        "maximum_public_word": 71952168903370974,
+        "proof_attempted": false,
+        "verifier_result": null,
+        "proof_bytes": null,
+        "prover_ms": null,
+        "verifier_ms": null,
+        "result": "not_admitted_public_input_range",
+        "conditional_dimension_model": {
+          "rows": 4834195,
+          "columns": 4831679,
+          "public_columns": 11706,
+          "packed_columns": 89476,
+          "x86_64_payload_lower_bound_bytes": {
+            "three_CSC_column_pointer_arrays": 115960320,
+            "owned_Ajtai_setup": 618458112,
+            "three_row_vector_header_arrays": 348062040,
+            "at_least_one_C_RowBlock_for_each_real_transition_gate": 4203016456
+          },
+          "subtotal_bytes": 5285496928
+        }
+      },
+      {
+        "depth": 8,
+        "input_source": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d8/depth8-basic/layer1_gkr_export.json",
+          "sha256": "8489fe4a9d4d1d0d7ed09db1801954cf2df891283471ae3cbf423af0930961fb",
+          "bytes": 641263
+        },
+        "fixture": {
+          "path": "fixtures/evm-bridge/depth8.json",
+          "sha256": "aa5d636e3140c1ace444451193e065ef0a9cf1ce36054ff4abae28495ec35aed",
+          "bytes": 44
+        },
+        "metrics": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d8/depth8-basic/metrics.json",
+          "sha256": "36c7e1c11406a2ffce9fa4df3a9d7bfe0dda567c68d70567c9eb48749e03a0c3",
+          "bytes": 587
+        },
+        "gkr_bundle": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d8/depth8-basic/proof.bundle.bin",
+          "sha256": "5d1d9a470e3005a8d812bf7be52a7e0101a426c05220bd543ba3ea974f846081",
+          "bytes": 406285
+        },
+        "gkr_run_meta": {
+          "path": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d8/run.meta.json",
+          "sha256": "fdf7f97378fd653a962078c5423115ad85de45f597cf3127a18363a7d12a3fd8",
+          "bytes": 10333
+        },
+        "archived_gkr_statement_hash": "d52c7719647282ad2ec5efcfaec305dd511a2320d9628628fb1e1aa78f38a0d6",
+        "gates": 5977150,
+        "public_inputs": 13881,
+        "required_zero_outputs": 16910,
+        "imaginary_nonzero": 0,
+        "native_input_representable_max": 18014398509481983,
+        "unsupported_input_count": 816,
+        "first_unsupported_input": {
+          "index": 0,
+          "real": 70089445145218928,
+          "img": 0
+        },
+        "maximum_public_word": 71920455305576696,
+        "proof_attempted": false,
+        "verifier_result": null,
+        "proof_bytes": null,
+        "prover_ms": null,
+        "verifier_ms": null,
+        "result": "not_admitted_public_input_range",
+        "conditional_dimension_model": {
+          "rows": 5980179,
+          "columns": 5977151,
+          "public_columns": 13882,
+          "packed_columns": 110688,
+          "x86_64_payload_lower_bound_bytes": {
+            "three_CSC_column_pointer_arrays": 143451648,
+            "owned_Ajtai_setup": 765075456,
+            "three_row_vector_header_arrays": 430572888,
+            "at_least_one_C_RowBlock_for_each_real_transition_gate": 5199970568
+          },
+          "subtotal_bytes": 6539070560
+        }
+      }
+    ],
+    "group_b": {
+      "requested_flag": "--group-b --repetitions 10",
+      "completed_samples": 0,
+      "proof_attempted": false,
+      "result": "not_admitted_sparse_setup_alone_exceeds_host_headroom",
+      "sparse_rows": [
+        391627,
+        391629
+      ],
+      "sparse_width": 524288,
+      "sparse_commit_columns": 524288,
+      "dense_compat_Ajtai_setup_payload_bytes": 3623878656,
+      "dense_compat_witness_payload_bytes": 226492416,
+      "capped_dense_rows": 4000,
+      "capped_dense_width": 4096,
+      "three_dense_input_matrices_bytes": 393216000,
+      "comparison_to_bridge_or_Symphony": false
+    }
+  },
+  "symphony": {
+    "actual_protocol_run": false,
+    "native_row": null,
+    "reason": "No original executable admitted in the existing research inventory. No new literature search; not a claim of global absence."
+  },
+  "boundaries": [
+    "one unoptimized diagnostic timing, not a latency comparison or distribution",
+    "no D6/D8 Nightstream proof or verifier rejection",
+    "no hiding, succinctness, folding chain, wrapper, P128, authorization, or production setup",
+    "the two negative controls check behavior, not protocol security",
+    "no release/full-workspace build or Group B repetitions"
+  ]
+}

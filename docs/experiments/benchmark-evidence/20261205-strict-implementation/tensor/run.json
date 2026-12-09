@@ -1,0 +1,220 @@
+{
+  "profile": "LB-TGK-1 / LB-TPC-1, all real fixture inputs public",
+  "scope": "Local synthetic component GKR and tensor PCS only; no P128, folding, chain authentication, hidden input, network or settlement claim.",
+  "fixtures": 2,
+  "attempted_slots_including_replay_and_refusals": 23,
+  "planned_measurements": 20,
+  "accepted_measurements": 20,
+  "accepted_fresh_process_replays": 2,
+  "refused_or_failed": [
+    {
+      "label": "measure-r08-d8",
+      "order": 17,
+      "exit_code": 75,
+      "launched": false,
+      "reason": "not admitted: memory or disk headroom"
+    }
+  ],
+  "build": {
+    "base_commit": "95b53d7a9c051181e0ec727734405d391781c74c",
+    "captured_working_tree": true,
+    "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+    "profile": "release; opt-level=3, fat LTO, codegen-units=1, target-cpu=native, stripped debuginfo",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "linux_release": "7.0.0-44-generic",
+    "cpu_affinity": [
+      11
+    ],
+    "rayon_threads": 1,
+    "binary_sha256": "4f8897ba18f87afa3b20ca3f79d9611b2926eaf5d8dbf6335236a4dc7e2cb9a4",
+    "example_sha256": "7d9ca7c64157a195b6a4a8616387a2dc627af8418899f937e8af337888a2e2b6",
+    "source_manifest_sha256": "495740b14fc66c4bfb4eeb064aa242e211f1b5737a350fa34a7ef004b14445ae",
+    "source_archive_sha256": "b5c6763c9c7a7bbfa3ba3a50790fef0a6da92eb06d9d220e53de87e2f2f9c4d4",
+    "library_graph": {
+      "elapsed_s": "10.29",
+      "peak_rss_kib": "389268",
+      "exit": "0"
+    },
+    "binary_link": {
+      "elapsed_s": "6.89",
+      "peak_rss_kib": "247160",
+      "exit": "0"
+    }
+  },
+  "host_guards": {
+    "sample_interval_s": 0.2,
+    "required_ram_floor_bytes": 1181116007,
+    "required_disk_floor_bytes": 2147483648,
+    "min_sampled_available_mem_bytes_during_admitted_operations": 1369862144,
+    "min_sampled_available_disk_bytes_during_admitted_operations": 6718808064,
+    "max_build_scope_memory_peak_bytes": 424194048,
+    "max_run_scope_memory_peak_bytes": 462118912,
+    "oom_kills": 0
+  },
+  "depth": {
+    "6": {
+      "planned": 10,
+      "accepted_prove_and_verify": 10,
+      "complete": true,
+      "profile": "research-tensor-gkr/all-inputs-public",
+      "input_wires": 11705,
+      "public_wires": 11705,
+      "expected_zero_outputs": 14222,
+      "original_bytes": 1492521,
+      "opening_bytes": 1147025,
+      "disclosed_rows": 128,
+      "query_draws": 334,
+      "frame": {
+        "frame_sha256": "4995f56fc9efb0e6a41803951acb7ff50b4799f34832ec8c0a98521f32468225",
+        "root_shake256_512": "904c2c8714f6287824c1f86233ceda76adaf904eefe5aeb4d2f3bcb66267a28be3e249b428e516e79d4f9c83ab65ad7ab66f5a39549e4f7edf6e3db49d32c971",
+        "whole_frame_bytes": 1492521,
+        "frame_tag_and_root_bytes": 72,
+        "gkr_arithmetic_bytes": 345424,
+        "opening_bytes": 1147025,
+        "opening_tag_bytes": 8,
+        "three_combination_rows_bytes": 6147,
+        "original_disclosed_rows_bytes": 262784,
+        "authenticated_draws_bytes": 878086,
+        "rows": 128,
+        "coefficients_per_row": 128,
+        "padded_input_capacity": 16384,
+        "encoded_columns": 512,
+        "merkle_path_height": 9,
+        "shared_draws": 334,
+        "distinct_columns": 231,
+        "repeated_draws": 103,
+        "independently_rehashed_paths": 334,
+        "terminal_points": 2
+      },
+      "distinct_measured_frame_digests": [
+        "4995f56fc9efb0e6a41803951acb7ff50b4799f34832ec8c0a98521f32468225"
+      ],
+      "independent_replay": {
+        "accepted": true,
+        "label": "replay-r01-d6",
+        "verified_sha256": "4995f56fc9efb0e6a41803951acb7ff50b4799f34832ec8c0a98521f32468225",
+        "original_verify_ms": 747.446917,
+        "generated_new_proof": false
+      },
+      "measured_ms": {
+        "circuit_build_ms": {
+          "n": 10,
+          "min": 60.936576,
+          "max": 89.59263100000001,
+          "median": 70.163977,
+          "sample_sd": 9.417234880869215
+        },
+        "fixture_witness_ms": {
+          "n": 10,
+          "min": 0.110261,
+          "max": 0.17282699999999998,
+          "median": 0.12076150000000001,
+          "sample_sd": 0.024107912320554748
+        },
+        "prove_including_evaluate_commit_open_ms": {
+          "n": 10,
+          "min": 1365.26405,
+          "max": 1672.536797,
+          "median": 1424.1695795,
+          "sample_sd": 109.56914556576739
+        },
+        "verify_original_ms": {
+          "n": 10,
+          "min": 735.281125,
+          "max": 918.953333,
+          "median": 756.1183490000001,
+          "sample_sd": 62.548968500222266
+        }
+      },
+      "process_peak_rss_kib": {
+        "n": 10,
+        "min": 342312,
+        "max": 342524,
+        "median": 342390.0,
+        "sample_sd": 62.73896538657438
+      }
+    },
+    "8": {
+      "planned": 10,
+      "accepted_prove_and_verify": 10,
+      "complete": true,
+      "profile": "research-tensor-gkr/all-inputs-public",
+      "input_wires": 13881,
+      "public_wires": 13881,
+      "expected_zero_outputs": 16910,
+      "original_bytes": 1504937,
+      "opening_bytes": 1147025,
+      "disclosed_rows": 128,
+      "query_draws": 334,
+      "frame": {
+        "frame_sha256": "2dd77ccb89fc05cdfb5832f90e81007483fbdec2df492077d1518b0d82ef7ea8",
+        "root_shake256_512": "61b4e644454156e8dc217ae20f06b5774307ba99df18108dd6d33bb0cc90bdf8d1eb72f5bf838e3a0bc6e6906512d28732d17c1038ca5022e0a49f566020c7fc",
+        "whole_frame_bytes": 1504937,
+        "frame_tag_and_root_bytes": 72,
+        "gkr_arithmetic_bytes": 357840,
+        "opening_bytes": 1147025,
+        "opening_tag_bytes": 8,
+        "three_combination_rows_bytes": 6147,
+        "original_disclosed_rows_bytes": 262784,
+        "authenticated_draws_bytes": 878086,
+        "rows": 128,
+        "coefficients_per_row": 128,
+        "padded_input_capacity": 16384,
+        "encoded_columns": 512,
+        "merkle_path_height": 9,
+        "shared_draws": 334,
+        "distinct_columns": 247,
+        "repeated_draws": 87,
+        "independently_rehashed_paths": 334,
+        "terminal_points": 2
+      },
+      "distinct_measured_frame_digests": [
+        "2dd77ccb89fc05cdfb5832f90e81007483fbdec2df492077d1518b0d82ef7ea8"
+      ],
+      "independent_replay": {
+        "accepted": true,
+        "label": "replay-r01-d8",
+        "verified_sha256": "2dd77ccb89fc05cdfb5832f90e81007483fbdec2df492077d1518b0d82ef7ea8",
+        "original_verify_ms": 912.548406,
+        "generated_new_proof": false
+      },
+      "measured_ms": {
+        "circuit_build_ms": {
+          "n": 10,
+          "min": 78.861528,
+          "max": 111.447654,
+          "median": 82.735948,
+          "sample_sd": 9.46050039724612
+        },
+        "fixture_witness_ms": {
+          "n": 10,
+          "min": 0.11510000000000001,
+          "max": 0.149176,
+          "median": 0.11948600000000001,
+          "sample_sd": 0.010902657088985235
+        },
+        "prove_including_evaluate_commit_open_ms": {
+          "n": 10,
+          "min": 1815.9972770000002,
+          "max": 2211.803491,
+          "median": 1888.6184705,
+          "sample_sd": 150.47599921871935
+        },
+        "verify_original_ms": {
+          "n": 10,
+          "min": 880.57826,
+          "max": 1008.975127,
+          "median": 912.867788,
+          "sample_sd": 37.959964920952515
+        }
+      },
+      "process_peak_rss_kib": {
+        "n": 10,
+        "min": 445772,
+        "max": 445944,
+        "median": 445866.0,
+        "sample_sd": 54.98120891116649
+      }
+    }
+  }
+}

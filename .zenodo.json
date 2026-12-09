@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "title": "LatticeBridge: An Auditable Post-Quantum Lattice-Folding Architecture for Blockchain Bridges",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Tran, Tuan-Dung"
+    },
+    {
+      "name": "Nguyen, Thai Cong"
+    }
+  ],
+  "description": "Research artifact for LatticeBridge, an auditable post-quantum lattice-folding architecture for blockchain bridges. Includes the Rust sources, public EVM/AMB fixtures, and reproducible benchmark evidence (docs/experiments/README.md lists every capture; docs/experiments/REPRODUCE.md is the reproduction runbook). Research profile only: no P128 security claim, no production deployment.",
+  "keywords": [
+    "post-quantum cryptography",
+    "blockchain bridge",
+    "GKR",
+    "FRI",
+    "lattice-based folding",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0xharryriddle/lattice-bridge",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "access_right": "closed"
+}

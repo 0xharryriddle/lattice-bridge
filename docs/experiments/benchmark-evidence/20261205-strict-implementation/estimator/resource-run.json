@@ -1,0 +1,12 @@
+{
+  "minimum_observed_disk_available_bytes": 4612554752,
+  "minimum_observed_host_MemAvailable_bytes": 2510819328,
+  "maximum_sampled_tree_RSS_sum_bytes": 268341248,
+  "tree_RSS_stop_bytes": 939524096,
+  "floor_disk_bytes": 2147483648,
+  "floor_memory_bytes": 1181116007,
+  "stop_margin_bytes": 67108864,
+  "monitor_period_seconds": 0.25,
+  "exit_code": 0,
+  "stop_reason": null
+}

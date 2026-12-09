@@ -1,0 +1,129 @@
+[workspace]
+members = [".", "crates/*"]
+
+[package]
+name = "lattice-prover"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bridge_prover"
+path = "src/bin/bridge_prover.rs"
+
+[[bin]]
+name = "http_prover_node"
+path = "src/bin/http_prover_node.rs"
+
+[[bin]]
+name = "admission_workload_gen"
+path = "src/bin/admission_workload_gen.rs"
+
+[[bin]]
+name = "bridge_fixture_gen"
+path = "src/bin/bridge_fixture_gen.rs"
+
+[[bin]]
+name = "strict_bridge"
+path = "src/bin/strict_bridge.rs"
+required-features = ["strict-bridge"]
+
+[dependencies]
+clap = { version = "4.5.53", features = ["derive", "env"] }
+
+# Configuration
+toml = "0.8"
+
+# Workspace crates
+devirgo = { path = "crates/devirgo" }
+folding = { path = "crates/folding" }
+rpc = { path = "crates/rpc", default-features = false }
+pq-signing = { path = "crates/pq-signing", optional = true }
+evm-relation = { path = "crates/evm-relation", optional = true }
+
+# Workload generator deps
+uuid = { version = "1.8", features = ["v4"] }
+bytes = "0.6"
+
+# Serialization (for proof I/O)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = "1.3"
+hex = "0.4"
+sha3 = "0.10"
+sha2 = "0.10"
+ethabi = "18"
+tempfile = { version = "3", optional = true }
+rustix = { version = "1", features = ["fs"], optional = true }
+reqwest = { version = "0.11", features = ["json", "blocking"] }
+
+# HTTP Server
+axum = { version = "0.7", features = ["json"] }
+tower = { version = "0.4", features = ["limit"] }
+tower-http = { version = "0.5", features = ["trace", "cors"] }
+
+# Tracing for logging
+tracing = { version = "0.1", features = ["std"] }
+tracing-subscriber = { version = "0.3.20" }
+tracing-futures = { version = "0.2.5", features = ["std-future"] }
+tracing-opentelemetry = "0.32.0"
+
+opentelemetry = "0.31.0"
+opentelemetry-otlp = "0.31.0"
+opentelemetry_sdk = "0.31.0"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+futures = { version = "0.3" }
+
+# Utilities
+url = "2.5.7"
+num_cpus = "1.16"
+chrono = "0.4"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+eyre = "0.6.12"
+
+# Platform-specific (memory measurement)
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+# Arkworks for ring arithmetic (re-export from folding)
+ark-std = "0.4.0"
+stark-rings = { git = "https://github.com/NethermindEth/stark-rings.git", package = "stark-rings", branch = "main" }
+
+[features]
+default = ["http"]
+http = []
+grpc = ["rpc/grpc"]
+admission-metrics = ["rpc/admission-metrics"]
+pq-signing = ["dep:pq-signing"]
+pq-signing-native = ["pq-signing/pq"]
+strict-bridge = ["dep:evm-relation", "dep:pq-signing", "pq-signing/mldsa65", "dep:tempfile", "dep:rustix"]
+
+[dev-dependencies]
+openssl = "0.10"
+
+[[example]]
+name = "aggregate_proofs"
+path = "examples/aggregate_proofs.rs"
+
+[build-dependencies]
+vergen = { version = "=9.0.6", features = ["build", "cargo", "emit_and_set"] }
+vergen-git2 = { version = "=1.0.7", features = [
+    "build",
+    "cargo",
+    "emit_and_set",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[profile.bench]
+inherits = "release"

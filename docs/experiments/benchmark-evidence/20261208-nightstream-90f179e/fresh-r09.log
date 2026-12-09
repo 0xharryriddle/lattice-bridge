@@ -1,0 +1,5 @@
+depth6 / nightstream_sparse_stress / repetition 1: NativeMeasured
+depth6 / nightstream_dense_stress / repetition 1: NativeMeasured
+depth8 / nightstream_sparse_stress / repetition 1: NativeMeasured
+depth8 / nightstream_dense_stress / repetition 1: NativeMeasured
+Baseline comparison written to /kaggle/working/nightstream/fresh/r09

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pi_univ EVM Bridge Fixture Manifest",
+  "description": "Deterministic EVM workload specification for depth-6 and depth-8 bridge relation experiments.",
+  "type": "object",
+  "required": [
+    "chain_id",
+    "block_number",
+    "block_hash",
+    "header_rlp",
+    "receipts_root",
+    "receipts",
+    "storage_roots",
+    "witness"
+  ],
+  "properties": {
+    "chain_id": {
+      "type": "string"
+    },
+    "block_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "block_hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "header_rlp": {
+      "type": "string"
+    },
+    "receipts_root": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tx_hash",
+          "status",
+          "gas_used",
+          "logs_bloom",
+          "logs"
+        ],
+        "properties": {
+          "tx_hash": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          },
+          "status": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "gas_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "logs_bloom": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{512}$"
+          },
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/log_entry"
+            }
+          }
+        }
+      }
+    },
+    "storage_roots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^0x[0-9a-fA-F]{64}$"
+      }
+    },
+    "witness": {
+      "type": "object",
+      "required": [
+        "storage_proofs",
+        "account_proofs"
+      ],
+      "properties": {
+        "storage_proofs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/storage_proof"
+          }
+        },
+        "account_proofs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/account_proof"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "log_entry": {
+      "type": "object",
+      "required": [
+        "address",
+        "topics",
+        "data"
+      ],
+      "properties": {
+        "address": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          }
+        },
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "storage_proof": {
+      "type": "object",
+      "required": [
+        "address",
+        "slot",
+        "value",
+        "proof"
+      ],
+      "properties": {
+        "address": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "slot": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "proof": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          }
+        }
+      }
+    },
+    "account_proof": {
+      "type": "object",
+      "required": [
+        "address",
+        "nonce",
+        "balance",
+        "code_hash",
+        "proof"
+      ],
+      "properties": {
+        "address": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{16}$"
+        },
+        "balance": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "code_hash": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "proof": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

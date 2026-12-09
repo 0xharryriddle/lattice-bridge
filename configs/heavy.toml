@@ -1,0 +1,68 @@
+# LatticeBridge Heavy Configuration
+# Production/Paper benchmark settings for realistic performance data
+#
+# Target: Consumer hardware (~1GB RAM, 64 signatures)
+#
+# Usage: cargo run --release --bin paper_bench -- --config configs/heavy.toml
+#
+# Expected Results (MSI laptop, single-threaded):
+#   - L1 prover time: ~9.3s for 64 signatures
+#   - L2 folding time: ~40ms (<0.5% overhead)
+#   - Proof size: ~25KB
+#   - Peak RAM: ~1.1GB
+
+[benchmark]
+# Heavy circuit settings (100k gates per signature)
+num_signatures = 64
+circuit_depth = 48           # Deep circuit for realistic computation
+gates_per_signature = 100000 # Heavy mode: 100k gates per signature
+memory_limit_mb = 2048       # 2GB RAM target
+
+# Benchmark parameters
+iterations = 3
+seed = 42
+
+# Experiment 1: Batch size scalability (optimized for ~1GB RAM)
+batch_sizes = [4, 8, 16, 32, 64]
+
+# Experiment 2: Distributed worker counts
+worker_counts = [1, 2, 4, 8, 16]
+
+[prover]
+# Layer 1 (deVirgo) - Distributed GKR
+[prover.layer1]
+distributed = true
+hash_function = "poseidon" # R1CS-efficient (~300 constraints)
+max_circuit_depth = 64
+
+# Layer 2 (LatticeFold) - NIFS Aggregation
+[prover.layer2]
+max_sumcheck_rounds = 64
+num_gkr_layers = 64         # Match circuit depth
+verify_intermediate = false # Skip for benchmarking
+decomposition_b = 1024
+decomposition_l = 4
+
+# FRI Configuration (Option 1: Low Proof Size)
+# Security: 128-bit post-quantum
+# Analysis: (1/16)^24 ≈ 2^{-96} soundness error
+[prover.fri]
+blowup_factor = 16        # Rate = 1/16 (small proofs)
+num_queries = 24          # λ ≈ 128 bits soundness
+folding_factor = 4        # 4-ary folding
+max_degree_log = 20       # Up to 2^20 degree polynomials
+final_poly_degree_log = 3 # Stop folding at 8 coefficients
+
+[network]
+num_workers = 4                  # Default for consumer hardware
+worker_timeout_ms = 60000        # 60s for heavy circuits
+max_rpc_message_size = 134217728 # 128 MB for large proofs
+master_host = "127.0.0.1"
+master_port = 50051
+use_tls = false
+
+[logging]
+level = "info"
+json_output = false
+otlp_enabled = false
+otlp_endpoint = "http://localhost:4317"

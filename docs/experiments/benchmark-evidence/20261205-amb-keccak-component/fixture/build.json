@@ -1,0 +1,8 @@
+{
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+  "cast": "cast Version: 1.9.0",
+  "evm_relation_rlib_sha256": "be8548a552547550df6630afa3f13d36bb5dacba4fe9fa69f8c5342491da9e4e",
+  "sha3_rlib_sha256": "bc7ff884f55e38c3e83552488682aa479eb1bfa2ae132f35336b5d436ec9c571",
+  "export_binary_sha256": "c35211864994bda0758e62065e0137dcc9ee087b5d76a38949a4607d4405886e",
+  "verification": "network-isolated original Rust source witness export plus independent RLP and cast Keccak checks; no prover"
+}

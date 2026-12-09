@@ -1,0 +1,16 @@
+
+running 1 test
+test strict_bridge::tests::ledger_publication_and_rotation_across_os_processes ... LEDGER-PROCESS-EVIDENCE parent_pid=391165
+race-a: 391168 ok 4741c4ee59e184bf575c528690f6f5261dfd15a7ac22c2c503d293ab8a766c28410ff99c3a545cf4d6e14e6d630df802ae984b32eda0dd0e63e2159f7aed1466
+race-b: 391169 err transfer already has a receipt
+reader: 391186 ok 41098a5a0d8becdaf401793e770a6765ca253c0f1d510a917a427585252d19f41da1b4a050a3a539b5e24f1952f5580434406604ba3be0a1b0c59c42c57768d9 99 78a199baf64af8c93b0d0ebfce1d8fca2639b3a775f73423180662ebf1a4b2f2127b190cef3a4acba3892a9a99f5011754b6648c649a0825a37121d1ec74649e
+other-a: 391188 ok d5920fc915c17b8dd71c2d6e386840021dcb6675ee89d58b5c26358448421827cf4c99433158133b221429366af35f944430b22c15dda3e2f960360c930ac6d1
+other-b: 391189 ok b65c5e61d0f041be1e1c299f223bd414f3db96d0f0d3cb524bd4972496e296f6b57a79ad3861a529533d58e1ab3b2d548fbbfc3a71e47d359fe321ee84ee85bc
+install5: 391194 ok 
+after-old: 391196 err inactive checkpoint or policy
+after-new: 391198 err transfer already has a receipt
+rollback: 391200 err active pin mismatch or non-increasing epoch
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 89 filtered out; finished in 1.08s
+

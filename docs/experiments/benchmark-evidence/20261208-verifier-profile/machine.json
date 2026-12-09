@@ -1,0 +1,43 @@
+{
+  "commit": "c0697540acbd981893024322894838532346d4c9",
+  "binary_sha256": "1b2f79157aed272d1ceee490cae566651f688daec9d76965cf9f315dc9726d8c",
+  "perf": "perf version 7.0.14",
+  "perf_event_paranoid": "1",
+  "cpu": 11,
+  "rayon_num_threads": 1,
+  "freq_hz": 4999,
+  "call_graph": "fp",
+  "cases": {
+    "tgk-amb-fixed": [
+      "verify-tgk",
+      "docs/experiments/benchmark-evidence/20261207-amb-full-gkr/fixed/fixture.json",
+      "docs/experiments/benchmark-evidence/20261207-amb-full-gkr/fixed/proofs/r01.tgk"
+    ],
+    "gkr-amb-fixed": [
+      "verify-gkr",
+      "docs/experiments/benchmark-evidence/20261207-amb-full-gkr/fixed/fixture.json",
+      "docs/experiments/benchmark-evidence/20261207-amb-full-gkr/fixed/proofs/r01.gkr"
+    ],
+    "rsg-basic-d6": [
+      "verify-rsg",
+      "fixtures/evm-bridge/depth6.json",
+      "docs/experiments/benchmark-evidence/20261208-rs-gkr-layer1/depth6/proofs/r01.rsg"
+    ],
+    "rsg-amb-fixed": [
+      "verify-rsg",
+      "docs/experiments/benchmark-evidence/20261208-rs-gkr-layer1/fixed/fixture.json",
+      "docs/experiments/benchmark-evidence/20261208-rs-gkr-layer1/fixed/proofs/r01.rsg"
+    ],
+    "tgk-amb-d6": [
+      "verify-tgk",
+      "docs/experiments/benchmark-evidence/20261208-amb-mpt-depth/d6/fixture.json",
+      "docs/experiments/benchmark-evidence/20261208-amb-mpt-depth/d6/proofs/r01.tgk"
+    ],
+    "tgk-amb-d8": [
+      "verify-tgk",
+      "docs/experiments/benchmark-evidence/20261208-amb-mpt-depth/d8/fixture.json",
+      "docs/experiments/benchmark-evidence/20261208-amb-mpt-depth/d8/proofs/r01.tgk"
+    ]
+  },
+  "supplement_commit": "82f97e11c783890e139cd0f6b1cb0157c0c83b97"
+}

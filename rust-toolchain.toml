@@ -1,0 +1,16 @@
+# Rust toolchain configuration for LatticeBridge Prover
+#
+# NOTE: We use nightly-2025-03-06 as it's required by the latticefold library
+# for specific compiler features used in cyclotomic rings implementation.
+#
+# This toolchain provides:
+# - Advanced const generics (required for cyclotomic-rings)
+# - Stable inline-asm features
+# - Enhanced SIMD intrinsics support
+#
+# WARNING: Do not change this version without testing latticefold compatibility.
+
+[toolchain]
+channel = "nightly-2025-03-06"
+components = ["rustfmt", "clippy", "rust-src"]
+targets = ["x86_64-unknown-linux-gnu"]

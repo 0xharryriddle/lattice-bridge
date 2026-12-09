@@ -1,0 +1,39 @@
+{
+  "scope": "Exact conditional algebra on two archived public fixtures; inputs fully disclosed. Not a commitment, PCS, DEEP reduction, GKR transcript, extractor or P128 verifier.",
+  "lemma": "For deg f < n and claims y_u, y_v: X f (W_u+beta W_v) - (y_u+beta y_v) = (X^n-1)A + X S with deg A <= n-1, deg S <= n-2 iff [X^(n-1)] f(W_u+beta W_v) = y_u+beta y_v. If either claim is false, at most one beta cancels. For a fixed nonzero residual, a uniform z outside the domain is a root with probability <= (2n-1)/(|F|-|D|).",
+  "beta_and_z": "Labelled SHAKE256 test points derived from the archived statement hash; not transcript output.",
+  "fixtures": [
+    {
+      "depth": 6,
+      "statement_hash": "82b081f08b69dad67159eab8775bbee9051af81dca11f6e1393012a6bdd23017",
+      "n": 16384,
+      "real_wires": 11705,
+      "deg_A_at_most": 16383,
+      "deg_S_at_most": 16382,
+      "true_batched_claim_has_quotient": true,
+      "evaluation_identity_at_z": true,
+      "wrong_v_rejected_at_derived_beta": true,
+      "wrong_v_hidden_at_beta_zero_only_control": true
+    },
+    {
+      "depth": 8,
+      "statement_hash": "d52c7719647282ad2ec5efcfaec305dd511a2320d9628628fb1e1aa78f38a0d6",
+      "n": 16384,
+      "real_wires": 13881,
+      "deg_A_at_most": 16383,
+      "deg_S_at_most": 16382,
+      "true_batched_claim_has_quotient": true,
+      "evaluation_identity_at_z": true,
+      "wrong_v_rejected_at_derived_beta": true,
+      "wrong_v_hidden_at_beta_zero_only_control": true
+    }
+  ],
+  "p128_arithmetic": {
+    "field": "p^8",
+    "n": 4194304,
+    "domain": 67108864,
+    "approx_log2_upper_bound_beta_cancellation_ideal_uniform": -488.0,
+    "approx_log2_upper_bound_z_root_ideal_uniform": -465.0,
+    "note": "Upper bounds per fixed candidate under ideal uniform beta, z; not exact failure probabilities. 1/p^8 is slightly above 2^-488. The P128 profile reduces 384-bit coordinates, so its sampling bias must be added. Multiply by the number of candidate f fixed before beta and of (f,A,S) tuples fixed before z. No list size, binding, proximity or knowledge bound is established."
+  }
+}

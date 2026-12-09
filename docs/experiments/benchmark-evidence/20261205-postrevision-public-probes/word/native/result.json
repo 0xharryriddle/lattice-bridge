@@ -1,0 +1,76 @@
+{
+  "committed_gkr_opening_protocol_verified": false,
+  "deep_or_extractor_tested": false,
+  "fixtures": [
+    {
+      "coefficient_slots": 16384,
+      "degree_bound_exclusive": 16384,
+      "depth": 6,
+      "padded_coefficients_sha256": "4b817980254ff98adb6a328bc1c38f70ab79c064167cb1cbc02546ea2605ea92",
+      "plain_fri_bytes": 1649729,
+      "plain_fri_paths_checked": 2058,
+      "plain_fri_queries_checked": 147,
+      "plain_fri_sha256": "d7996a3716be791376e947e2ee9646ad7f2313bbe085889289c1011583da0122",
+      "real_wires": 11705,
+      "root_shake256_64": "b1462ccfc83a9863096c7f0a0adf780e2bcadfede88325cd2aaa655318176800cd7680c6fbeffa66f33e9396a7e6d87d7fafcea4a4f5afae91e2fcdfe444074d",
+      "rs_points": 262144,
+      "statement_hash": "82b081f08b69dad67159eab8775bbee9051af81dca11f6e1393012a6bdd23017",
+      "u": {
+        "archived_claim": [
+          "1028922507770329720",
+          "0"
+        ],
+        "deg_A_at_most": 11704,
+        "deg_S_at_most": 16382,
+        "quotient_coefficients_compared": 28089,
+        "subgroup_mean_matches": true
+      },
+      "v": {
+        "archived_claim": [
+          "1433276752625794837",
+          "0"
+        ],
+        "deg_A_at_most": 11704,
+        "deg_S_at_most": 16382,
+        "quotient_coefficients_compared": 28089,
+        "subgroup_mean_matches": true
+      }
+    },
+    {
+      "coefficient_slots": 16384,
+      "degree_bound_exclusive": 16384,
+      "depth": 8,
+      "padded_coefficients_sha256": "f3de61b3913266629f603855f189c0d81957ab22d11d4749a949f479a4753dc0",
+      "plain_fri_bytes": 1649729,
+      "plain_fri_paths_checked": 2058,
+      "plain_fri_queries_checked": 147,
+      "plain_fri_sha256": "099456f8c8cf268d0a14ef625343be8c943de69c537e0e6a335e03000a7b2b6e",
+      "real_wires": 13881,
+      "root_shake256_64": "d5b6e0dd7fcecb91eba5281de53250fe0e5580b9aebe801f9cc73fa5a1761f9c153af93f6f2a3ea746b02496ea69ca6c7bb3e0c8614ab5b64e3ddfeee9ab9337",
+      "rs_points": 262144,
+      "statement_hash": "d52c7719647282ad2ec5efcfaec305dd511a2320d9628628fb1e1aa78f38a0d6",
+      "u": {
+        "archived_claim": [
+          "1206810609275492557",
+          "0"
+        ],
+        "deg_A_at_most": 13880,
+        "deg_S_at_most": 16382,
+        "quotient_coefficients_compared": 30265,
+        "subgroup_mean_matches": true
+      },
+      "v": {
+        "archived_claim": [
+          "1281506521602781390",
+          "0"
+        ],
+        "deg_A_at_most": 13880,
+        "deg_S_at_most": 16382,
+        "quotient_coefficients_compared": 30265,
+        "subgroup_mean_matches": true
+      }
+    }
+  ],
+  "kind": "full_disclosure_component_replay",
+  "root_in_archived_gkr_transcript": false
+}

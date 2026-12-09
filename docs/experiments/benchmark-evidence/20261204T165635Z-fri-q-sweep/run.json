@@ -1,0 +1,34 @@
+{
+  "start_utc": "2026-12-04T16:59:13.191034+00:00",
+  "end_utc": "2026-12-04T16:59:13.722746+00:00",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "cpu_affinity": [
+    11
+  ],
+  "kernel": "7.0.0-44-generic",
+  "arch": "x86_64",
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)\nbinary: rustc\ncommit-hash: 30f168ef811aec63124eac677e14699baa9395bd\ncommit-date: 2025-03-05\nhost: x86_64-unknown-linux-gnu\nrelease: 1.87.0-nightly\nLLVM version: 20.1.0",
+  "cargo": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+  "git_parent": "95b53d7a9c051181e0ec727734405d391781c74c",
+  "runner_source_overlay": "runner-source.patch",
+  "source_patch_sha256": "8082ebead5228cc3e1cf2ff6c4e57e692909cd25ec8d86ce1f86ba1aa75cac43",
+  "binary_sha256": "f6f5c98bf160eb88fc9590e178167d1b50514451247d4a24d7fff2b92e782474",
+  "cargo_lock_sha256": "8b6a3a1e87119e66198ca6aee6af109ba21d21856de0b304f5693858b9c570a6",
+  "release_profile": {
+    "optimization": 3,
+    "lto": "fat",
+    "codegen_units": 1,
+    "rustflags": "-C target-cpu=native"
+  },
+  "default_features": true,
+  "rayon_num_threads": 1,
+  "clock": "std::time::Instant wall clock; nanoseconds",
+  "proc_replicates": 1,
+  "untimed_warmups_per_q": 1,
+  "timed_per_q": 10,
+  "measured": "native research_fri::verify only; proof generation, hashing the proof for identity and CSV output outside timer",
+  "order": "Five forward rotations then five reverse rotations; 1 visit to each Q per block",
+  "cpu_frequency_policy": "uncontrolled; no isolation from other host workloads",
+  "build_command": "CARGO_BUILD_JOBS=1 RUSTC_WRAPPER= CARGO_INCREMENTAL=0 cargo build --release --locked --offline --target-dir target -p devirgo --example research_fri_q_sweep",
+  "run_command": "RAYON_NUM_THREADS=1 taskset -c 11 target/release/examples/research_fri_q_sweep 10"
+}

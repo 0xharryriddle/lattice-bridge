@@ -1,0 +1,10 @@
+Compiling 29 files with Solc 0.8.22
+Solc 0.8.22 finished in 6.42s
+Compiler run successful!
+
+Ran 2 tests for test/amb/TrustlessAMBRoundTrip.t.sol:TrustlessAMBRoundTripTest
+[PASS] test_sendExecute_preservesEmittedVars() (gas: 7985003)
+[PASS] test_storageProofDecodesShortBigEndianWord() (gas: 51339)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 9.89ms (8.22ms CPU time)
+
+Ran 1 test suite in 20.23ms (9.89ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

@@ -1,0 +1,68 @@
+{
+  "scope": "Static payload floors for B=1 if the stated stage is reached; not measured RSS, wire bytes, or acceptance.",
+  "assumptions": {
+    "target": "x86-64",
+    "usize_bytes": 8,
+    "goldilocks_limb_bytes": 8,
+    "ntt_components": 8,
+    "extension_degree": 3,
+    "ntt_or_coefficient_ring_bytes": 192,
+    "sparse_row_header_bytes": 24,
+    "sparse_term_bytes_lower_bound": 200,
+    "decomposition_digits": 5,
+    "dense_key_rows": 4,
+    "ccs_matrices": 3,
+    "ranged_scalar_entries": 123,
+    "multiply_gadget_entries": 133,
+    "ranged_scalars_per_round": 11,
+    "multiplications_per_round": 3,
+    "witness_entries_per_round_before_next_claim": 1760,
+    "counted_sparse_terms_per_round": 5100
+  },
+  "fixtures": [
+    {
+      "depth": 6,
+      "public_proof": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d6/depth6-basic/proof.bundle.json",
+      "sha256": "351d6719bb185a24a064621440167f472333b3249f6377ddd2c4a09a6c3798eb",
+      "gkr_layers": 170,
+      "nonempty_phases": 340,
+      "phase1_rounds": 2571,
+      "phase2_rounds": 2571,
+      "total_rounds": 5142,
+      "witness_entries_lower_bound": 9937818,
+      "key_width_lower_bound": 49689090,
+      "ccs_rows_lower_bound": 67108864,
+      "commitment_live_bytes_lower_bounds": {
+        "raw_witness": 1908061056,
+        "two_decomposed_witness_vectors": 19080610560,
+        "dense_commitment_key": 38161221120,
+        "ccs_row_headers": 4831838208,
+        "counted_ccs_terms": 5244840000
+      },
+      "commitment_subtotal_bytes_lower_bound": 69226570944,
+      "earlier_fhat_bytes_lower_bound_not_additive": 38654705664
+    },
+    {
+      "depth": 8,
+      "public_proof": "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d8/depth8-basic/proof.bundle.json",
+      "sha256": "f1d57221b8cd0c464a435438f5ca1fe437afb6d6edd5d06e073d5d453dd344b9",
+      "gkr_layers": 170,
+      "nonempty_phases": 340,
+      "phase1_rounds": 2668,
+      "phase2_rounds": 2668,
+      "total_rounds": 5336,
+      "witness_entries_lower_bound": 10303120,
+      "key_width_lower_bound": 51515600,
+      "ccs_rows_lower_bound": 67108864,
+      "commitment_live_bytes_lower_bounds": {
+        "raw_witness": 1978199040,
+        "two_decomposed_witness_vectors": 19781990400,
+        "dense_commitment_key": 39563980800,
+        "ccs_row_headers": 4831838208,
+        "counted_ccs_terms": 5442720000
+      },
+      "commitment_subtotal_bytes_lower_bound": 71598728448,
+      "earlier_fhat_bytes_lower_bound_not_additive": 38654705664
+    }
+  ]
+}

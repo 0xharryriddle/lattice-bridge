@@ -1,0 +1,18 @@
+{
+  "cpu_arch": "x86_64",
+  "rootless_tool": "bubblewrap 0.11.1",
+  "image": "sagemath/sagemath@sha256:4562582e9da21605ce1507932effb548d44888ed9e35ec768616049e6776391d",
+  "index_sha256": "310dfe23fc786f3a5a06a7b0387c60201ec79b32c0db941b7624505ee5edb565",
+  "oci_config_sha256": "63392d91bfe8404c2a2a56b94ff30988dfc8ebdac6d9850755594641d94e5e4b",
+  "unique_layer_payload_bytes": 1470448953,
+  "index_layer_entries": 10,
+  "unique_layer_payloads": 9,
+  "config_payload_bytes": 5961,
+  "range_probe_payload_bytes": 36,
+  "scope_of_network_accounting": "Registry content bytes, excluding anonymous public pull challenges, HTTPS headers and transport overhead; no full layer transferred twice. No additional dependency distributions fetched.",
+  "decompressed_tar_bytes_across_all_entries": 3131319296,
+  "actual_scratch_allocated_bytes_at_post_extraction_checkpoint": 3006603264,
+  "no_global_install": true,
+  "docker_socket_access_attempted_in_this_capture": false,
+  "notes": "Whole compressed blob hashes and uncompressed OCI diff IDs verified. Only listed final image members materialized. The runner uses installed binaries, compiled extensions and runtime libraries from this selection, not a full container/image filesystem. No overlay whiteouts present; the repeated empty layer is accounted for twice in the diff IDs and downloaded once."
+}

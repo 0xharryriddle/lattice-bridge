@@ -1,0 +1,22 @@
+{
+ "exit": 0,
+ "result": {
+  "circuit_build_ms": 71.134774,
+  "frame_parts": {
+   "fri_bytes": 1649729,
+   "gkr_arithmetic_bytes": 345424,
+   "log_domain": 18,
+   "log_n": 14,
+   "opening_bytes": 893760,
+   "queries": 147
+  },
+  "max_rss_kib": 234064,
+  "op": "verify-rsg",
+  "proof_bytes": 2889625,
+  "verdict": {
+   "accepted": true
+  },
+  "verify_original_ms": 946.267332
+ },
+ "perf_stderr": "WARNING: Kernel address maps (/proc/{kallsyms,modules}) are restricted,\ncheck /proc/sys/kernel/kptr_restrict and /proc/sys/kernel/perf_event_paranoid.\n\nSamples in kernel functions may not be resolved if a suitable vmlinux\nfile is not found in the buildid cache or in the vmlinux path.\n\nSamples in kernel modules won't be resolved at all.\n\nIf some relocation was applied (e.g. kexec) symbols may be misresolved\neven with a suitable vmlinux or kallsyms file.\n\nCouldn't record kernel reference relocation symbol\nSymbol resolution may be skewed if relocation was used (e.g. kexec).\nCheck /proc/kallsyms permission or run as root.\n[ perf record: Woken up 4 times to write data ]\n[ perf record: Captured and wrote 0.784 MB /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/docs/experiments/benchmark-evidence/20261208-verifier-profile/rsg-basic-d6/r07.perf.data (5264 samples) ]\n"
+}

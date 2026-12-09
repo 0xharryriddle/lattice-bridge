@@ -1,0 +1,145 @@
+{
+  "label": "amb-mpt-d6",
+  "max_rss_kib": 3189784,
+  "op": "negative",
+  "rows": [
+    {
+      "all_rejected": true,
+      "case": "statement_word",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1449360601398673438, got 1497850891901144576"
+      },
+      "gkr_public_verifier_ms": 3587.93007,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 3338.6171459999996,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "input[0] += 1 (first packed statement word)",
+      "nonzero_residuals": 1,
+      "tgk_verify_ms": 2982.1237849999998,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 429268936175911301, got 989368123476001429"
+      }
+    },
+    {
+      "all_rejected": true,
+      "case": "storage_word",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 789892245454274349, got 1497850891901144576"
+      },
+      "gkr_public_verifier_ms": 3531.6600559999997,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 3369.6267589999998,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "flip bit 0 of byte 31 of the storage word at input 25212",
+      "nonzero_residuals": 2,
+      "tgk_verify_ms": 2997.402623,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 196490661015073810, got 989368123476001429"
+      }
+    },
+    {
+      "all_rejected": true,
+      "case": "keccak_preimage_byte",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 67489291666949247, got 1497850891901144576"
+      },
+      "gkr_public_verifier_ms": 3572.243028,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 3335.089109,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "flip bit 0 of header RLP byte 100 (input 810)",
+      "nonzero_residuals": 133,
+      "tgk_verify_ms": 2981.697525,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1457295276625593448, got 989368123476001429"
+      }
+    },
+    {
+      "all_rejected": true,
+      "case": "storage_leaf_rlp_byte",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 997350219113715418, got 1497850891901144576"
+      },
+      "gkr_public_verifier_ms": 3541.842472,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 3372.2769980000003,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "flip bit 0 of storage leaf list prefix byte 0xf8 (input 21700)",
+      "nonzero_residuals": 132,
+      "tgk_verify_ms": 2988.139302,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1226628392290566075, got 989368123476001429"
+      }
+    },
+    {
+      "case": "statement_word",
+      "host_edit": "statement_id[0] ^= 1",
+      "host_preprocessing": {
+        "accepted": true
+      },
+      "tgk_verify_ms": 2992.470069,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1209301913347796552, got 989368123476001429"
+      }
+    },
+    {
+      "case": "storage_word",
+      "host_edit": "message byte 95 ^= 1 (changes the storage word)",
+      "host_preprocessing": {
+        "accepted": false,
+        "error": "witness shape mismatch: storage proof does not contain the canonical RLP of the message hash"
+      }
+    },
+    {
+      "case": "keccak_preimage_byte",
+      "host_edit": "header_rlp[100] ^= 1",
+      "host_preprocessing": {
+        "accepted": false,
+        "error": "witness shape mismatch: execution header hash mismatch"
+      }
+    },
+    {
+      "case": "storage_leaf_rlp_byte",
+      "host_edit": "storage leaf byte 0 ^= 1",
+      "host_preprocessing": {
+        "accepted": false,
+        "error": "MPT proof error: malformed node: overlong length prefix claims 16542 bytes but only 63 available: malformed node: overlong length prefix claims 16542 bytes but only 63 available"
+      }
+    }
+  ],
+  "exit": 0,
+  "time_v_max_rss_kib": 3189784
+}

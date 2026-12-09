@@ -1,0 +1,11 @@
+{
+  "initial_install": true,
+  "duplicate_install_refused": true,
+  "old_frame_refused": true,
+  "stale_rotation_refused": true,
+  "rotated_same_namespace": true,
+  "observed_receipts": 0,
+  "private_key_files": 0,
+  "signatures_generated": 0,
+  "transactions": 0
+}

@@ -1,0 +1,362 @@
+{
+  "scope": "Full-disclosure algebra on two previously accepted, fixed-Keccak public fixtures; no new GKR run.",
+  "replay_from_repo_root": "python3 -IB output/benchmark-evidence/20261205-fgcs-revision-checks/openings/check.py",
+  "inputs_manifest_sha256": "b863e75ef117a2633b2efb5a86ae3e9a27d663c480965dd12a8b01d331410554",
+  "field": "p=2^61-1; Fp2=Fp[i]/(i^2+1); [real,img] as canonical decimal strings; neither limb discarded.",
+  "source": "proof.layer_proofs[-1].phase{1,2}_proof.final_point and v_{u,v}; layer1_gkr_export.json public_inputs.",
+  "encoding": "V_i=input[i] on real wires, then zero; f(X)=sum V_i X^i. Independent SHA-256 over u64le(N) then each u64le(real)||u64le(img) in order.",
+  "identity": "[X^(N-1)] f(X) product_j(r_j+(1-r_j)X^(2^j)) = MLE(V,r). Formal coefficient proof in check.py.",
+  "fixtures": [
+    {
+      "depth": 6,
+      "variant": "basic",
+      "seed": 42,
+      "statement_hash_as_archived": "82b081f08b69dad67159eab8775bbee9051af81dca11f6e1393012a6bdd23017",
+      "real_wires": 11705,
+      "coordinates": 14,
+      "N": 16384,
+      "zero_padding": 4679,
+      "degree_bounds_f_W_fW": [
+        11704,
+        16383,
+        28087
+      ],
+      "padded_coefficients_sha256": "4b817980254ff98adb6a328bc1c38f70ab79c064167cb1cbc02546ea2605ea92",
+      "terminal": {
+        "u": {
+          "point_lsb_first": [
+            [
+              "2184993494096142043",
+              "0"
+            ],
+            [
+              "1451356702639663272",
+              "0"
+            ],
+            [
+              "683348594676510276",
+              "0"
+            ],
+            [
+              "1576081274228982013",
+              "0"
+            ],
+            [
+              "2203964142102326708",
+              "0"
+            ],
+            [
+              "806903468004662676",
+              "0"
+            ],
+            [
+              "1397763631832188921",
+              "0"
+            ],
+            [
+              "2115425553382118356",
+              "0"
+            ],
+            [
+              "269797236170187588",
+              "0"
+            ],
+            [
+              "835928987533331432",
+              "0"
+            ],
+            [
+              "1200216371333542379",
+              "0"
+            ],
+            [
+              "889563041276198344",
+              "0"
+            ],
+            [
+              "1414826144470391364",
+              "0"
+            ],
+            [
+              "2164980842919835935",
+              "0"
+            ]
+          ],
+          "archived_claim": [
+            "1028922507770329720",
+            "0"
+          ],
+          "folded_mle": [
+            "1028922507770329720",
+            "0"
+          ],
+          "product_coefficient": [
+            "1028922507770329720",
+            "0"
+          ]
+        },
+        "v": {
+          "point_lsb_first": [
+            [
+              "320891489517037959",
+              "0"
+            ],
+            [
+              "120286076420069873",
+              "0"
+            ],
+            [
+              "1993559042347991210",
+              "0"
+            ],
+            [
+              "869447510051840392",
+              "0"
+            ],
+            [
+              "2075444099259617405",
+              "0"
+            ],
+            [
+              "1746835627430582953",
+              "0"
+            ],
+            [
+              "964372889334863975",
+              "0"
+            ],
+            [
+              "1761189936506641681",
+              "0"
+            ],
+            [
+              "1847915897627526179",
+              "0"
+            ],
+            [
+              "2182029483107002317",
+              "0"
+            ],
+            [
+              "1232330268564837298",
+              "0"
+            ],
+            [
+              "1288584329725502476",
+              "0"
+            ],
+            [
+              "514474265139869149",
+              "0"
+            ],
+            [
+              "203786533738405045",
+              "0"
+            ]
+          ],
+          "archived_claim": [
+            "1433276752625794837",
+            "0"
+          ],
+          "folded_mle": [
+            "1433276752625794837",
+            "0"
+          ],
+          "product_coefficient": [
+            "1433276752625794837",
+            "0"
+          ]
+        }
+      },
+      "differential_check": {
+        "change": "replace r_u[0] by archived r_v[0]; keep v_u",
+        "mle": [
+          "1096118377677468594",
+          "0"
+        ],
+        "product_coefficient": [
+          "1096118377677468594",
+          "0"
+        ],
+        "matches_original_claim": false
+      }
+    },
+    {
+      "depth": 8,
+      "variant": "basic",
+      "seed": 42,
+      "statement_hash_as_archived": "d52c7719647282ad2ec5efcfaec305dd511a2320d9628628fb1e1aa78f38a0d6",
+      "real_wires": 13881,
+      "coordinates": 14,
+      "N": 16384,
+      "zero_padding": 2503,
+      "degree_bounds_f_W_fW": [
+        13880,
+        16383,
+        30263
+      ],
+      "padded_coefficients_sha256": "f3de61b3913266629f603855f189c0d81957ab22d11d4749a949f479a4753dc0",
+      "terminal": {
+        "u": {
+          "point_lsb_first": [
+            [
+              "6584503934550459",
+              "0"
+            ],
+            [
+              "2070329126565005874",
+              "0"
+            ],
+            [
+              "637849351219616084",
+              "0"
+            ],
+            [
+              "963490989986112612",
+              "0"
+            ],
+            [
+              "919062774291948475",
+              "0"
+            ],
+            [
+              "2224528959962720579",
+              "0"
+            ],
+            [
+              "1444594427585749103",
+              "0"
+            ],
+            [
+              "1746924834320053515",
+              "0"
+            ],
+            [
+              "1468464772161857565",
+              "0"
+            ],
+            [
+              "1655536745969878039",
+              "0"
+            ],
+            [
+              "1465853248367495001",
+              "0"
+            ],
+            [
+              "263019786070491365",
+              "0"
+            ],
+            [
+              "743973370373429150",
+              "0"
+            ],
+            [
+              "1432367919164524039",
+              "0"
+            ]
+          ],
+          "archived_claim": [
+            "1206810609275492557",
+            "0"
+          ],
+          "folded_mle": [
+            "1206810609275492557",
+            "0"
+          ],
+          "product_coefficient": [
+            "1206810609275492557",
+            "0"
+          ]
+        },
+        "v": {
+          "point_lsb_first": [
+            [
+              "1411908625521369337",
+              "0"
+            ],
+            [
+              "787023922991880954",
+              "0"
+            ],
+            [
+              "893016218626021927",
+              "0"
+            ],
+            [
+              "1047974246820529888",
+              "0"
+            ],
+            [
+              "1684259979688038402",
+              "0"
+            ],
+            [
+              "260537264785342937",
+              "0"
+            ],
+            [
+              "1690008085905857851",
+              "0"
+            ],
+            [
+              "1372978960700428881",
+              "0"
+            ],
+            [
+              "1441149366728503856",
+              "0"
+            ],
+            [
+              "1342107090174027437",
+              "0"
+            ],
+            [
+              "1515937285892337441",
+              "0"
+            ],
+            [
+              "1170935372397867195",
+              "0"
+            ],
+            [
+              "1943618723189071201",
+              "0"
+            ],
+            [
+              "1361832195042546511",
+              "0"
+            ]
+          ],
+          "archived_claim": [
+            "1281506521602781390",
+            "0"
+          ],
+          "folded_mle": [
+            "1281506521602781390",
+            "0"
+          ],
+          "product_coefficient": [
+            "1281506521602781390",
+            "0"
+          ]
+        }
+      },
+      "differential_check": {
+        "change": "keep r_v; add i to the claimed v_v (same real limb)",
+        "changed_claim": [
+          "1281506521602781390",
+          "1"
+        ],
+        "matches_either_evaluation": false
+      }
+    }
+  ],
+  "not_bound": "The coefficient digest is created here for reproducibility; it was not in GKR. No word root, codeword, opening or PCS is produced.",
+  "P0.6_still_open": [
+    "Specify the P128 field embedding, Reed-Solomon domain/encoding and authenticated word commitment fixed before the relevant GKR challenges.",
+    "Specify transcript/challenge order and prove both terminal claims open that same word, with batching, quotient and DEEP checks. The coefficient is not an evaluation f(z).",
+    "Prove degree bounds of those protocol identities and the corresponding error (the paper's 2^26 and 2^-439 do not follow from these product degrees).",
+    "Supply same-word extraction, composed knowledge error and concrete QROM resources/losses for Game 4. No end-to-end P128 or security claim."
+  ]
+}

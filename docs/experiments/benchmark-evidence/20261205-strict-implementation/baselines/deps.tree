@@ -1,0 +1,495 @@
+baseline-harness v0.1.0 (/src)
+├── anyhow v1.0.102
+├── bincode v1.3.3
+│   └── serde v1.0.228
+│       ├── serde_core v1.0.228
+│       └── serde_derive v1.0.228 (proc-macro)
+│           ├── proc-macro2 v1.0.106
+│           │   └── unicode-ident v1.0.24
+│           ├── quote v1.0.45
+│           │   └── proc-macro2 v1.0.106 (*)
+│           └── syn v2.0.117
+│               ├── proc-macro2 v1.0.106 (*)
+│               ├── quote v1.0.45 (*)
+│               └── unicode-ident v1.0.24
+├── devirgo v0.1.0 (/crates/devirgo)
+│   ├── anyhow v1.0.102
+│   ├── bincode v1.3.3 (*)
+│   ├── blake3 v1.8.5
+│   │   ├── arrayref v0.3.9
+│   │   ├── arrayvec v0.7.6
+│   │   ├── cfg-if v1.0.4
+│   │   ├── constant_time_eq v0.4.2
+│   │   └── cpufeatures v0.3.0
+│   │   [build-dependencies]
+│   │   └── cc v1.2.61
+│   │       ├── find-msvc-tools v0.1.9
+│   │       └── shlex v1.3.0
+│   ├── num_cpus v1.17.0
+│   │   └── libc v0.2.186
+│   ├── prost v0.13.5
+│   │   ├── bytes v1.11.1
+│   │   └── prost-derive v0.13.5 (proc-macro)
+│   │       ├── anyhow v1.0.102
+│   │       ├── itertools v0.14.0
+│   │       │   └── either v1.15.0
+│   │       ├── proc-macro2 v1.0.106 (*)
+│   │       ├── quote v1.0.45 (*)
+│   │       └── syn v2.0.117 (*)
+│   ├── rand v0.8.6
+│   │   ├── libc v0.2.186
+│   │   ├── rand_chacha v0.3.1
+│   │   │   ├── ppv-lite86 v0.2.21
+│   │   │   │   └── zerocopy v0.8.48
+│   │   │   └── rand_core v0.6.4
+│   │   │       └── getrandom v0.2.17
+│   │   │           ├── cfg-if v1.0.4
+│   │   │           └── libc v0.2.186
+│   │   └── rand_core v0.6.4 (*)
+│   ├── rayon v1.12.0
+│   │   ├── either v1.15.0
+│   │   └── rayon-core v1.13.0
+│   │       ├── crossbeam-deque v0.8.6
+│   │       │   ├── crossbeam-epoch v0.9.18
+│   │       │   │   └── crossbeam-utils v0.8.21
+│   │       │   └── crossbeam-utils v0.8.21
+│   │       └── crossbeam-utils v0.8.21
+│   ├── serde v1.0.228 (*)
+│   ├── sha3 v0.10.9
+│   │   ├── digest v0.10.7
+│   │   │   ├── block-buffer v0.10.4
+│   │   │   │   └── generic-array v0.14.7
+│   │   │   │       └── typenum v1.20.0
+│   │   │   │       [build-dependencies]
+│   │   │   │       └── version_check v0.9.5
+│   │   │   └── crypto-common v0.1.7
+│   │   │       ├── generic-array v0.14.7 (*)
+│   │   │       └── typenum v1.20.0
+│   │   └── keccak v0.1.6
+│   ├── thiserror v2.0.18
+│   │   └── thiserror-impl v2.0.18 (proc-macro)
+│   │       ├── proc-macro2 v1.0.106 (*)
+│   │       ├── quote v1.0.45 (*)
+│   │       └── syn v2.0.117 (*)
+│   ├── tokio v1.52.1
+│   │   ├── bytes v1.11.1
+│   │   ├── libc v0.2.186
+│   │   ├── mio v1.2.0
+│   │   │   └── libc v0.2.186
+│   │   ├── parking_lot v0.12.5
+│   │   │   ├── lock_api v0.4.14
+│   │   │   │   └── scopeguard v1.2.0
+│   │   │   └── parking_lot_core v0.9.12
+│   │   │       ├── cfg-if v1.0.4
+│   │   │       ├── libc v0.2.186
+│   │   │       └── smallvec v1.15.1
+│   │   ├── pin-project-lite v0.2.17
+│   │   ├── signal-hook-registry v1.4.8
+│   │   │   ├── errno v0.3.14
+│   │   │   │   └── libc v0.2.186
+│   │   │   └── libc v0.2.186
+│   │   ├── socket2 v0.6.3
+│   │   │   └── libc v0.2.186
+│   │   └── tokio-macros v2.7.0 (proc-macro)
+│   │       ├── proc-macro2 v1.0.106 (*)
+│   │       ├── quote v1.0.45 (*)
+│   │       └── syn v2.0.117 (*)
+│   ├── tonic v0.12.3
+│   │   ├── async-stream v0.3.6
+│   │   │   ├── async-stream-impl v0.3.6 (proc-macro)
+│   │   │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │   │   ├── quote v1.0.45 (*)
+│   │   │   │   └── syn v2.0.117 (*)
+│   │   │   ├── futures-core v0.3.32
+│   │   │   └── pin-project-lite v0.2.17
+│   │   ├── async-trait v0.1.89 (proc-macro)
+│   │   │   ├── proc-macro2 v1.0.106 (*)
+│   │   │   ├── quote v1.0.45 (*)
+│   │   │   └── syn v2.0.117 (*)
+│   │   ├── axum v0.7.9
+│   │   │   ├── async-trait v0.1.89 (proc-macro) (*)
+│   │   │   ├── axum-core v0.4.5
+│   │   │   │   ├── async-trait v0.1.89 (proc-macro) (*)
+│   │   │   │   ├── bytes v1.11.1
+│   │   │   │   ├── futures-util v0.3.32
+│   │   │   │   │   ├── futures-core v0.3.32
+│   │   │   │   │   ├── futures-task v0.3.32
+│   │   │   │   │   ├── pin-project-lite v0.2.17
+│   │   │   │   │   └── slab v0.4.12
+│   │   │   │   ├── http v1.4.0
+│   │   │   │   │   ├── bytes v1.11.1
+│   │   │   │   │   └── itoa v1.0.18
+│   │   │   │   ├── http-body v1.0.1
+│   │   │   │   │   ├── bytes v1.11.1
+│   │   │   │   │   └── http v1.4.0 (*)
+│   │   │   │   ├── http-body-util v0.1.3
+│   │   │   │   │   ├── bytes v1.11.1
+│   │   │   │   │   ├── futures-core v0.3.32
+│   │   │   │   │   ├── http v1.4.0 (*)
+│   │   │   │   │   ├── http-body v1.0.1 (*)
+│   │   │   │   │   └── pin-project-lite v0.2.17
+│   │   │   │   ├── mime v0.3.17
+│   │   │   │   ├── pin-project-lite v0.2.17
+│   │   │   │   ├── rustversion v1.0.22 (proc-macro)
+│   │   │   │   ├── sync_wrapper v1.0.2
+│   │   │   │   ├── tower-layer v0.3.3
+│   │   │   │   └── tower-service v0.3.3
+│   │   │   ├── bytes v1.11.1
+│   │   │   ├── futures-util v0.3.32 (*)
+│   │   │   ├── http v1.4.0 (*)
+│   │   │   ├── http-body v1.0.1 (*)
+│   │   │   ├── http-body-util v0.1.3 (*)
+│   │   │   ├── itoa v1.0.18
+│   │   │   ├── matchit v0.7.3
+│   │   │   ├── memchr v2.8.0
+│   │   │   ├── mime v0.3.17
+│   │   │   ├── percent-encoding v2.3.2
+│   │   │   ├── pin-project-lite v0.2.17
+│   │   │   ├── rustversion v1.0.22 (proc-macro)
+│   │   │   ├── serde v1.0.228 (*)
+│   │   │   ├── sync_wrapper v1.0.2
+│   │   │   ├── tower v0.5.3
+│   │   │   │   ├── futures-core v0.3.32
+│   │   │   │   ├── futures-util v0.3.32 (*)
+│   │   │   │   ├── pin-project-lite v0.2.17
+│   │   │   │   ├── sync_wrapper v1.0.2
+│   │   │   │   ├── tower-layer v0.3.3
+│   │   │   │   └── tower-service v0.3.3
+│   │   │   ├── tower-layer v0.3.3
+│   │   │   └── tower-service v0.3.3
+│   │   ├── base64 v0.22.1
+│   │   ├── bytes v1.11.1
+│   │   ├── h2 v0.4.13
+│   │   │   ├── atomic-waker v1.1.2
+│   │   │   ├── bytes v1.11.1
+│   │   │   ├── fnv v1.0.7
+│   │   │   ├── futures-core v0.3.32
+│   │   │   ├── futures-sink v0.3.32
+│   │   │   ├── http v1.4.0 (*)
+│   │   │   ├── indexmap v2.14.0
+│   │   │   │   ├── equivalent v1.0.2
+│   │   │   │   └── hashbrown v0.17.0
+│   │   │   ├── slab v0.4.12
+│   │   │   ├── tokio v1.52.1 (*)
+│   │   │   ├── tokio-util v0.7.18
+│   │   │   │   ├── bytes v1.11.1
+│   │   │   │   ├── futures-core v0.3.32
+│   │   │   │   ├── futures-sink v0.3.32
+│   │   │   │   ├── pin-project-lite v0.2.17
+│   │   │   │   └── tokio v1.52.1 (*)
+│   │   │   └── tracing v0.1.44
+│   │   │       ├── pin-project-lite v0.2.17
+│   │   │       ├── tracing-attributes v0.1.31 (proc-macro)
+│   │   │       │   ├── proc-macro2 v1.0.106 (*)
+│   │   │       │   ├── quote v1.0.45 (*)
+│   │   │       │   └── syn v2.0.117 (*)
+│   │   │       └── tracing-core v0.1.36
+│   │   │           └── once_cell v1.21.4
+│   │   ├── http v1.4.0 (*)
+│   │   ├── http-body v1.0.1 (*)
+│   │   ├── http-body-util v0.1.3 (*)
+│   │   ├── hyper v1.9.0
+│   │   │   ├── atomic-waker v1.1.2
+│   │   │   ├── bytes v1.11.1
+│   │   │   ├── futures-channel v0.3.32
+│   │   │   │   └── futures-core v0.3.32
+│   │   │   ├── futures-core v0.3.32
+│   │   │   ├── h2 v0.4.13 (*)
+│   │   │   ├── http v1.4.0 (*)
+│   │   │   ├── http-body v1.0.1 (*)
+│   │   │   ├── httparse v1.10.1
+│   │   │   ├── httpdate v1.0.3
+│   │   │   ├── itoa v1.0.18
+│   │   │   ├── pin-project-lite v0.2.17
+│   │   │   ├── smallvec v1.15.1
+│   │   │   ├── tokio v1.52.1 (*)
+│   │   │   └── want v0.3.1
+│   │   │       └── try-lock v0.2.5
+│   │   ├── hyper-timeout v0.5.2
+│   │   │   ├── hyper v1.9.0 (*)
+│   │   │   ├── hyper-util v0.1.20
+│   │   │   │   ├── bytes v1.11.1
+│   │   │   │   ├── futures-channel v0.3.32 (*)
+│   │   │   │   ├── futures-util v0.3.32 (*)
+│   │   │   │   ├── http v1.4.0 (*)
+│   │   │   │   ├── http-body v1.0.1 (*)
+│   │   │   │   ├── hyper v1.9.0 (*)
+│   │   │   │   ├── libc v0.2.186
+│   │   │   │   ├── pin-project-lite v0.2.17
+│   │   │   │   ├── socket2 v0.6.3 (*)
+│   │   │   │   ├── tokio v1.52.1 (*)
+│   │   │   │   ├── tower-service v0.3.3
+│   │   │   │   └── tracing v0.1.44 (*)
+│   │   │   ├── pin-project-lite v0.2.17
+│   │   │   ├── tokio v1.52.1 (*)
+│   │   │   └── tower-service v0.3.3
+│   │   ├── hyper-util v0.1.20 (*)
+│   │   ├── percent-encoding v2.3.2
+│   │   ├── pin-project v1.1.11
+│   │   │   └── pin-project-internal v1.1.11 (proc-macro)
+│   │   │       ├── proc-macro2 v1.0.106 (*)
+│   │   │       ├── quote v1.0.45 (*)
+│   │   │       └── syn v2.0.117 (*)
+│   │   ├── prost v0.13.5 (*)
+│   │   ├── socket2 v0.5.10
+│   │   │   └── libc v0.2.186
+│   │   ├── tokio v1.52.1 (*)
+│   │   ├── tokio-stream v0.1.18
+│   │   │   ├── futures-core v0.3.32
+│   │   │   ├── pin-project-lite v0.2.17
+│   │   │   └── tokio v1.52.1 (*)
+│   │   ├── tower v0.4.13
+│   │   │   ├── futures-core v0.3.32
+│   │   │   ├── futures-util v0.3.32 (*)
+│   │   │   ├── indexmap v1.9.3
+│   │   │   │   └── hashbrown v0.12.3
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── autocfg v1.5.0
+│   │   │   ├── pin-project v1.1.11 (*)
+│   │   │   ├── pin-project-lite v0.2.17
+│   │   │   ├── rand v0.8.6 (*)
+│   │   │   ├── slab v0.4.12
+│   │   │   ├── tokio v1.52.1 (*)
+│   │   │   ├── tokio-util v0.7.18 (*)
+│   │   │   ├── tower-layer v0.3.3
+│   │   │   ├── tower-service v0.3.3
+│   │   │   └── tracing v0.1.44 (*)
+│   │   ├── tower-layer v0.3.3
+│   │   ├── tower-service v0.3.3
+│   │   └── tracing v0.1.44 (*)
+│   └── tracing v0.1.44 (*)
+│   [build-dependencies]
+│   └── tonic-build v0.12.3
+│       ├── prettyplease v0.2.37
+│       │   ├── proc-macro2 v1.0.106 (*)
+│       │   └── syn v2.0.117 (*)
+│       ├── proc-macro2 v1.0.106 (*)
+│       ├── prost-build v0.13.5
+│       │   ├── heck v0.5.0
+│       │   ├── itertools v0.14.0 (*)
+│       │   ├── log v0.4.29
+│       │   ├── multimap v0.10.1
+│       │   ├── once_cell v1.21.4
+│       │   ├── petgraph v0.7.1
+│       │   │   ├── fixedbitset v0.5.7
+│       │   │   └── indexmap v2.14.0
+│       │   │       ├── equivalent v1.0.2
+│       │   │       └── hashbrown v0.17.0
+│       │   ├── prettyplease v0.2.37 (*)
+│       │   ├── prost v0.13.5
+│       │   │   ├── bytes v1.11.1
+│       │   │   └── prost-derive v0.13.5 (proc-macro) (*)
+│       │   ├── prost-types v0.13.5
+│       │   │   └── prost v0.13.5 (*)
+│       │   ├── regex v1.12.3
+│       │   │   ├── regex-automata v0.4.14
+│       │   │   │   └── regex-syntax v0.8.10
+│       │   │   └── regex-syntax v0.8.10
+│       │   ├── syn v2.0.117 (*)
+│       │   └── tempfile v3.27.0
+│       │       ├── fastrand v2.4.1
+│       │       ├── getrandom v0.4.2
+│       │       │   ├── cfg-if v1.0.4
+│       │       │   └── libc v0.2.186
+│       │       ├── once_cell v1.21.4
+│       │       └── rustix v1.1.4
+│       │           ├── bitflags v2.11.1
+│       │           └── linux-raw-sys v0.12.1
+│       ├── prost-types v0.13.5 (*)
+│       ├── quote v1.0.45 (*)
+│       └── syn v2.0.117 (*)
+├── evm-relation v0.1.0 (/crates/evm-relation)
+│   ├── bincode v2.0.1
+│   │   ├── bincode_derive v2.0.1 (proc-macro)
+│   │   │   └── virtue v0.0.18
+│   │   └── unty v0.0.4
+│   ├── chrono v0.4.44
+│   │   ├── iana-time-zone v0.1.65
+│   │   ├── num-traits v0.2.19
+│   │   │   [build-dependencies]
+│   │   │   └── autocfg v1.5.0
+│   │   └── serde v1.0.228 (*)
+│   ├── devirgo v0.1.0 (/crates/devirgo) (*)
+│   ├── hex v0.4.3
+│   ├── hostname v0.4.2
+│   │   ├── cfg-if v1.0.4
+│   │   └── libc v0.2.186
+│   ├── rand v0.8.6 (*)
+│   ├── rand_chacha v0.3.1 (*)
+│   ├── serde v1.0.228 (*)
+│   ├── serde_bytes v0.11.19
+│   │   └── serde_core v1.0.228
+│   ├── serde_json v1.0.149
+│   │   ├── itoa v1.0.18
+│   │   ├── memchr v2.8.0
+│   │   ├── serde_core v1.0.228
+│   │   └── zmij v1.0.21
+│   ├── sha3 v0.10.9 (*)
+│   └── thiserror v1.0.69
+│       └── thiserror-impl v1.0.69 (proc-macro)
+│           ├── proc-macro2 v1.0.106 (*)
+│           ├── quote v1.0.45 (*)
+│           └── syn v2.0.117 (*)
+├── neo-ajtai v0.1.0 (/nightstream/crates/neo-ajtai)
+│   ├── neo-ccs v0.1.0 (/nightstream/crates/neo-ccs)
+│   │   ├── neo-math v0.1.0 (/nightstream/crates/neo-math)
+│   │   │   ├── p3-field v0.5.1
+│   │   │   │   ├── itertools v0.14.0
+│   │   │   │   │   └── either v1.15.0
+│   │   │   │   ├── num-bigint v0.4.6
+│   │   │   │   │   ├── num-integer v0.1.46
+│   │   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   │   └── num-traits v0.2.19 (*)
+│   │   │   │   ├── p3-maybe-rayon v0.5.3
+│   │   │   │   ├── p3-util v0.5.3
+│   │   │   │   │   ├── serde v1.0.228 (*)
+│   │   │   │   │   └── transpose v0.2.3
+│   │   │   │   │       ├── num-integer v0.1.46 (*)
+│   │   │   │   │       └── strength_reduce v0.2.4
+│   │   │   │   ├── paste v1.0.15 (proc-macro)
+│   │   │   │   ├── rand v0.10.1
+│   │   │   │   │   └── rand_core v0.10.1
+│   │   │   │   ├── serde v1.0.228 (*)
+│   │   │   │   └── tracing v0.1.44 (*)
+│   │   │   ├── p3-goldilocks v0.5.1
+│   │   │   │   ├── num-bigint v0.4.6 (*)
+│   │   │   │   ├── p3-challenger v0.5.1
+│   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   ├── p3-maybe-rayon v0.5.3
+│   │   │   │   │   ├── p3-monty-31 v0.5.1
+│   │   │   │   │   │   ├── itertools v0.14.0 (*)
+│   │   │   │   │   │   ├── num-bigint v0.4.6 (*)
+│   │   │   │   │   │   ├── p3-dft v0.5.1
+│   │   │   │   │   │   │   ├── itertools v0.14.0 (*)
+│   │   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-matrix v0.5.1
+│   │   │   │   │   │   │   │   ├── itertools v0.14.0 (*)
+│   │   │   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   │   │   ├── p3-maybe-rayon v0.5.3
+│   │   │   │   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   │   │   │   ├── rand v0.10.1 (*)
+│   │   │   │   │   │   │   │   ├── serde v1.0.228 (*)
+│   │   │   │   │   │   │   │   └── tracing v0.1.44 (*)
+│   │   │   │   │   │   │   ├── p3-maybe-rayon v0.5.3
+│   │   │   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   │   │   ├── spin v0.10.0
+│   │   │   │   │   │   │   │   └── lock_api v0.4.14 (*)
+│   │   │   │   │   │   │   └── tracing v0.1.44 (*)
+│   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   ├── p3-matrix v0.5.1 (*)
+│   │   │   │   │   │   ├── p3-maybe-rayon v0.5.3
+│   │   │   │   │   │   ├── p3-mds v0.5.1
+│   │   │   │   │   │   │   ├── p3-dft v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-symmetric v0.5.1
+│   │   │   │   │   │   │   │   ├── itertools v0.14.0 (*)
+│   │   │   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   │   │   │   └── serde v1.0.228 (*)
+│   │   │   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   │   │   └── rand v0.10.1 (*)
+│   │   │   │   │   │   ├── p3-poseidon1 v0.5.1
+│   │   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-symmetric v0.5.1 (*)
+│   │   │   │   │   │   │   └── rand v0.10.1 (*)
+│   │   │   │   │   │   ├── p3-poseidon2 v0.5.1
+│   │   │   │   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-mds v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-symmetric v0.5.1 (*)
+│   │   │   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   │   │   └── rand v0.10.1 (*)
+│   │   │   │   │   │   ├── p3-symmetric v0.5.1 (*)
+│   │   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   │   ├── paste v1.0.15 (proc-macro)
+│   │   │   │   │   │   ├── rand v0.10.1 (*)
+│   │   │   │   │   │   ├── serde v1.0.228 (*)
+│   │   │   │   │   │   ├── spin v0.10.0 (*)
+│   │   │   │   │   │   └── tracing v0.1.44 (*)
+│   │   │   │   │   ├── p3-symmetric v0.5.1 (*)
+│   │   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   │   └── tracing v0.1.44 (*)
+│   │   │   │   ├── p3-dft v0.5.1 (*)
+│   │   │   │   ├── p3-field v0.5.1 (*)
+│   │   │   │   ├── p3-mds v0.5.1 (*)
+│   │   │   │   ├── p3-poseidon1 v0.5.1 (*)
+│   │   │   │   ├── p3-poseidon2 v0.5.1 (*)
+│   │   │   │   ├── p3-symmetric v0.5.1 (*)
+│   │   │   │   ├── p3-util v0.5.3 (*)
+│   │   │   │   ├── paste v1.0.15 (proc-macro)
+│   │   │   │   ├── rand v0.10.1 (*)
+│   │   │   │   └── serde v1.0.228 (*)
+│   │   │   ├── p3-matrix v0.5.1 (*)
+│   │   │   ├── rand v0.9.4
+│   │   │   │   ├── rand_chacha v0.9.0
+│   │   │   │   │   ├── ppv-lite86 v0.2.21 (*)
+│   │   │   │   │   └── rand_core v0.9.5
+│   │   │   │   │       └── getrandom v0.3.4
+│   │   │   │   │           ├── cfg-if v1.0.4
+│   │   │   │   │           └── libc v0.2.186
+│   │   │   │   └── rand_core v0.9.5 (*)
+│   │   │   ├── rand_chacha v0.9.0 (*)
+│   │   │   ├── subtle v2.6.1
+│   │   │   └── thiserror v2.0.18 (*)
+│   │   ├── neo-params v0.1.0 (/nightstream/crates/neo-params)
+│   │   │   ├── serde v1.0.228 (*)
+│   │   │   └── thiserror v2.0.18 (*)
+│   │   ├── once_cell v1.21.4
+│   │   ├── p3-field v0.5.1 (*)
+│   │   ├── p3-goldilocks v0.5.1 (*)
+│   │   ├── p3-matrix v0.5.1 (*)
+│   │   ├── p3-poseidon2 v0.5.1 (*)
+│   │   ├── p3-symmetric v0.5.1 (*)
+│   │   ├── rand v0.9.4 (*)
+│   │   ├── rand_chacha v0.9.0 (*)
+│   │   ├── rand_chacha v0.10.0
+│   │   │   ├── ppv-lite86 v0.2.21 (*)
+│   │   │   └── rand_core v0.10.1
+│   │   ├── rayon v1.12.0 (*)
+│   │   ├── serde v1.0.228 (*)
+│   │   ├── thiserror v2.0.18 (*)
+│   │   └── tracing v0.1.44 (*)
+│   ├── neo-math v0.1.0 (/nightstream/crates/neo-math) (*)
+│   ├── neo-params v0.1.0 (/nightstream/crates/neo-params) (*)
+│   ├── p3-field v0.5.1 (*)
+│   ├── p3-goldilocks v0.5.1 (*)
+│   ├── p3-matrix v0.5.1 (*)
+│   ├── rand v0.9.4 (*)
+│   ├── rand_chacha v0.9.0 (*)
+│   ├── rayon v1.12.0 (*)
+│   ├── serde v1.0.228 (*)
+│   └── thiserror v2.0.18 (*)
+├── neo-ccs v0.1.0 (/nightstream/crates/neo-ccs) (*)
+├── neo-math v0.1.0 (/nightstream/crates/neo-math) (*)
+├── neo-params v0.1.0 (/nightstream/crates/neo-params) (*)
+├── neo-reductions v0.1.0 (/nightstream/crates/neo-reductions)
+│   ├── bincode v1.3.3 (*)
+│   ├── neo-ajtai v0.1.0 (/nightstream/crates/neo-ajtai) (*)
+│   ├── neo-ccs v0.1.0 (/nightstream/crates/neo-ccs) (*)
+│   ├── neo-math v0.1.0 (/nightstream/crates/neo-math) (*)
+│   ├── neo-params v0.1.0 (/nightstream/crates/neo-params) (*)
+│   ├── neo-transcript v0.1.0 (/nightstream/crates/neo-transcript)
+│   │   ├── neo-ccs v0.1.0 (/nightstream/crates/neo-ccs) (*)
+│   │   ├── neo-math v0.1.0 (/nightstream/crates/neo-math) (*)
+│   │   ├── p3-field v0.5.1 (*)
+│   │   ├── p3-goldilocks v0.5.1 (*)
+│   │   ├── p3-symmetric v0.5.1 (*)
+│   │   ├── rand v0.9.4 (*)
+│   │   └── rand_chacha v0.9.0 (*)
+│   ├── p3-challenger v0.5.1 (*)
+│   ├── p3-field v0.5.1 (*)
+│   ├── p3-goldilocks v0.5.1 (*)
+│   ├── p3-matrix v0.5.1 (*)
+│   ├── p3-poseidon2 v0.5.1 (*)
+│   ├── p3-symmetric v0.5.1 (*)
+│   ├── rand v0.9.4 (*)
+│   ├── rand_chacha v0.9.0 (*)
+│   ├── rand_chacha v0.10.0 (*)
+│   ├── rayon v1.12.0 (*)
+│   ├── serde v1.0.228 (*)
+│   └── thiserror v2.0.18 (*)
+├── neo-transcript v0.1.0 (/nightstream/crates/neo-transcript) (*)
+├── p3-field v0.5.1 (*)
+├── rand_chacha v0.9.0 (*)
+├── rand_core v0.9.5 (*)
+├── serde v1.0.228 (*)
+└── serde_json v1.0.149 (*)

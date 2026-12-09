@@ -1,0 +1,41 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/baseline-harness/Cargo.toml
+workspace: /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/Cargo.toml
+   Compiling proc-macro2 v1.0.106
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling generic-array v0.14.7
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling cc v1.2.61
+   Compiling pkg-config v0.3.33
+   Compiling vcpkg v0.2.15
+   Compiling typenum v1.20.0
+   Compiling openssl-sys v0.9.114
+   Compiling syn v2.0.117
+   Compiling libc v0.2.186
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling foreign-types-shared v0.1.1
+   Compiling openssl v0.10.78
+   Compiling thiserror v1.0.69
+   Compiling cfg-if v1.0.4
+   Compiling foreign-types v0.3.2
+   Compiling digest v0.10.7
+   Compiling openssl-macros v0.1.1
+   Compiling thiserror-impl v1.0.69
+   Compiling cpufeatures v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling bitflags v2.11.1
+   Compiling sha2 v0.10.9
+   Compiling pq-signing v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/pq-signing)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.26s
+     Running unittests src/lib.rs (target/debug/deps/pq_signing-ba8cd164f424b02b)
+
+running 2 tests
+test committee::tests::rejects_duplicate_wrong_algorithm_and_noncanonical_public_keys ... ok
+test committee::tests::verifies_every_signature_against_its_configured_member_and_original_message ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.02s
+

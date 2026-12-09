@@ -1,0 +1,101 @@
+P2.2: genuine pinned Euclidean SIS estimator, one local run
+
+Read estimates.json for unmodified stdout, calls.csv for each raw timing/flag and
+Table S3 difference, and run.json for the scope. Fifteen calls return finite
+costs; all three m=8192 calls return +Infinity. No lattice was reduced. All
+widths and the gamma_ext/B2 norm budgets are assumptions, not measured or
+verifier-enforced parameters. No P128, structured Module-SIS or bridge hardness
+claim follows. Default MATZOV is not the Table S3 Core-SVP model.
+
+Stable reference: ../../20261204T173502Z-fgcs-closure/estimator/ contains the
+pinned Git ZIP, frozen source, official registry index/manifest and S3 table
+comparison. This new capture does not alter that earlier, explicitly model-only
+record. The accepted run read a byte-identical copy of the current repository
+scripts. Exact source and runtime identities are in run.json and
+provision/measurements.json. The large OCI blobs and extracted tree were
+transient. No container daemon, privileged mount or global install was used.
+
+Verify this capture, from this directory:
+  sha256sum -c SHA256SUMS
+
+To recompute the comparison without running Sage or rewriting this evidence,
+in bash, use a fresh authorized capture-local scratch directory:
+  H=$PWD; F=$(realpath ../../20261204T173502Z-fgcs-closure/estimator)
+  S=$(mktemp -d "$H/.replay.XXXXXXXX"); chmod 700 "$S"
+  cp "$H"/{estimates.json,stderr.log,summarize.py} "$S/"
+  python3 -B "$S/summarize.py" "$F" && cmp "$S/calls.csv" "$H/calls.csv"
+Comparison arithmetic does not run the upstream estimator again.
+
+Exact runtime replay (Linux x86_64, rootless bwrap, one allocated logical CPU).
+Obtain authorization and reserve resources first. Use a fresh, empty S separate
+from all frozen output, and a fresh output directory. This procedure assumes
+GNU tar, bwrap, pigz, jq, Python >=3.13 for inventory's stream=True, and the
+owner's CPU lock. CPU 0 was used here. Do not overlap timed work. Keep >=2 GiB
+disk and >=1.1 GiB host RAM free. Check current headroom independently; do not
+substitute an unverified system Sage, script or wheel. Do not access Docker
+credentials/sockets. Run only these six scenarios, once, if provisioned:
+
+  H=$PWD; F=$(realpath ../../20261204T173502Z-fgcs-closure/estimator)
+  M="$F/registry-manifest.json"; L="$F/../scratch/cpu.lock"
+  S=$(mktemp -d "$H/.runtime.XXXXXXXX"); chmod 700 "$S"
+  cp "$H/provision/"{fetch.py,inventory.py,select_members.py,guard.py,extract.sh,launch.sh} "$S/"
+  cp "$H/provision/oci-config.json" "$S/config.json"
+  (cd "$F" && sha256sum -c SHA256SUMS)
+
+Only the following OPTIONAL acquisition line requires network. Prefer an
+already provisioned scratch containing <digest>.tgz for each unique layer.
+The acquisition script verifies every compressed hash, including cached blobs.
+It uses anonymous HTTPS pull scope, not a login or local token. The unique
+layer payload is 1470448953 bytes (nine blobs for ten layer entries).
+  nice -n 15 taskset -c 0 python3 -B "$S/fetch.py" "$M" "$S"
+
+Verify compressed bytes offline, including for a pre-provisioned scratch:
+  (cd "$S" && jq -r '.layers[] | .digest | ltrimstr("sha256:") | "\(.)  \(.).tgz"' "$M" | sort -u | sha256sum -c -)
+
+All remaining preparation and execution can run offline. The captured packed
+and full uncompressed digests are in provision/layers.json; a gzip ISIZE
+trailer alone was NOT taken as proof of uncompressed size. Inventory authenticates
+every complete diff ID before any package file is extracted. Only the exact
+selected final members are extracted; the selector checks the 3 GiB peak
+projection, records its name-list hashes and refuses whiteouts. The source
+image contains no whiteouts. File counts/bytes are in provision/selection.json.
+Do not raise a failed resource gate.
+
+  B=(/usr/bin/bwrap --unshare-all --unshare-user --disable-userns --cap-drop ALL
+     --die-with-parent --new-session --clearenv --setenv PATH /usr/bin:/bin
+     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib
+     --symlink usr/lib64 /lib64 --proc /proc --dev /dev)
+  flock -x "$L" nice -n 15 taskset -c 0 prlimit --as=536870912 --cpu=180 -- \
+    "${B[@]}" --ro-bind "$M" /manifest --bind "$S" /scratch -- \
+    /usr/bin/python3 -B /scratch/inventory.py /manifest /scratch
+  taskset -c 0 prlimit --as=402653184 -- python3 -B "$S/select_members.py" "$S"
+  mkdir -p "$S/rootfs"/{dev,proc,tmp,work,observer} "$S"/{work,observer,result}
+  flock -x "$L" python3 -B "$S/guard.py" "$S/resource-extract.json" \
+    nice -n 12 taskset -c 0 prlimit --as=402653184 --cpu=120 --core=0 -- \
+    "${B[@]}" --ro-bind "$M" /manifest --ro-bind "$S" /archive \
+    --bind "$S/rootfs" /out -- /bin/sh /archive/extract.sh /archive /manifest
+  cp "$F/source/"{run_revision_sis_estimator.py,revision_ledger.py} "$S/work/"
+  cp "$F"/lattice-estimator-67e4e7d7f658b572128c22698a0fb6226e1e8358.zip "$S/work/upstream.zip"
+  cp "$H/provision/inside.sh" "$H/sitecustomize.py" "$S/observer/"
+  /bin/bash "$S/launch.sh" "$S" "$S/result" "$L"
+  cp "$H/summarize.py" "$S/result/"; python3 -B "$S/result/summarize.py" "$F"
+
+The launch uses the official image's /usr/bin/sage -python dispatcher, read-only
+selected root and inputs, a private 64 MiB /tmp, no host /home, no network
+interfaces except loopback, no effective capabilities, and no_new_privs. Native
+numeric threads were set to one. Monitored descendant RSS and host memory/disk
+have separate stop conditions; the 3 GiB per-process virtual limit is NOT a RAM
+consumption figure. The accepted run's resource-run.json is sampled; GNU time's
+outer max RSS does not measure the nested Sage worker. The initial bounded
+non-result and the reason for separating virtual and resident budgets are in
+provision/preflight.json. No failed invocation was counted as a result.
+
+sitecustomize.py is the observation-only Python startup hook for the named
+runner. It uses CPython's local line events on the hash-pinned sage_run function
+and never replaces any estimator call, cost function, SciPy or Sage arithmetic.
+Uninstrumented source-zip execution in a separately authenticated complete Sage
+10.10 environment remains a valid independent cost replay. Calls are deliberately
+in the runner's fixed order, including its caches; timings are not benchmarks of
+BKZ or multiple independent cold starts. Two sub-millisecond calls had an
+observed zero process-CPU delta, retained literally. Wall times are not expected
+to match on replay. Remove only your own transient scratch after saving results.

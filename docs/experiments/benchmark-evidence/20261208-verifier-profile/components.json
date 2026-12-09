@@ -1,0 +1,197 @@
+{
+  "tgk-amb-fixed": {
+    "samples_total": 144202,
+    "samples_inside_verify": 122150,
+    "components_pct_of_verify": {
+      "absorb circuit into transcript (SHAKE256 over the circuit encoding)": 72.6,
+      "GKR layer loop: wiring predicates and per-layer checks (inlined)": 20.92,
+      "GKR sumcheck rounds": 2.77,
+      "validate circuit wiring": 2.24,
+      "tensor opening check": 0.69,
+      "Merkle / SHAKE256 hashing": 0.51,
+      "DEEP / quotient identities": 0.14,
+      "decode frame": 0.06,
+      "allocation, copy and drop": 0.04,
+      "input MLE / public-input evaluation": 0.02,
+      "unattributed": 0.01,
+      "verify body (self time)": 0.0,
+      "kernel or unresolved frames": 0.0,
+      "field arithmetic (direct)": 0.0
+    },
+    "samples_outside_verify": 22052,
+    "accepted_runs": 10,
+    "verify_ms": [
+      2237.644577,
+      2265.82292,
+      2314.041126,
+      2340.7996089999997,
+      2344.497348,
+      2406.218869,
+      2453.0566089999998,
+      2561.92893,
+      2613.97013,
+      2927.4351589999997
+    ]
+  },
+  "gkr-amb-fixed": {
+    "samples_total": 278372,
+    "samples_inside_verify": 258682,
+    "components_pct_of_verify": {
+      "statement hash of circuit and inputs (compute_statement_hash; binding and again inside the verifier)": 77.82,
+      "GKR sumcheck rounds": 10.87,
+      "GKR layer loop: wiring predicates and per-layer checks (inlined)": 9.92,
+      "validate circuit wiring": 0.92,
+      "allocation, copy and drop": 0.28,
+      "Merkle / SHAKE256 hashing": 0.17,
+      "unattributed": 0.01,
+      "input MLE / public-input evaluation": 0.01,
+      "tensor opening check": 0.0,
+      "verify body (self time)": 0.0,
+      "kernel or unresolved frames": 0.0
+    },
+    "samples_outside_verify": 19690,
+    "accepted_runs": 10,
+    "verify_ms": [
+      4896.665997,
+      5027.340311999999,
+      5046.9775420000005,
+      5072.597791,
+      5089.688792000001,
+      5095.998573,
+      5169.735578,
+      5186.656458,
+      5428.187846,
+      5761.690838
+    ]
+  },
+  "rsg-basic-d6": {
+    "samples_total": 52295,
+    "samples_inside_verify": 47060,
+    "components_pct_of_verify": {
+      "absorb circuit into transcript (SHAKE256 over the circuit encoding)": 49.75,
+      "GKR layer loop: wiring predicates and per-layer checks (inlined)": 37.07,
+      "FRI": 9.25,
+      "GKR sumcheck rounds": 1.68,
+      "validate circuit wiring": 1.4,
+      "Merkle / SHAKE256 hashing": 0.69,
+      "input MLE / public-input evaluation": 0.05,
+      "allocation, copy and drop": 0.04,
+      "unattributed": 0.03,
+      "decode frame": 0.03,
+      "verify body (self time)": 0.01,
+      "field arithmetic (direct)": 0.01
+    },
+    "samples_outside_verify": 5235,
+    "accepted_runs": 10,
+    "verify_ms": [
+      923.157275,
+      926.315458,
+      926.796006,
+      927.81489,
+      927.9924139999999,
+      928.179522,
+      941.77873,
+      946.267332,
+      967.155727,
+      1007.1220119999999
+    ]
+  },
+  "rsg-amb-fixed": {
+    "samples_total": 181268,
+    "samples_inside_verify": 161982,
+    "components_pct_of_verify": {
+      "absorb circuit into transcript (SHAKE256 over the circuit encoding)": 52.36,
+      "GKR layer loop: wiring predicates and per-layer checks (inlined)": 40.69,
+      "FRI": 2.95,
+      "GKR sumcheck rounds": 2.02,
+      "validate circuit wiring": 1.4,
+      "Merkle / SHAKE256 hashing": 0.48,
+      "decode frame": 0.03,
+      "allocation, copy and drop": 0.03,
+      "input MLE / public-input evaluation": 0.03,
+      "unattributed": 0.0,
+      "verify body (self time)": 0.0,
+      "field arithmetic (direct)": 0.0
+    },
+    "samples_outside_verify": 19286,
+    "accepted_runs": 10,
+    "verify_ms": [
+      3010.5191370000002,
+      3076.43229,
+      3102.768845,
+      3146.971291,
+      3230.237754,
+      3289.259521,
+      3314.64345,
+      3323.233522,
+      3329.555236,
+      3633.574877
+    ]
+  },
+  "tgk-amb-d6": {
+    "samples_total": 234375,
+    "samples_inside_verify": 203278,
+    "components_pct_of_verify": {
+      "absorb circuit into transcript (SHAKE256 over the circuit encoding)": 74.89,
+      "GKR layer loop: wiring predicates and per-layer checks (inlined)": 20.35,
+      "validate circuit wiring": 1.83,
+      "GKR sumcheck rounds": 1.7,
+      "Merkle / SHAKE256 hashing": 0.51,
+      "tensor opening check": 0.47,
+      "DEEP / quotient identities": 0.16,
+      "allocation, copy and drop": 0.03,
+      "decode frame": 0.03,
+      "input MLE / public-input evaluation": 0.01,
+      "unattributed": 0.01,
+      "verify body (self time)": 0.0,
+      "kernel or unresolved frames": 0.0
+    },
+    "samples_outside_verify": 31097,
+    "accepted_runs": 10,
+    "verify_ms": [
+      4024.6632709999994,
+      4027.4757470000004,
+      4049.6356020000003,
+      4052.832072,
+      4053.8068689999996,
+      4068.503974,
+      4075.8631579999997,
+      4089.3736690000005,
+      4098.277988000001,
+      4134.778669
+    ]
+  },
+  "tgk-amb-d8": {
+    "samples_total": 265919,
+    "samples_inside_verify": 230617,
+    "components_pct_of_verify": {
+      "absorb circuit into transcript (SHAKE256 over the circuit encoding)": 75.18,
+      "GKR layer loop: wiring predicates and per-layer checks (inlined)": 20.39,
+      "validate circuit wiring": 1.87,
+      "GKR sumcheck rounds": 1.47,
+      "Merkle / SHAKE256 hashing": 0.45,
+      "tensor opening check": 0.41,
+      "DEEP / quotient identities": 0.14,
+      "decode frame": 0.03,
+      "allocation, copy and drop": 0.03,
+      "input MLE / public-input evaluation": 0.01,
+      "verify body (self time)": 0.01,
+      "unattributed": 0.01,
+      "kernel or unresolved frames": 0.0
+    },
+    "samples_outside_verify": 35302,
+    "accepted_runs": 10,
+    "verify_ms": [
+      4520.512651,
+      4537.910882,
+      4557.11226,
+      4570.141748,
+      4586.229814,
+      4605.01999,
+      4665.972449,
+      4672.2112720000005,
+      4704.984853,
+      4727.649694
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "folding": {
+    "pairwise_unit_candidate": "X^j for 0 <= j < 8192 (signed monomials only); not the deployed challenge",
+    "degree": 4096,
+    "crt_primes": [
+      "18446744073709436929",
+      "18446744073709608961"
+    ],
+    "primitive_roots": [
+      "5975861664659593359",
+      "7504266935598476853"
+    ],
+    "possible_uniform_single_draws": 8192,
+    "single_draw_entropy_bits": 13,
+    "any_pairwise_unit_set_cardinality_upper_bound": "18446744073709436929",
+    "centered_inverse_of_two": "-170141183460468702845087966386041360384",
+    "signed_four_digit_interval": [
+      "-9223512776490647552",
+      "9223231297218904063"
+    ],
+    "scalar_residual_max_abs_over_digit_box": {
+      "add": "21267972456064148126639405728863813630",
+      "sub": "21267972456064148126639687208135557119",
+      "mul": "106341160394150362213203926858709598208"
+    },
+    "enforced_by_p128_verifier": false,
+    "extractor_time_or_norm_loss_established": false
+  },
+  "qrom": {
+    "scope": "Sensitivity of the manuscript expression only; neither scenario establishes RBR knowledge. One field draw is not a bound for all challenges. No bound on the composed advantage.",
+    "scenarios": {
+      "coarse_budget": {
+        "largest_integer_C_for_compiler_term_alone": 65535,
+        "C_equals_65536_meets_target": false
+      },
+      "illustrative_fri_sum_plus_one_field_draw": {
+        "largest_integer_C_for_compiler_term_alone": 246691,
+        "C_equals_65536_meets_target": true
+      }
+    }
+  },
+  "gkr_observations": {
+    "6": {
+      "samples": 10,
+      "sha3_256": "f159cb3a6a248a9a2f7b9da39a5f861f0b0bd57fb9f5c4f1523554c68fdf0545",
+      "bytes": 392317,
+      "zero_bytes": 215776,
+      "nonzero_bytes": 176541,
+      "modeled_data_floor_component_10z_40nz": 9219400,
+      "gkr_generation_after_evaluation_median_ms": 963.1711170000001
+    },
+    "8": {
+      "samples": 10,
+      "sha3_256": "dcf1f2497f22c748cd0a484569df2f212bcbd2b2bd204bce3a06d957eff9a850",
+      "bytes": 406285,
+      "zero_bytes": 223854,
+      "nonzero_bytes": 182431,
+      "modeled_data_floor_component_10z_40nz": 9535780,
+      "gkr_generation_after_evaluation_median_ms": 1452.1580334999999
+    }
+  },
+  "policy": {
+    "scope": "Counterfactual component accounting; 0 transmitted bytes for trusted context is not 0 distribution cost. A digest is useful only if the verifier derives or authenticates the descriptor and binds both the proof and signed payload to it.",
+    "original_statement_widths": [
+      2,
+      64,
+      8,
+      8,
+      32,
+      32,
+      64,
+      8,
+      64
+    ],
+    "current_v1_tail_bytes": 104,
+    "actual_descriptor_transfer_bytes": null,
+    "rows": [
+      {
+        "batch": 1,
+        "within_reference_domain": true,
+        "modeled_component_bytes_pinned_external_context": 3472915,
+        "same_policy_64_byte_digest_once": 3472979,
+        "digest_once_per_transfer": 3472979,
+        "shared_digest_increment_bytes_per_transfer": "64"
+      },
+      {
+        "batch": 4,
+        "within_reference_domain": true,
+        "modeled_component_bytes_pinned_external_context": 3473761,
+        "same_policy_64_byte_digest_once": 3473825,
+        "digest_once_per_transfer": 3474017,
+        "shared_digest_increment_bytes_per_transfer": "16"
+      },
+      {
+        "batch": 16,
+        "within_reference_domain": false,
+        "modeled_component_bytes_pinned_external_context": 4011765,
+        "same_policy_64_byte_digest_once": 4011829,
+        "digest_once_per_transfer": 4012789,
+        "shared_digest_increment_bytes_per_transfer": "4"
+      },
+      {
+        "batch": 64,
+        "within_reference_domain": false,
+        "modeled_component_bytes_pinned_external_context": 4597553,
+        "same_policy_64_byte_digest_once": 4597617,
+        "digest_once_per_transfer": 4601649,
+        "shared_digest_increment_bytes_per_transfer": "1"
+      }
+    ]
+  }
+}

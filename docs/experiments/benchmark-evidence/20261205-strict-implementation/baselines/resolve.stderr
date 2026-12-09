@@ -1,0 +1,7 @@
+     Locking 6 packages to latest compatible versions
+      Adding neo-ajtai v0.1.0 (/nightstream/crates/neo-ajtai)
+      Adding neo-ccs v0.1.0 (/nightstream/crates/neo-ccs)
+      Adding neo-math v0.1.0 (/nightstream/crates/neo-math)
+      Adding neo-params v0.1.0 (/nightstream/crates/neo-params)
+      Adding neo-reductions v0.1.0 (/nightstream/crates/neo-reductions)
+      Adding neo-transcript v0.1.0 (/nightstream/crates/neo-transcript)

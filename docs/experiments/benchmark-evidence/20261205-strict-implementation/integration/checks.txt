@@ -1,0 +1,82 @@
+@@ amb-solidity
+[PASS] test_sendExecute_preservesEmittedVars() (gas: 7985003)
+[PASS] test_storageProofDecodesShortBigEndianWord() (gas: 51339)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 9.93ms (8.63ms CPU time)
+@@ committee
+running 2 tests
+test committee::tests::rejects_duplicate_wrong_algorithm_and_noncanonical_public_keys ... ok
+test committee::tests::verifies_every_signature_against_its_configured_member_and_original_message ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.01s
+@@ gkr
+running 28 tests
+test gkr::tensor_gkr::tests::a_valid_tensor_opening_at_another_second_point_is_not_a_gkr_opening ... ok
+test gkr::tensor_gkr::tests::only_verifier_selected_circuit_context_public_wires_and_outputs_are_accepted ... ok
+test gkr::tensor_gkr::tests::original_frames_match_independent_vectors_and_cannot_cross_versions ... ok
+test gkr::tensor_gkr::tests::refuses_input_aliases_unknown_padding_and_false_prover_assignments ... ok
+test gkr::tensor_gkr::tests::rejects_legacy_frames_noncanonical_words_and_unconsumed_bytes ... ok
+test gkr::tensor_gkr::tests::two_committed_roots_change_the_initial_gkr_claim_before_either_opening ... ok
+test gkr::tests::explicit_input_openings_follow_wire_indices_and_padding ... ok
+test gkr::tests::failed_explicit_evaluation_invalidates_the_previous_assignment ... ok
+test gkr::tests::raw_v3_cannot_select_the_tensor_shake_transcript ... ok
+test gkr::tests::test_gkr_basic ... ok
+test hash::fs_step_tests::prototype_challenges_follow_opening_messages ... ok
+test hash::fs_step_tests::prototype_combiners_use_separate_roles ... ok
+test hash::fs_step_tests::prototype_output_points_bind_statement_and_claim ... ok
+test hash::fs_step_tests::shake256_lengths_roles_and_vector_arity_are_bound ... ok
+test hash::fs_step_tests::shake256_sequential_gkr_hashlib_vector ... ok
+test hash::shake_transcript::tests::shake256_rejects_the_excluded_residue_and_keeps_zero ... ok
+test proof_format::tests::rejects_previous_prototype_epoch_before_reading_the_proof ... ok
+test proof_format::tests::test_gkr_proof_bundle_rejects_statement_mismatch ... ok
+test proof_format::tests::test_gkr_proof_bundle_rejects_transcript_domain_mismatch ... ok
+test proof_format::tests::test_gkr_proof_bundle_roundtrip ... ok
+test research_tensor::tests::direct_gkr_order_mle_matches_both_openings_with_undisclosed_rows ... ok
+test research_tensor::tests::every_combination_and_disclosed_row_must_agree_on_the_same_column ... ok
+test research_tensor::tests::original_bytes_match_independent_rs_merkle_and_transcript_vector ... ok
+test research_tensor::tests::original_size_preflight_accounts_for_padding_and_wholly_public_tables ... ok
+test research_tensor::tests::policy_and_field_aliases_fail_before_field_arithmetic ... ok
+test research_tensor::tests::shared_draw_count_is_minimal_for_the_nominal_miss_bound_only ... ok
+test research_tensor::tests::verifier_checks_original_roles_padding_coordinates_paths_and_eof ... ok
+test research_tensor::tests::verifier_requires_pinned_policy_statement_points_and_both_claims ... ok
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.05s
+@@ folding
+running 11 tests
+test aggregation::tests::test_ivc_finalize_emits_bound_dummy_metadata ... ok
+test pipeline::tests::native_ajtai_setup_samples_each_cell_in_row_major_order ... ok
+test r1cs_adapter::tests::test_statement_bound_sumcheck_linearization_roundtrip_succeeds_on_simple_statement ... ok
+test strict::tests::strict_native_table_checks_field_limbs_in_nested_rows ... ok
+test strict::tests::strict_opening_checks_both_evaluation_vectors_against_the_same_witness ... ok
+test strict::tests::strict_setup_refuses_oversized_input_layout_before_circuit_synthesis ... ok
+test strict::tests::strict_setup_reproduces_the_independent_chacha20_matrix_column ... ok
+test strict::tests::strict_single_decides_selected_opening_not_just_a_replayed_trace ... ok
+test strict::tests::strict_tensor_rebuild_counts_the_original_before_allocating_its_ccs ... ok
+test strict::tests::strict_two_folds_require_every_ordered_original_and_its_concrete_relation ... ok
+test strict::tests::strict_v4_nifs_replays_distinct_verified_tensor_originals_in_order ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 99 filtered out; finished in 1.13s
+@@ fold-callers
+running 2 tests
+test test_statement_bound_multilayer_linearization_roundtrip ... ok
+test test_statement_exact_single_proof_aggregation_is_publicly_verifiable ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.65s
+@@ amb-source
+running 8 tests
+test amb::tests::authenticated_nodes_do_not_make_malformed_account_or_storage_rlp_valid ... ok
+test amb::tests::authenticates_exact_account_and_consumes_both_paths ... ok
+test amb::tests::bounded_source_decode_rejects_oversized_fields_and_nodes ... ok
+test amb::tests::fixed_instance_checks_original_vars_and_public_statement_id ... AMB public fixture: 11 Keccak blocks, 14340 inputs, 678 layers, 16960553 gates, 16444 zero residuals, sum of predecessor bit-lengths 10273
+ok
+test amb::tests::single_leaf_paths_authenticate_canonical_storage_integers ... ok
+test fixture::tests::d6_d8_are_exact_inclusions_under_the_encoded_header ... ok
+test ir::circuit::tests::d6_d8_complete_assignments_have_zero_residuals ... ok
+test rlp::header_tests::canonical_header_roundtrip_preserves_fields_and_rejects_trailing_data ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.57s
+@@ root-authority
+running 4 tests
+test strict_bridge::tests::abi_requires_original_six_field_tuple_and_full_width_destination ... ok
+test strict_bridge::tests::foreign_frames_never_install_policy_or_create_a_receipt ... ok
+test strict_bridge::tests::quorum_binds_the_original_proofs_checkpoint_and_verifier_policy ... ok
+test strict_bridge::tests::store_commits_once_and_rechecks_expiry_and_policy_under_rotation ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 0.07s
+@@ root-sampler
+running 1 test
+test adapter_tests::test_adapter_satisfiability ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.38s

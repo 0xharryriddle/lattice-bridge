@@ -1,0 +1,31 @@
+{
+  "arch": "x86_64",
+  "debug_assertions": false,
+  "fixture_paths": [
+    "fixtures/evm-bridge/depth6.json",
+    "fixtures/evm-bridge/depth8.json"
+  ],
+  "fixtures": [
+    {
+      "depth": 6,
+      "seed": 42,
+      "variant": "basic"
+    },
+    {
+      "depth": 8,
+      "seed": 42,
+      "variant": "basic"
+    }
+  ],
+  "group_b": true,
+  "nightstream_feature": true,
+  "nightstream_revision": "90f179e5609a0207c1c3c2be6f4b5a3557d4cf46",
+  "os": "linux",
+  "repetitions_per_fixture_and_runner": 10,
+  "runners": [
+    "nightstream_sparse_stress",
+    "nightstream_dense_stress"
+  ],
+  "workspace_head_at_run": "1fb0ed62fbcd5959826e9b8331e445619d0c776b",
+  "workspace_status_at_run": "?? ../../target/"
+}

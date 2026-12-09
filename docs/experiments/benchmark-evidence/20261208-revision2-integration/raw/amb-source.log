@@ -1,0 +1,101 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/baseline-harness/Cargo.toml
+workspace: /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/Cargo.toml
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling ark-ff v0.4.2
+   Compiling ark-poly v0.4.2
+   Compiling ark-relations v0.4.0
+   Compiling ark-snark v0.4.0
+   Compiling ark-ec v0.4.2
+   Compiling stark-rings-linalg v0.0.1-alpha (https://github.com/NethermindEth/stark-rings.git?branch=main#a907aab3)
+   Compiling ark-crypto-primitives v0.4.0
+   Compiling serde_with v3.17.0
+   Compiling axum v0.7.9
+   Compiling stark-rings v0.0.1-alpha (https://github.com/NethermindEth/stark-rings.git?branch=main#a907aab3)
+   Compiling tower v0.4.13
+   Compiling tonic v0.12.3
+   Compiling stark-rings-poly v0.0.1-alpha (https://github.com/NethermindEth/stark-rings.git?branch=main#a907aab3)
+   Compiling bincode v1.3.3
+   Compiling chrono v0.4.44
+   Compiling devirgo v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/devirgo)
+warning: unused import: `Field`
+ --> crates/devirgo/src/vpd.rs:8:20
+  |
+8 | use crate::field::{Field, FieldElement};
+  |                    ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: `devirgo` (lib) generated 1 warning (run `cargo fix --lib -p devirgo` to apply 1 suggestion)
+   Compiling serde_json v1.0.149
+   Compiling cyclotomic-rings v0.1.0 (https://github.com/NethermindEth/latticefold.git#48333f8a)
+   Compiling serde_bytes v0.11.19
+   Compiling evm-relation v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/evm-relation)
+warning: unused variable: `inp`
+   --> crates/evm-relation/src/keccak/sumcheck_lookup.rs:260:9
+    |
+260 |     for inp in inputs {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_inp`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `inp`
+   --> crates/evm-relation/src/keccak/sumcheck_lookup.rs:314:9
+    |
+314 |     for inp in inputs {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_inp`
+
+warning: function `state_indexer` is never used
+  --> crates/evm-relation/src/keccak/lanes.rs:33:8
+   |
+33 | pub fn state_indexer(_state: &[FieldElement]) -> impl Fn(usize, usize) -> usize + '_ {
+   |        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `apply_chi_row` is never used
+  --> crates/evm-relation/src/keccak/lanes.rs:89:8
+   |
+89 | pub fn apply_chi_row(
+   |        ^^^^^^^^^^^^^
+
+warning: `evm-relation` (lib) generated 4 warnings
+   Compiling latticefold v0.1.0 (https://github.com/NethermindEth/latticefold.git#48333f8a)
+   Compiling folding v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/folding)
+warning: structure field `B_obs` should have a snake case name
+  --> crates/folding/src/bridge_adapter.rs:17:9
+   |
+17 |     pub B_obs: u64,
+   |         ^^^^^ help: convert the identifier to snake case: `b_obs`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: `folding` (lib) generated 1 warning
+warning: unreachable pattern
+   --> crates/evm-relation/src/token.rs:406:13
+    |
+405 |             TokenRelationError::Circuit(_) => (), // expected
+    |             ------------------------------ matches all the relevant values
+406 |             _ => panic!("Wrong error type"),
+    |             ^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: `evm-relation` (lib test) generated 5 warnings (4 duplicates)
+    Finished `release` profile [optimized] target(s) in 1m 05s
+     Running unittests src/lib.rs (target/release/deps/evm_relation-860c1fd4517d025d)
+
+running 8 tests
+test amb::tests::authenticated_nodes_do_not_make_malformed_account_or_storage_rlp_valid ... ok
+test amb::tests::authenticates_exact_account_and_consumes_both_paths ... ok
+test amb::tests::bounded_source_decode_rejects_oversized_fields_and_nodes ... ok
+test amb::tests::fixed_instance_checks_original_vars_and_public_statement_id ... AMB public fixture: 11 Keccak blocks, 14340 inputs, 678 layers, 16960553 gates, 16444 zero residuals, sum of predecessor bit-lengths 10273
+ok
+test amb::tests::single_leaf_paths_authenticate_canonical_storage_integers ... ok
+test fixture::tests::d6_d8_are_exact_inclusions_under_the_encoded_header ... ok
+test ir::circuit::tests::d6_d8_complete_assignments_have_zero_residuals ... ok
+test rlp::header_tests::canonical_header_roundtrip_preserves_fields_and_rejects_trailing_data ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.58s
+

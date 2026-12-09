@@ -1,0 +1,838 @@
+{
+  "scope": "selected numeric table rows only; not a TeX renderer, proof audit or new measurement",
+  "main_tex_sha256": "f4e92de41e516d54100f35b7ca9d0f1ee7ba0c2c0a718d3fba85e19af1c667aa",
+  "supplementary_tex_sha256": "2971b6a21aa96e2d9c39f3623a02718cf718519f9beab5ddda9589635fb20c9d",
+  "included_comparator_tex_sha256": "6ceb69636e86edb888c40fa56061931f5e0cf33c8b0976447b386b43094933e1",
+  "diagram_files": [
+    "figs/fig_architecture.pdf",
+    "figs/fig_sysflow.pdf"
+  ],
+  "rows_checked": 56,
+  "mismatches": 0,
+  "checks": [
+    {
+      "quantity": "GKR generation median (ms)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "215.281",
+        "192.026"
+      ],
+      "expected": [
+        "215.281",
+        "192.026"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "GKR generation SD (ms)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "25.630",
+        "15.203"
+      ],
+      "expected": [
+        "25.630",
+        "15.203"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Binding check median (ms)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "51.571",
+        "47.250"
+      ],
+      "expected": [
+        "51.571",
+        "47.250"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Binding check SD (ms)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "3.801",
+        "4.486"
+      ],
+      "expected": [
+        "3.801",
+        "4.486"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Process peak RSS, median (MiB)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "386.953",
+        "387.102"
+      ],
+      "expected": [
+        "386.953",
+        "387.102"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Emitted layers",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "219",
+        "219"
+      ],
+      "expected": [
+        "219",
+        "219"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Emitted gates (including inputs)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "392385",
+        "392577"
+      ],
+      "expected": [
+        "392385",
+        "392577"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Pretty JSON bundle (bytes)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "2594155",
+        "2594012"
+      ],
+      "expected": [
+        "2594155",
+        "2594012"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Bincode bundle (bytes)",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "377397",
+        "377397"
+      ],
+      "expected": [
+        "377397",
+        "377397"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "RLP gates",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "4",
+        "4"
+      ],
+      "expected": [
+        "4",
+        "4"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "MPT gates",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "705",
+        "897"
+      ],
+      "expected": [
+        "705",
+        "897"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Keccak gates",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "391552",
+        "391552"
+      ],
+      "expected": [
+        "391552",
+        "391552"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Finality gates",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "124",
+        "124"
+      ],
+      "expected": [
+        "124",
+        "124"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Merged gates",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "392385",
+        "392577"
+      ],
+      "expected": [
+        "392385",
+        "392577"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Group A: generation / binding / binary bytes",
+      "source": "Phase 0 summary.json: head-95b53d7/d6 and /d8",
+      "printed": [
+        "215.281 / 192.026",
+        "51.571 / 47.250",
+        "377397 (bincode)"
+      ],
+      "expected": [
+        "215.281 / 192.026",
+        "51.571 / 47.250",
+        "377397 (bincode)"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "SuperNeo: generation / check / bytes",
+      "source": "fc09bc332accdb94d3e2164d0f3bfb496c125974:output/baseline-comparison/baseline_comparison.csv",
+      "printed": [
+        "924.3 / 897.5",
+        "207.5 / 195.7",
+        "6191"
+      ],
+      "expected": [
+        "924.3 / 897.5",
+        "207.5 / 195.7",
+        "6191"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Symphony: generation / check / bytes",
+      "source": "fc09bc332accdb94d3e2164d0f3bfb496c125974:output/baseline-comparison/baseline_comparison.csv",
+      "printed": [
+        "7.1 / 5.7",
+        "1.9 / 1.9",
+        "4511"
+      ],
+      "expected": [
+        "7.1 / 5.7",
+        "1.9 / 1.9",
+        "4511"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "HyperNova/ProtoStar: generation / check / bytes",
+      "source": "fc09bc332accdb94d3e2164d0f3bfb496c125974:output/baseline-comparison/baseline_comparison.csv",
+      "printed": [
+        "607.0",
+        "40.9",
+        "54144"
+      ],
+      "expected": [
+        "607.0",
+        "40.9",
+        "54144"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Keccacheck-style: generation / check / bytes",
+      "source": "fc09bc332accdb94d3e2164d0f3bfb496c125974:output/baseline-comparison/baseline_comparison.csv",
+      "printed": [
+        "27.3",
+        "10.4",
+        "172288"
+      ],
+      "expected": [
+        "27.3",
+        "10.4",
+        "172288"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$Q=24$",
+      "source": "revision_ledger: packed, k=26",
+      "printed": [
+        "542.8 KiB"
+      ],
+      "expected": [
+        "542.8 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$Q=96$",
+      "source": "revision_ledger: packed, k=26",
+      "printed": [
+        "2167.1 KiB"
+      ],
+      "expected": [
+        "2167.1 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$Q=128$",
+      "source": "revision_ledger: packed, k=26",
+      "printed": [
+        "2888.9 KiB"
+      ],
+      "expected": [
+        "2888.9 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$Q=147$",
+      "source": "revision_ledger: packed, k=26",
+      "printed": [
+        "3317.5 KiB"
+      ],
+      "expected": [
+        "3317.5 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$Q=160$",
+      "source": "revision_ledger: packed, k=26",
+      "printed": [
+        "3610.8 KiB"
+      ],
+      "expected": [
+        "3610.8 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$\\rho=1/4$",
+      "source": "packed layout; 22 folds at variant rate",
+      "printed": [
+        "$n_0=24$, $Q=293$",
+        "5805.4 KiB"
+      ],
+      "expected": [
+        "$n_0=24$, $Q=293$",
+        "5805.4 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$\\rho=1/8$",
+      "source": "packed layout; 22 folds at variant rate",
+      "printed": [
+        "$n_0=25$, $Q=195$",
+        "4132.2 KiB"
+      ],
+      "expected": [
+        "$n_0=25$, $Q=195$",
+        "4132.2 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "$\\rho=1/32$",
+      "source": "packed layout; 22 folds at variant rate",
+      "printed": [
+        "$n_0=27$, $Q=117$",
+        "2801.7 KiB"
+      ],
+      "expected": [
+        "$n_0=27$, $Q=117$",
+        "2801.7 KiB"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "B=1",
+      "source": "revision_ledger: coefficient-slot model",
+      "printed": [
+        "$n_0=26$",
+        "3472915 B"
+      ],
+      "expected": [
+        "$n_0=26$",
+        "3472915 B"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "B=4",
+      "source": "revision_ledger: coefficient-slot model",
+      "printed": [
+        "$n_0=26$",
+        "868440 B"
+      ],
+      "expected": [
+        "$n_0=26$",
+        "868440 B"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "B=16",
+      "source": "revision_ledger: coefficient-slot model",
+      "printed": [
+        "$n_0=28$",
+        "250735 B"
+      ],
+      "expected": [
+        "$n_0=28$",
+        "250735 B"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "B=64",
+      "source": "revision_ledger: coefficient-slot model",
+      "printed": [
+        "$n_0=30$",
+        "71837 B"
+      ],
+      "expected": [
+        "$n_0=30$",
+        "71837 B"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Raw bitsliced, K=1",
+      "source": "check_keccacheck_capacity: model totals, not emitted gates",
+      "printed": [
+        "155136 muls",
+        "2482176",
+        "$2.26 \\times 10^{-6}$"
+      ],
+      "expected": [
+        "155136 muls",
+        "2482176",
+        "$2.26 \\times 10^{-6}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Raw bitsliced, K=40",
+      "source": "check_keccacheck_capacity: model totals, not emitted gates",
+      "printed": [
+        "6205440 muls",
+        "99287040",
+        "$9.03 \\times 10^{-5}$"
+      ],
+      "expected": [
+        "6205440 muls",
+        "99287040",
+        "$9.03 \\times 10^{-5}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Keccacheck model, K=1",
+      "source": "check_keccacheck_capacity: model totals, not emitted gates",
+      "printed": [
+        "50380 constraints",
+        "806080",
+        "$7.33 \\times 10^{-7}$"
+      ],
+      "expected": [
+        "50380 constraints",
+        "806080",
+        "$7.33 \\times 10^{-7}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Keccacheck model, K=40",
+      "source": "check_keccacheck_capacity: model totals, not emitted gates",
+      "printed": [
+        "65200 constraints",
+        "1043200",
+        "$9.49 \\times 10^{-7}$"
+      ],
+      "expected": [
+        "65200 constraints",
+        "1043200",
+        "$9.49 \\times 10^{-7}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Keccacheck model, K=48",
+      "source": "check_keccacheck_capacity: model totals, not emitted gates",
+      "printed": [
+        "68240 constraints",
+        "1091840",
+        "$9.93 \\times 10^{-7}$"
+      ],
+      "expected": [
+        "68240 constraints",
+        "1091840",
+        "$9.93 \\times 10^{-7}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Boundary A, d=512",
+      "source": "20260429-093029/param-sweep/capacity_sweep.csv: D6; sizing only",
+      "printed": [
+        "61",
+        "$2.84 \\times 10^{-6}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "expected": [
+        "61",
+        "$2.84 \\times 10^{-6}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Boundary A, d=1024",
+      "source": "20260429-093029/param-sweep/capacity_sweep.csv: D6; sizing only",
+      "printed": [
+        "61",
+        "$1.42 \\times 10^{-6}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "expected": [
+        "61",
+        "$1.42 \\times 10^{-6}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Boundary A, d=2048",
+      "source": "20260429-093029/param-sweep/capacity_sweep.csv: D6; sizing only",
+      "printed": [
+        "61",
+        "$7.10 \\times 10^{-7}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "expected": [
+        "61",
+        "$7.10 \\times 10^{-7}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Boundary A, d=4096",
+      "source": "20260429-093029/param-sweep/capacity_sweep.csv: D6; sizing only",
+      "printed": [
+        "61",
+        "$3.55 \\times 10^{-7}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "expected": [
+        "61",
+        "$3.55 \\times 10^{-7}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Boundary A, d=6144",
+      "source": "20260429-093029/param-sweep/capacity_sweep.csv: D6; sizing only",
+      "printed": [
+        "61",
+        "$2.37 \\times 10^{-7}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "expected": [
+        "61",
+        "$2.37 \\times 10^{-7}$",
+        "\\checkmark",
+        "390177"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D8 scenario, d=4096, bits=61",
+      "source": "coordinate-capacity formula conditional on the assumed D8 width",
+      "printed": [
+        "$3.83 \\times 10^{-6}$",
+        "\\checkmark",
+        "4210944"
+      ],
+      "expected": [
+        "$3.83 \\times 10^{-6}$",
+        "\\checkmark",
+        "4210944"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D8 scenario, d=4096, bits=77",
+      "source": "coordinate-capacity formula conditional on the assumed D8 width",
+      "printed": [
+        "$5.84 \\times 10^{-11}$",
+        "\\checkmark",
+        "4210944"
+      ],
+      "expected": [
+        "$5.84 \\times 10^{-11}$",
+        "\\checkmark",
+        "4210944"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D8 scenario, d=6144, bits=61",
+      "source": "coordinate-capacity formula conditional on the assumed D8 width",
+      "printed": [
+        "$2.55 \\times 10^{-6}$",
+        "\\checkmark",
+        "4210944"
+      ],
+      "expected": [
+        "$2.55 \\times 10^{-6}$",
+        "\\checkmark",
+        "4210944"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Valid-expensive D8",
+      "source": "20260822 client_status_summary.json: valid-but-expensive-depth8",
+      "printed": [
+        "13184",
+        "7962",
+        "503: 5222",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "expected": [
+        "13184",
+        "7962",
+        "503: 5222",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Replay",
+      "source": "20260822 client_status_summary.json: replay-payload",
+      "printed": [
+        "178828",
+        "1",
+        "409: 178827",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "expected": [
+        "178828",
+        "1",
+        "409: 178827",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Oversized",
+      "source": "20260822 client_status_summary.json: oversized-proof",
+      "printed": [
+        "16971",
+        "0",
+        "413: 6983",
+        "9988",
+        "Unknown",
+        "Unknown"
+      ],
+      "expected": [
+        "16971",
+        "0",
+        "413: 6983",
+        "9988",
+        "Unknown",
+        "Unknown"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "High entropy",
+      "source": "20260822 client_status_summary.json: high-entropy-random",
+      "printed": [
+        "32930",
+        "0",
+        "400: 32930",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "expected": [
+        "32930",
+        "0",
+        "400: 32930",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Saturated partition",
+      "source": "20260822 client_status_summary.json: saturated-partition",
+      "printed": [
+        "14638",
+        "14136",
+        "503: 502",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "expected": [
+        "14638",
+        "14136",
+        "503: 502",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Malformed (RLP-labelled)",
+      "source": "20260822 client_status_summary.json: rlp-bomb-malformed",
+      "printed": [
+        "192409",
+        "0",
+        "422: 192409",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "expected": [
+        "192409",
+        "0",
+        "422: 192409",
+        "0",
+        "Unknown",
+        "Unknown"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D8 bincode floor (M gas)",
+      "source": "cited floor-price scenarios; excludes base/verification",
+      "printed": [
+        "3.77",
+        "15.10"
+      ],
+      "expected": [
+        "3.77",
+        "15.10"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D8 pretty JSON floor (M gas)",
+      "source": "cited floor-price scenarios; excludes base/verification",
+      "printed": [
+        "25.94",
+        "103.76"
+      ],
+      "expected": [
+        "25.94",
+        "103.76"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "P128 one-transfer model floor (M gas)",
+      "source": "cited floor-price scenarios; excludes base/verification",
+      "printed": [
+        "34.73",
+        "138.92"
+      ],
+      "expected": [
+        "34.73",
+        "138.92"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "core-SVP model d=2048, rank=1",
+      "source": "revision_ledger: geometric-series model; enough columns assumed, not an estimator run",
+      "printed": [
+        "11392",
+        "1631",
+        "$2^{476}$",
+        "$2^{432}$"
+      ],
+      "expected": [
+        "11392",
+        "1631",
+        "$2^{476}$",
+        "$2^{432}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "core-SVP model d=4096, rank=1",
+      "source": "revision_ledger: geometric-series model; enough columns assumed, not an estimator run",
+      "printed": [
+        "22785",
+        "3878",
+        "$2^{1132}$",
+        "$2^{1028}$"
+      ],
+      "expected": [
+        "22785",
+        "3878",
+        "$2^{1132}$",
+        "$2^{1028}$"
+      ],
+      "match": true
+    },
+    {
+      "quantity": "core-SVP model d=4096, rank=2",
+      "source": "revision_ledger: geometric-series model; enough columns assumed, not an estimator run",
+      "printed": [
+        "45567",
+        "8946",
+        "$2^{2612}$",
+        "$2^{2371}$"
+      ],
+      "expected": [
+        "45567",
+        "8946",
+        "$2^{2612}$",
+        "$2^{2371}$"
+      ],
+      "match": true
+    }
+  ]
+}

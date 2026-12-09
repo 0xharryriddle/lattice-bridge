@@ -1,0 +1,3 @@
+5f97ad95edbba0a1dcb826232a3681277ea11a19e3ac20e09f191efd4491f84f  target/release/examples/strict_fold_scaling
+f5d800b0e624d51240b9b724bb14deabefdc9bca94f8cd3e32cfd5f1087e5de4  crates/folding/examples/strict_fold_scaling.rs
+567bbce8f683f7d7361b7e690f3432d23a34bc5a275848db7b64c1176a4356d8  crates/folding/src/strict.rs

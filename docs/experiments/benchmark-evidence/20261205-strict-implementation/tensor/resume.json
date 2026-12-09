@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-12-04T21:16:42.215017+00:00",
+  "host_available_bytes": 10573705216,
+  "same_compared_host_fields": [
+    "linux_release",
+    "arch",
+    "logical_cpu_core_id",
+    "model_name",
+    "microcode"
+  ],
+  "same_binary_sha256": "4f8897ba18f87afa3b20ca3f79d9611b2926eaf5d8dbf6335236a4dc7e2cb9a4",
+  "previous_denied_label": "measure-r08-d8",
+  "decision": "reschedule only never-completed cells under unchanged caps, reserves, affinity, fixture files, and captured binary; CPU lock released between every process"
+}

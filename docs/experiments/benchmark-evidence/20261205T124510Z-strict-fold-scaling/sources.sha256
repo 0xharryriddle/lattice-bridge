@@ -1,0 +1,4 @@
+48b4792f46e2ba8a939269e6c70f00880711a797bd12f8501e3025ae5decfdbd  crates/rpc/tests/honest_admission/loopback.rs
+cdf77f8dc100cdca2f38bd2c9c88a5bad5e9de80c03075932725b96ff2205fbd  crates/rpc/tests/honest_admission/client.py
+f5d800b0e624d51240b9b724bb14deabefdc9bca94f8cd3e32cfd5f1087e5de4  crates/folding/examples/strict_fold_scaling.rs
+567bbce8f683f7d7361b7e690f3432d23a34bc5a275848db7b64c1176a4356d8  crates/folding/src/strict.rs

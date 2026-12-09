@@ -1,0 +1,24 @@
+{
+  "high-entropy-random": {
+    "400": 32930
+  },
+  "oversized-proof": {
+    "None": 9988,
+    "413": 6983
+  },
+  "replay-payload": {
+    "409": 178827,
+    "200": 1
+  },
+  "rlp-bomb-malformed": {
+    "422": 192409
+  },
+  "saturated-partition": {
+    "200": 14136,
+    "503": 502
+  },
+  "valid-but-expensive-depth8": {
+    "200": 7962,
+    "503": 5222
+  }
+}

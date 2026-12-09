@@ -1,0 +1,21 @@
+Raw values reported by the preflight commands, in observation order. Fields omitted at an observation were not sampled by that command. No benchmark was running. No timestamps were captured for these individual readings.
+
+Initial host observation:
+MemAvailable:    2120620 kB
+SwapFree:            108 kB
+Disk user-available: 7847076 1024-byte blocks (capture filesystem).
+
+Unprivileged facility checks, no untrusted code:
+bwrap_isolation_exit=0
+effective_scope 503316480 0 40
+scope_exit=0
+The three scope values were memory.max bytes, memory.swap.max bytes, pids.max.
+
+Subsequent host observation during public source prep:
+MemAvailable:    1778716 kB
+SwapFree:            108 kB
+
+Last local host observation before dependency-resolution/build admission:
+MemAvailable:     691800 kB
+
+Gate: Linux meminfo kB = KiB; minimum ceil(1.1 GiB / KiB) = 1153434 KiB. 691800 < 1153434 before adding any workload. Stop; do not retry. This is host availability, not Keccacheck RSS. No cgroup OOM, verifier rejection, build failure, or proof timing was observed.

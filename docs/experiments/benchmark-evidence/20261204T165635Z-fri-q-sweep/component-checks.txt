@@ -1,0 +1,33 @@
+
+running 9 tests
+test gkr::tests::explicit_input_openings_follow_wire_indices_and_padding ... ok
+test research_fri::tests::byte_verifier_requires_every_opening ... ok
+test research_fri::tests::fold_matches_polynomial_parity ... ok
+test research_fri::tests::folds_reach_the_claimed_constant ... ok
+test research_fri::tests::merkle_full_digest_vectors ... ok
+test research_fri::tests::octic_basis_and_canonical_coordinates ... ok
+test research_fri::tests::repeated_positions_still_require_all_query_paths ... ok
+test research_fri::tests::sequential_wire_vector ... ok
+test research_fri::tests::shapes_are_verifier_policy_not_proof_metadata ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.13s
+
+
+running 1 test
+test fixture::tests::d6_d8_are_exact_inclusions_under_the_encoded_header ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+
+
+running 8 tests
+test crt_ntt::tests::balanced_digits_carry_and_enforce_signed_limits ... ok
+test crt_ntt::tests::both_kernels_reject_noncanonical_coefficients_and_shapes ... ok
+test crt_ntt::tests::degree_4096_wraps_monomial_to_minus_one ... ok
+test crt_ntt::tests::full_width_products_match_integer_convolution ... ok
+test crt_ntt::tests::garner_preserves_full_width_and_rejects_aliases ... ok
+test crt_ntt::tests::transforms_match_schoolbook_at_compatible_degrees ... ok
+test verifier_circuit::tests::exact_replay_checks_both_terminal_input_openings ... ok
+test verifier_circuit::tests::exact_replay_rejects_extension_field_projection ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.02s
+

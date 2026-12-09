@@ -1,0 +1,77 @@
+{
+  "scope": "Byte-exact reconstruction of strict authority values on public inputs. No signature, proof verification, receipt, gateway or chain interaction.",
+  "fields": [
+    {
+      "field": "roster",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "namespace",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "relation_id",
+      "bytes": 32,
+      "match": true
+    },
+    {
+      "field": "setup_id",
+      "bytes": 32,
+      "match": true
+    },
+    {
+      "field": "policy_id",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "active_id",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "nonce",
+      "bytes": 32,
+      "match": true
+    },
+    {
+      "field": "message_hash",
+      "bytes": 32,
+      "match": true
+    },
+    {
+      "field": "statement_id",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "replay_key",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "source_digest",
+      "bytes": 64,
+      "match": true
+    },
+    {
+      "field": "signing_preimage",
+      "bytes": 96,
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "layer1": {
+    "path": "docs/experiments/benchmark-evidence/20261205-strict-implementation/tensor-shake/proofs/depth6.tgk",
+    "sha256": "e3ebcce0d9c3e0795d58dea8051292b5945da031e38744779bacc98f3bf5ad05",
+    "bytes": 1492521,
+    "role": "accepted LB-TGK-2 D6 original; hashed as opaque bytes only"
+  },
+  "layer2": "labelled non-proof bytes; the preimage hashes layer2 as opaque bytes and no fold is verified here",
+  "setup_width_control": {
+    "policy_id_changes_at_width_minus_5": true,
+    "how": "width enters matrix_seed, which enters setup.id(), which enters policy_id; reproduced on both sides"
+  }
+}

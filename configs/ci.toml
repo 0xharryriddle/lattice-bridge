@@ -1,0 +1,65 @@
+# LatticeBridge CI Configuration
+# Minimal settings for GitHub Actions / CI pipelines
+#
+# Target: Fast feedback (<60s), minimal resources
+#
+# Usage: cargo run --release --bin paper_bench -- --config configs/ci.toml
+#
+# Expected Results (CI runner):
+#   - Total test time: <30s
+#   - Peak RAM: <256MB
+#   - Validates core functionality without heavy computation
+
+[benchmark]
+# Minimal circuit settings for CI
+num_signatures = 4       # Small batch for quick tests
+circuit_depth = 12       # Shallow circuit
+gates_per_signature = 64 # Synthetic mode (fast)
+memory_limit_mb = 256    # Conservative memory limit
+
+# Fast benchmark parameters
+iterations = 1 # Single iteration for CI
+seed = 42
+
+# Minimal batch sizes for sanity checks
+batch_sizes = [2, 4]
+
+# Single-threaded test
+worker_counts = [1, 2]
+
+[prover]
+# Layer 1 (deVirgo) - Single-threaded for CI
+[prover.layer1]
+distributed = false
+hash_function = "poseidon"
+max_circuit_depth = 16
+
+# Layer 2 (LatticeFold) - Fast verification
+[prover.layer2]
+max_sumcheck_rounds = 32
+num_gkr_layers = 12
+verify_intermediate = true # Enable verification for correctness
+decomposition_b = 1024
+decomposition_l = 4
+
+# FRI Configuration (same security, smaller circuits)
+[prover.fri]
+blowup_factor = 16
+num_queries = 24
+folding_factor = 4
+max_degree_log = 16       # Smaller polynomials for CI
+final_poly_degree_log = 3
+
+[network]
+num_workers = 1                 # Single-threaded for CI
+worker_timeout_ms = 30000       # 30s timeout
+max_rpc_message_size = 16777216 # 16 MB (smaller for CI)
+master_host = "127.0.0.1"
+master_port = 50051
+use_tls = false
+
+[logging]
+level = "warn"                          # Less verbose for CI
+json_output = true                      # Structured logs for CI parsing
+otlp_enabled = false
+otlp_endpoint = "http://localhost:4317"

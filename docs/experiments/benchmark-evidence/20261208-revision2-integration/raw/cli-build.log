@@ -1,0 +1,67 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/baseline-harness/Cargo.toml
+workspace: /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/Cargo.toml
+warning: unused import: `Field`
+ --> crates/devirgo/src/vpd.rs:8:20
+  |
+8 | use crate::field::{Field, FieldElement};
+  |                    ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: `devirgo` (lib) generated 1 warning (run `cargo fix --lib -p devirgo` to apply 1 suggestion)
+warning: unused variable: `inp`
+   --> crates/evm-relation/src/keccak/sumcheck_lookup.rs:260:9
+    |
+260 |     for inp in inputs {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_inp`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `inp`
+   --> crates/evm-relation/src/keccak/sumcheck_lookup.rs:314:9
+    |
+314 |     for inp in inputs {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_inp`
+
+warning: function `state_indexer` is never used
+  --> crates/evm-relation/src/keccak/lanes.rs:33:8
+   |
+33 | pub fn state_indexer(_state: &[FieldElement]) -> impl Fn(usize, usize) -> usize + '_ {
+   |        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `apply_chi_row` is never used
+  --> crates/evm-relation/src/keccak/lanes.rs:89:8
+   |
+89 | pub fn apply_chi_row(
+   |        ^^^^^^^^^^^^^
+
+warning: `evm-relation` (lib) generated 4 warnings
+warning: structure field `B_obs` should have a snake case name
+  --> crates/folding/src/bridge_adapter.rs:17:9
+   |
+17 |     pub B_obs: u64,
+   |         ^^^^^ help: convert the identifier to snake case: `b_obs`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: `folding` (lib) generated 1 warning
+warning: unused imports: `PAYLOAD_OVERSIZED`, `RequestContext`, and `self`
+  --> crates/rpc/src/admission_middleware.rs:11:32
+   |
+11 | use crate::admission_metrics::{self, RequestContext, PAYLOAD_OVERSIZED};
+   |                                ^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `crate::admission_metrics`
+  --> crates/rpc/src/http_server.rs:54:5
+   |
+54 | use crate::admission_metrics;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rpc` (lib) generated 2 warnings (run `cargo fix --lib -p rpc` to apply 2 suggestions)
+   Compiling lattice-prover v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.67s

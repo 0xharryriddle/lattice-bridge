@@ -1,0 +1,14 @@
+{
+  "tag_name": "v1.8.0",
+  "html_url": "https://github.com/tlaplus/tlaplus/releases/tag/v1.8.0",
+  "published_at": "2026-12-03T19:38:45Z",
+  "prerelease": true,
+  "asset": {
+    "id": 828719873,
+    "name": "tla2tools.jar",
+    "url": "https://api.github.com/repos/tlaplus/tlaplus/releases/assets/828719873",
+    "browser_download_url": "https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar",
+    "size": 4514300,
+    "digest": "sha256:05d7411488abe0abaa2a9f6c8cbb2a1cfa5003e25775b3b8e4c80999bb32f63e"
+  }
+}

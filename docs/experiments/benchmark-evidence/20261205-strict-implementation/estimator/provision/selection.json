@@ -1,0 +1,71 @@
+{
+  "selected": [
+    {
+      "layer": 0,
+      "members": 529,
+      "sum_regular_bytes": 48237489,
+      "selection_sha256_nul_separated_names": "7f50982bd02fd9f7b7ddbd9e6cd1dc7978547e6f9ede737796f3f376a0b2f6a7"
+    },
+    {
+      "layer": 1,
+      "members": 1,
+      "sum_regular_bytes": 0,
+      "selection_sha256_nul_separated_names": "076641c66fe16d66a1ed0b2d3f30077b3886c3b3879de7e9da88a3b122800acd"
+    },
+    {
+      "layer": 2,
+      "members": 1,
+      "sum_regular_bytes": 0,
+      "selection_sha256_nul_separated_names": "0d8f2cdc56a21945768d683f4845f16492b7ff2b2e676279b29419ff49106820"
+    },
+    {
+      "layer": 3,
+      "members": 1438,
+      "sum_regular_bytes": 57066092,
+      "selection_sha256_nul_separated_names": "a9d1aec004a8765e6eaf5e168274dde025c8754a2e6693e48afc4558c7708b28"
+    },
+    {
+      "layer": 4,
+      "members": 3,
+      "sum_regular_bytes": 1458,
+      "selection_sha256_nul_separated_names": "72006aa62ab177725b902f8249b25ec92ffb33efba6949b8b35decc33aa4119f"
+    },
+    {
+      "layer": 5,
+      "members": 0,
+      "sum_regular_bytes": 0,
+      "selection_sha256_nul_separated_names": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "layer": 6,
+      "members": 61180,
+      "sum_regular_bytes": 1279125463,
+      "selection_sha256_nul_separated_names": "209be7c38e371359565656b023e521518eb56ab0164c16799300cf445f4bbd18"
+    },
+    {
+      "layer": 7,
+      "members": 2,
+      "sum_regular_bytes": 0,
+      "selection_sha256_nul_separated_names": "bf0bc2730f274c31aed21b0f2becee9be7d22c5a262b6bf1a4b7e44dd9f17b30"
+    },
+    {
+      "layer": 8,
+      "members": 1,
+      "sum_regular_bytes": 0,
+      "selection_sha256_nul_separated_names": "ec37e1a8eaaec689ff2f9203cf95b14e5e7e3e76aebbb9f1f408d8535abc9ab1"
+    },
+    {
+      "layer": 9,
+      "members": 0,
+      "sum_regular_bytes": 0,
+      "selection_sha256_nul_separated_names": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "selected_file_bytes": 1384430502,
+  "selected_members": 63155,
+  "allocation_projection_with_slack": 1614002560,
+  "existing_scratch_allocated_bytes": 1477214208,
+  "projected_peak_bytes": 3091216768,
+  "peak_cap_bytes": 3221225472,
+  "available_before_extract": 6104113152
+}

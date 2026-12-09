@@ -1,0 +1,37 @@
+{
+  "circuit_build_ms": 1103.776493,
+  "gates": 30799913,
+  "input_wires": 25220,
+  "keccak_f_permutations": 21,
+  "label": "amb-mpt-d6",
+  "layers": 678,
+  "max_rss_kib": 2268216,
+  "mpt_depth": 6,
+  "preimage_bytes": {
+    "account_nodes": [
+      83,
+      83,
+      83,
+      83,
+      83,
+      105
+    ],
+    "header_rlp": 500,
+    "mapping_preimage": 64,
+    "message": 256,
+    "slot": 32,
+    "source_amb": 20,
+    "storage_nodes": [
+      83,
+      83,
+      83,
+      83,
+      83,
+      66
+    ]
+  },
+  "residuals_nonzero_honest": 0,
+  "zero_residuals": 29884,
+  "exit": 0,
+  "time_v_max_rss_kib": 2268216
+}

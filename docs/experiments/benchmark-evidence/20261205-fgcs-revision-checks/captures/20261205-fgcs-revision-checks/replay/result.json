@@ -1,0 +1,37 @@
+{
+  "purpose": "independent verifier process, same host/cache and code family; not an independent reproduction",
+  "executable_sha256": "2e8b358951c0ec77c0a6ea6d5353808cc1b27d6544037851ca4891320db7d93c",
+  "source_sha256": "1361486061a3d58b5ac01c5aaddcecd75b1614ff1bc55eda5c71d7aa5b906738",
+  "outcomes": [
+    {
+      "fixture_depth": 6,
+      "saved_proof_depth": 6,
+      "fixture_sha256": "07141ea977be2f2d3f425e0a57757a0ba42dd827a6718d93ea98300c12b81cf9",
+      "proof_sha3_256": "f159cb3a6a248a9a2f7b9da39a5f861f0b0bd57fb9f5c4f1523554c68fdf0545",
+      "accepted": true,
+      "exit_code": 0,
+      "stdout": "D6: saved GKR proof accepted for 14222 prescribed zero outputs",
+      "stderr": ""
+    },
+    {
+      "fixture_depth": 8,
+      "saved_proof_depth": 8,
+      "fixture_sha256": "aa5d636e3140c1ace444451193e065ef0a9cf1ce36054ff4abae28495ec35aed",
+      "proof_sha3_256": "dcf1f2497f22c748cd0a484569df2f212bcbd2b2bd204bce3a06d957eff9a850",
+      "accepted": true,
+      "exit_code": 0,
+      "stdout": "D8: saved GKR proof accepted for 16910 prescribed zero outputs",
+      "stderr": ""
+    },
+    {
+      "fixture_depth": 6,
+      "saved_proof_depth": 8,
+      "fixture_sha256": "07141ea977be2f2d3f425e0a57757a0ba42dd827a6718d93ea98300c12b81cf9",
+      "proof_sha3_256": "dcf1f2497f22c748cd0a484569df2f212bcbd2b2bd204bce3a06d957eff9a850",
+      "accepted": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: InvalidInput(\"GKR proof bundle statement hash does not match the supplied circuit and inputs\")"
+    }
+  ]
+}

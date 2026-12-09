@@ -1,0 +1,29 @@
+{
+  "columns": 11,
+  "fixture": "small",
+  "negative_functional_controls": [
+    {
+      "case": "wrong_public_expected_value",
+      "m61_output": 1,
+      "packet_replay": "disclosed intermediate wires differ from the public evaluation",
+      "prover_admission": "required R1CS output/gate row: relation failed at row 6: residual is nonzero",
+      "required_output": 0
+    },
+    {
+      "case": "all_zero_public_substitution",
+      "m61_output": 1,
+      "packet_replay": "disclosed intermediate wires differ from the public evaluation",
+      "prover_admission": "required R1CS output/gate row: relation failed at row 6: residual is nonzero",
+      "required_output": 0
+    }
+  ],
+  "operation": "verify",
+  "packet_bytes": 16039,
+  "profile": "public_opened_nightstream_pi_ccs_single_instance",
+  "prover_ms": null,
+  "public_columns_including_one": 5,
+  "reduction_and_terminal_opening_accepted": true,
+  "rows": 7,
+  "setup_seed": 42,
+  "verifier_ms": 149.808441
+}

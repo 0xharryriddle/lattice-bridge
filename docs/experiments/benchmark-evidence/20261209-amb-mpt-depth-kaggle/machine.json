@@ -1,0 +1,16 @@
+{
+  "commit": "82f97e11c783890e139cd0f6b1cb0157c0c83b97",
+  "source_files_verified": 185,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cpus": 4,
+  "ram_total_mib": 32098,
+  "kernel": "6.18.55+",
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+  "toolchain": "nightly-2025-03-06",
+  "pinned_cpu": null,
+  "rayon_num_threads": 1,
+  "binary_sha256": "0bed8ec8ee4e275d0ec7529c796d613121f9746878d8555a1aa4c6367bbf1edb",
+  "nightstream_bundle_sha256": "b7d5af92d13fb719b4ad3daa1c4d611f04eb99da08a8ea316fbf8d45dee27fab",
+  "build_seconds": 136.77,
+  "accelerator": "cpu_only (amb_gkr is pure CPU Rust with no CUDA/GPU kernel)"
+}

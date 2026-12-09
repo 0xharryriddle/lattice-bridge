@@ -1,0 +1,32 @@
+--- main.rs
++++ main.rs
+@@ -27,7 +27,7 @@
+         let message = hex::decode(message_hex).expect("invalid public fixture hex");
+         // Legacy Keccak-256, NOT SHA3-256: always absorb a suffix block, even at a rate boundary.
+         let blocks = message.len() / RATE + 1;
+-        assert!(blocks.is_power_of_two(), "OG batching may not insert dummy permutations");
++        assert!(blocks <= 4 && blocks.is_power_of_two(), "expected one, two or four real permutations");
+         let mut padded = vec![0; blocks * RATE];
+         padded[..message.len()].copy_from_slice(&message);
+         padded[message.len()] = 0x01;
+@@ -108,14 +108,16 @@
+     let out_dir = env::args().nth(2).expect("pass transcript directory");
+     let out = Path::new(&out_dir);
+     let cases = fixtures(false);
+-    assert_eq!(cases.len(), 3, "expected the three frozen public messages");
++    assert_eq!(cases.len(), 7, "expected the seven source-circuit jobs");
+     match mode.as_str() {
+         "measure" => {
+             println!("phase,round,position,case,permutations,field_elements,proof_bytes,prove_ns,verify_ns,verdict");
+-            // One untimed-for-summary warmup per case, then six order-balanced rounds.
++            // One warmup per job, then each job occupies each position exactly once.
+             for (i, c) in cases.iter().enumerate() { pair(c, "warmup", 1, i + 1, out); }
+-            for (i, order) in [[0,1,2],[2,1,0],[1,2,0],[0,2,1],[2,0,1],[1,0,2]].iter().enumerate() {
+-                for (j, &k) in order.iter().enumerate() { pair(&cases[k], "measured", i + 1, j + 1, out); }
++            for round in 0..cases.len() {
++                for position in 0..cases.len() {
++                    pair(&cases[(round + position) % cases.len()], "measured", round + 1, position + 1, out);
++                }
+             }
+         }
+         "replay" => for c in cases {

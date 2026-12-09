@@ -1,0 +1,182 @@
+{
+  "outcome": "native Keccacheck OG accepted the exact public permutation batches of seven AMB source-circuit hash jobs",
+  "upstream_commit": "ec20ea40fe6be6260e3cdbb96dc5f9cae6bdca00",
+  "upstream_archive_sha256": "fe491a85256aee4dc7c2d6d2a905016f98280ccd58e6c1f9c5f6c5781955d460",
+  "prior_input_ledger_sha256": "178709c4eb80b53a0b2415a0e7dc72f75e0e42dc1a0e9870950aecaee46daf70",
+  "cargo_lock_sha256": "1a3e9b66caa86c7e1d08bf106d8a780e7aa10e9cb13d75450630c79871c6ee13",
+  "registry": {
+    "locked_archives": 101,
+    "locked_archive_bytes": 10195063,
+    "downloaded_archives": 0,
+    "accounted_https_response_bytes": 0
+  },
+  "driver_sha256": "983ab8f85333546906a6bc442b4ff205852d56218c8be371f2b3956b0ed5d636",
+  "executable_sha256": "5161a755dd8440225d67a3fb51fa766d4d8eac9f948a090a708d4031b345c07b",
+  "fixture_sha256": "8d59223485b84a61eb7f76f2d9d16fe9a4a8c8d1eb58968fa44c5ca1b79c8ecd",
+  "timer": "std::time::Instant bracketing upstream OG prove or verify only, after separate external challenge derivations. Excludes reference sponge, public-state comparisons, encoding/decoding, disk I/O and replay. Warmups excluded from statistics.",
+  "wire": "Per job: one original non-WHIR OG transcript, concatenated canonical 32-byte little-endian BN254 Fr elements, exact shape length; excludes public states, message, digest, framing headers and other bridge data.",
+  "scope": "One synthetic AMB source fixture, one proof per job over its exact 1, 2 or 4 real permutations. OG verifies permutation batches against harness-supplied lane-major public input/output states; padding, block linkage and digest are harness checks. No AMB relation proof, MPT/ABI proof, checkpoint/finality, transfer, receipt, folding, signatures, WHIR, recursion, comparative speedup or P128 claim.",
+  "data_check": "All 11 ordered 200-byte input/output state pairs recomputed from raw messages with an independent Python Keccak-f[1600]. Historical native verdicts are read from logs; this checker does not run the OG verifier.",
+  "distinct_jobs": 7,
+  "real_permutations_in_one_fixture": 11,
+  "saved_og_bytes_sum_not_bridge_bytes": 1454304,
+  "accepted": {
+    "warmup_prove_verify_pairs": 7,
+    "measured_prove_verify_pairs": 49,
+    "real_permutation_instances_in_measured_pairs": 77,
+    "fresh_process_original_file_replays": 7
+  },
+  "preproof_build_interruption": "The first admitted build stopped when du sampled a disappearing rustc temporary file. The unchanged guard and partially built scratch were used to resume under both locks. No proof, timing or OOM kill from that interruption.",
+  "resources": {
+    "build_memory_max_bytes": 536870912,
+    "run_memory_max_bytes": 268435456,
+    "memory_swap_max_bytes": 0,
+    "disk_ceiling_bytes": 681574400,
+    "max_sampled_workspace_bytes": 298442752,
+    "min_sampled_host_available_bytes": 8317440000,
+    "min_sampled_free_disk_bytes": 7067426816,
+    "measurement_scope_peak_bytes_not_prover_rss": 13443072
+  },
+  "jobs": [
+    {
+      "case": "header-rlp",
+      "message_bytes": 500,
+      "permutations": 4,
+      "digest_hex": "32ab5a418cadc5c2d83b9df1358d66fe38b13bb3e597f7c427324b20a7cd754a",
+      "field_elements": 7363,
+      "canonical_proof_bytes": 235616,
+      "proof_sha256": "9b5c11b7c28853ae3d68807179eb1c16842138f9fcd1c4ca8be2a6e6316fdce0",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 272579503,
+        "min": 266409285,
+        "max": 356302213
+      },
+      "verify_ns": {
+        "median": 73051791,
+        "min": 71602088,
+        "max": 106431498
+      }
+    },
+    {
+      "case": "source-amb",
+      "message_bytes": 20,
+      "permutations": 1,
+      "digest_hex": "e2c07404b8c1df4c46226425cac68c28d27a766bbddce62309f36724839b22c0",
+      "field_elements": 6255,
+      "canonical_proof_bytes": 200160,
+      "proof_sha256": "e9767b6553678a4cd66de90185216045ac0b92ea329b3dee9361484823aaf058",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 124572906,
+        "min": 121250440,
+        "max": 197555013
+      },
+      "verify_ns": {
+        "median": 62159913,
+        "min": 59694783,
+        "max": 94729867
+      }
+    },
+    {
+      "case": "nonce-slot-zero",
+      "message_bytes": 64,
+      "permutations": 1,
+      "digest_hex": "ad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb5",
+      "field_elements": 6255,
+      "canonical_proof_bytes": 200160,
+      "proof_sha256": "541d571a49e95bf09ff443e08cc7724f24ac72a56f57c0db7124b3a719581f78",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 123904718,
+        "min": 120492576,
+        "max": 143407882
+      },
+      "verify_ns": {
+        "median": 60989301,
+        "min": 59904681,
+        "max": 70126312
+      }
+    },
+    {
+      "case": "slot",
+      "message_bytes": 32,
+      "permutations": 1,
+      "digest_hex": "f0df3dcda05b4fbd9c655cde3d5ceb211e019e72ec816e127a59e7195f2cd7f5",
+      "field_elements": 6255,
+      "canonical_proof_bytes": 200160,
+      "proof_sha256": "19987d7463240789eee0ec2728ccf50fc6582fb5b877ab29124c86355f48e0b1",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 126781904,
+        "min": 120646566,
+        "max": 142984479
+      },
+      "verify_ns": {
+        "median": 61009793,
+        "min": 59715926,
+        "max": 84425811
+      }
+    },
+    {
+      "case": "account-leaf",
+      "message_bytes": 108,
+      "permutations": 1,
+      "digest_hex": "b3a9fd6214ca91d54921faabb42f63d82575a9c4302982ef5bec2279322c45ff",
+      "field_elements": 6255,
+      "canonical_proof_bytes": 200160,
+      "proof_sha256": "1722da2d01ee2468ae7d30c918c4a8991646b8319b23b6a1e3c2d1c19245e150",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 141781019,
+        "min": 121431192,
+        "max": 145333359
+      },
+      "verify_ns": {
+        "median": 63132790,
+        "min": 59911694,
+        "max": 74809415
+      }
+    },
+    {
+      "case": "storage-leaf",
+      "message_bytes": 69,
+      "permutations": 1,
+      "digest_hex": "e76df332b508e9c067cebce2f3a443b2d549cbe76f6cd64b47949f81fa3a27af",
+      "field_elements": 6255,
+      "canonical_proof_bytes": 200160,
+      "proof_sha256": "12db0616b911f1f5eaf4448d10b49d06e6fb9efd8ac3e02d1b87a85bf84e064f",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 135158909,
+        "min": 121120026,
+        "max": 187736916
+      },
+      "verify_ns": {
+        "median": 67757530,
+        "min": 59805675,
+        "max": 85757719
+      }
+    },
+    {
+      "case": "vars",
+      "message_bytes": 256,
+      "permutations": 2,
+      "digest_hex": "00979c1a7ccb690a5dc7bab3091818eee602f8201e7e6d87b6074df713ed32d5",
+      "field_elements": 6809,
+      "canonical_proof_bytes": 217888,
+      "proof_sha256": "d88e5a872225a3afdd38e5b85c886c0c84379aa43dc5ce12f9aaa3abd57ed38a",
+      "accepted_timed_pairs": 7,
+      "prove_ns": {
+        "median": 192312569,
+        "min": 172761235,
+        "max": 247240131
+      },
+      "verify_ns": {
+        "median": 73767317,
+        "min": 66723290,
+        "max": 103372310
+      }
+    }
+  ]
+}

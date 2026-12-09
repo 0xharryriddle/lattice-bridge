@@ -1,0 +1,17 @@
+{
+  "result": "public admission arithmetic and all public input identities match",
+  "public_input_files_verified": 11,
+  "metadata_identities_not_rechecked": [
+    "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d6/run.meta.json",
+    "output/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/r01-d8/run.meta.json"
+  ],
+  "unsupported_input_counts_D6_D8": [
+    756,
+    816
+  ],
+  "matrix_subtotal_bytes_D6_D8": [
+    5285496928,
+    6539070560
+  ],
+  "native_proof_or_verifier_run": false
+}

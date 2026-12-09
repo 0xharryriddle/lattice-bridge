@@ -1,0 +1,16 @@
+{
+  "resource_observation": "available values sampled, not continuous minima; memory.max is the enforced cgroup ceiling; no timed foreground self-profile",
+  "min_sampled_host_available_bytes": 2345549824,
+  "required_host_reserve_bytes": 1181116007,
+  "min_sampled_disk_available_bytes": 4299341824,
+  "required_disk_reserve_bytes": 2147483648,
+  "max_sampled_capture_allocation_bytes": 298622976,
+  "workspace_budget_bytes": 681574400,
+  "new_https_response_bytes": 5413502,
+  "network_budget_bytes": 120586240,
+  "build_cgroup_peak_bytes": 536870912,
+  "measurement_cgroup_peak_bytes": 12152832,
+  "measured_cgroup_ceiling_bytes": 268435456,
+  "oom_kills": 0,
+  "all_saved_transcript_bytes": 635936
+}

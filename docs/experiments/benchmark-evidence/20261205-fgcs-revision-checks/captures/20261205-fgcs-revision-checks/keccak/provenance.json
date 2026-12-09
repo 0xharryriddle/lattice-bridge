@@ -1,0 +1,112 @@
+{
+  "working_tree_base": "95b53d7a9c051181e0ec727734405d391781c74c",
+  "source_overlay": "docs/experiments/benchmark-evidence/20261204T173502Z-fgcs-closure/gkr/fips202/runner-source.patch",
+  "source_overlay_sha256": "946e5a4af814a7a30cce92d236e5c7648cfa0825b7dffe9799ca5a87ba4f6513",
+  "source_manifest": "source.sha256",
+  "source_check": "18 named source files matched overlay Git postimages or unchanged parent blobs; not a clean HEAD build.",
+  "current_cargo_lock_sha256": "8b6a3a1e87119e66198ca6aee6af109ba21d21856de0b304f5693858b9c570a6",
+  "reused_library_build": "cargo build --release --locked --offline -p evm-relation-bench --bin bridge_relation_full (previous capture; not rerun)",
+  "current_driver_build": "standalone rustc link; no Cargo resolution or library rebuild",
+  "registry_versions": {
+    "hex": "0.4.3",
+    "sha3": "0.10.9"
+  },
+  "cargo_artifacts": {
+    "bridge_relation_full": {
+      "cargo_fingerprint_file": "target/release/.fingerprint/evm-relation-bench-9b71a9aa0727ce35/bin-bridge_relation_full",
+      "cargo_fingerprint": "f951301ea8ed0478",
+      "features": [],
+      "rustflags": [
+        "-C",
+        "target-cpu=native"
+      ],
+      "cargo_profile_fingerprint": 11264489599640293354,
+      "artifact": "target/release/deps/bridge_relation_full-9b71a9aa0727ce35",
+      "sha256": "bfde3ccaaa300d83e0641f868d0f8c908c0afd24db2be98dc2624ec19ea964f0",
+      "selected_deps": {
+        "hex": 14182923732412217356,
+        "devirgo": 14190579912248465497,
+        "evm_relation": 6527773753998582383,
+        "sha3": 5662732404648874094
+      }
+    },
+    "evm_relation": {
+      "cargo_fingerprint_file": "target/release/.fingerprint/evm-relation-65e10f0d7c7bbed7/lib-evm_relation",
+      "cargo_fingerprint": "6f2234c5a44f975a",
+      "features": [],
+      "rustflags": [
+        "-C",
+        "target-cpu=native"
+      ],
+      "cargo_profile_fingerprint": 13952719172529475294,
+      "artifact": "target/release/deps/libevm_relation-65e10f0d7c7bbed7.rlib",
+      "sha256": "72d2b6aa41ef4f5aa6840167cd4c51f9f12cb8ad6a0652330b298129e99e604c",
+      "selected_deps": {
+        "hex": 14182923732412217356,
+        "devirgo": 14190579912248465497,
+        "sha3": 5662732404648874094
+      }
+    },
+    "devirgo": {
+      "cargo_fingerprint_file": "target/release/.fingerprint/devirgo-ec05c00c74b20738/lib-devirgo",
+      "cargo_fingerprint": "59185dca3e11efc4",
+      "features": [
+        "default",
+        "parallel",
+        "rayon"
+      ],
+      "rustflags": [
+        "-C",
+        "target-cpu=native"
+      ],
+      "cargo_profile_fingerprint": 13952719172529475294,
+      "artifact": "target/release/deps/libdevirgo-ec05c00c74b20738.rlib",
+      "sha256": "1df32d217b9caf5ff609c90867bea4113cb9875138fc07927e0a474122c8590b",
+      "selected_deps": {
+        "sha3": 5662732404648874094
+      }
+    },
+    "sha3": {
+      "cargo_fingerprint_file": "target/release/.fingerprint/sha3-8deee3ed6389d47e/lib-sha3",
+      "cargo_fingerprint": "6e90309d1e11964e",
+      "features": [
+        "default",
+        "std"
+      ],
+      "rustflags": [
+        "-C",
+        "target-cpu=native"
+      ],
+      "cargo_profile_fingerprint": 13952719172529475294,
+      "artifact": "target/release/deps/libsha3-8deee3ed6389d47e.rlib",
+      "sha256": "cb5c53e43b4bdd3e311c11d3699ad810fda455cf2284ef44dc48aa31cc4f6dea",
+      "selected_deps": {}
+    },
+    "hex": {
+      "cargo_fingerprint_file": "target/release/.fingerprint/hex-191526eb8831c294/lib-hex",
+      "cargo_fingerprint": "0c38e382fdddd3c4",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "rustflags": [
+        "-C",
+        "target-cpu=native"
+      ],
+      "cargo_profile_fingerprint": 13952719172529475294,
+      "artifact": "target/release/deps/libhex-191526eb8831c294.rlib",
+      "sha256": "2ca2e78ec7bddfcf43d4f86b083dae336cffb4c0a0f833543581b9ecdd574f2a",
+      "selected_deps": {}
+    }
+  },
+  "rustc_vv": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)\nbinary: rustc\ncommit-hash: 30f168ef811aec63124eac677e14699baa9395bd\ncommit-date: 2025-03-05\nhost: x86_64-unknown-linux-gnu\nrelease: 1.87.0-nightly\nLLVM version: 20.1.0",
+  "cargo_version": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "kernel_release": "7.0.0-44-generic",
+  "logical_cpu": 11,
+  "rayon_threads": 1,
+  "build_address_limit_bytes": 2147483648,
+  "run_address_limit_bytes": 805306368,
+  "independent_reproduction": false
+}

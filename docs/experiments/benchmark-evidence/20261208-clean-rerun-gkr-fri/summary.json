@@ -1,0 +1,105 @@
+{
+  "machine": {
+    "commit": "b3419f8fe5fba90c34862143f09f6f5f59f98ac4",
+    "clean_tree": true,
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "pinned_cpu": 11,
+    "rayon_num_threads": 1,
+    "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+    "bridge_relation_full_sha256": "0c0056bdd6bfd71039bd15dd544a7dd10a3c0f48935d7028a7d4676b464ea50d",
+    "research_fri_q_sweep_sha256": "fa7fb1e37696751e1966c39fcaecf685b7977a1b4855a0dc85ff0afe680eed4b"
+  },
+  "gkr": {
+    "6": {
+      "gkr_prove_ms": {
+        "n": 10,
+        "median": 875.1860154999999,
+        "sample_sd": 11.888254276331107,
+        "min": 855.133371,
+        "max": 892.8175590000001
+      },
+      "statement_hash_check_ms": {
+        "n": 10,
+        "median": 521.847205,
+        "sample_sd": 8.109783670373092,
+        "min": 510.27879600000006,
+        "max": 532.493827
+      },
+      "gkr_public_verify_ms": {
+        "n": 10,
+        "median": 802.1358069999999,
+        "sample_sd": 13.427532072621776,
+        "min": 787.004595,
+        "max": 822.8076140000001
+      },
+      "build_time_ms": {
+        "n": 10,
+        "median": 70.384795,
+        "sample_sd": 1.7632647477354912,
+        "min": 67.00309,
+        "max": 71.378018
+      },
+      "proof_bundle_bincode_bytes": {
+        "n": 10,
+        "median": 392317.0,
+        "sample_sd": 0.0,
+        "min": 392317.0,
+        "max": 392317.0
+      },
+      "time_v_max_rss_kib": {
+        "n": 10,
+        "median": 341052.0,
+        "sample_sd": 33.277286214139785,
+        "min": 340952.0,
+        "max": 341064.0
+      },
+      "all_verified": true
+    },
+    "8": {
+      "gkr_prove_ms": {
+        "n": 10,
+        "median": 1226.559028,
+        "sample_sd": 23.079384337663512,
+        "min": 1192.562618,
+        "max": 1275.708687
+      },
+      "statement_hash_check_ms": {
+        "n": 10,
+        "median": 645.759446,
+        "sample_sd": 12.37297223160107,
+        "min": 629.597711,
+        "max": 662.207762
+      },
+      "gkr_public_verify_ms": {
+        "n": 10,
+        "median": 967.366794,
+        "sample_sd": 17.717595793833777,
+        "min": 941.022322,
+        "max": 991.7628189999999
+      },
+      "build_time_ms": {
+        "n": 10,
+        "median": 85.67793900000001,
+        "sample_sd": 1.8219615732166516,
+        "min": 83.201396,
+        "max": 88.790472
+      },
+      "proof_bundle_bincode_bytes": {
+        "n": 10,
+        "median": 406285.0,
+        "sample_sd": 0.0,
+        "min": 406285.0,
+        "max": 406285.0
+      },
+      "time_v_max_rss_kib": {
+        "n": 10,
+        "median": 444340.0,
+        "sample_sd": 40.672130780452385,
+        "min": 444312.0,
+        "max": 444400.0
+      },
+      "all_verified": true
+    }
+  },
+  "failures": []
+}

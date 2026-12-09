@@ -1,0 +1,59 @@
+# LatticeBridge Fair Comparison Configuration
+# Normalized benchmarks for academic comparison with external systems
+#
+# IMPORTANT: This config aligns circuit complexity with cited external data:
+#   - Groth16: 300 constraints per signature (Poseidon hash)
+#   - Plonky2: 500 gates per signature (Poseidon hash)
+#   - LatticeBridge: 1000 gates per signature (aligned scale)
+#
+# Target: Apples-to-apples comparison for publication figures
+#
+# Usage: cargo run --release --bin bench_unified -- --config configs/fair_comparison.toml
+
+[benchmark]
+# Fair comparison circuit settings (1K gates per signature)
+# This matches the scale of external system citations
+gates_per_signature = 1000  # Comparable to Groth16 (300 constraints) and Plonky2 (500 gates)
+circuit_depth = 24          # Moderate depth for fair comparison
+
+# Publication benchmark parameters
+iterations = 5              # Statistical significance
+seed = 42
+
+# Standard batch sizes for ZK bridge comparison
+batch_sizes = [16, 32, 64, 128, 256]
+
+[prover]
+# Layer 1 (deVirgo) - Optimized for fair comparison
+[prover.layer1]
+distributed = true         # Single-threaded for fair baseline
+hash_function = "poseidon"  # Same as external systems
+max_circuit_depth = 32
+
+# Layer 2 (LatticeFold) - Minimal overhead
+[prover.layer2]
+max_sumcheck_rounds = 32
+num_gkr_layers = 32
+verify_intermediate = false
+decomposition_b = 1024
+decomposition_l = 4
+
+# FRI Configuration (Option 1: Low Proof Size)
+[prover.fri]
+blowup_factor = 16
+num_queries = 24
+folding_factor = 4
+max_degree_log = 20
+final_poly_degree_log = 3
+
+[network]
+num_workers = 1              # Single-threaded baseline
+worker_timeout_ms = 30000
+max_rpc_message_size = 67108864
+master_host = "127.0.0.1"
+master_port = 50051
+use_tls = false
+
+[logging]
+level = "info"
+json_output = false

@@ -1,0 +1,350 @@
+{
+  "schema": "research-fri-verifier-sweep/v1",
+  "raw_csv_sha256": "f840f6dd467dbb3c814bd5a459ccab39a074e5c010500def0e2a1815493cca70",
+  "scope": "Standalone verifier timings on one reported proof frame per Q. Counts are draws and paths, not evidence of unique positions or independent trials. Packed bytes model k=9, not P128 at k=26. No bridge, service, authorization or end-to-end security result.",
+  "component": "plain-univariate-binary-fri",
+  "fixture": "512pt-c*x^31+x^4+11-v1",
+  "log_domain": 9,
+  "degree_bound_exclusive": 32,
+  "input_root_hex": "42232948eccf7aa3649f1cfeab18412b1705b0c58d26b093bf32aef68b51dfd371a4105299acfb34b57eb088d10f47d67e96220bfccc4330d5192a996bf2c773",
+  "sample_count": 50,
+  "per_q": [
+    {
+      "configured_queries": 24,
+      "proof_sha3_256": "adf697aca8b94fd5d74cdb66b24d17a5b89e305182bb98d78e286d2443e751f8",
+      "sample_count": 10,
+      "checked_queries_per_sample": 24,
+      "authenticated_paths_per_sample": 120,
+      "verify_ns": {
+        "median": 1843562.0,
+        "sample_sd": 14938.038384160976,
+        "min": 1808848,
+        "max": 1846939
+      },
+      "encoded_bytes": 62633,
+      "component_wire_v1_bytes": 62633,
+      "same_domain_packed_model_bytes": 61101,
+      "wire_minus_packed_model_bytes": 1532
+    },
+    {
+      "configured_queries": 96,
+      "proof_sha3_256": "33df43da966d183553a314b0c53b074229196c5c3a16ec2c8ff68b7ae61f3e82",
+      "sample_count": 10,
+      "checked_queries_per_sample": 96,
+      "authenticated_paths_per_sample": 480,
+      "verify_ns": {
+        "median": 7201483.5,
+        "sample_sd": 31402.24507968251,
+        "min": 7149241,
+        "max": 7261499
+      },
+      "encoded_bytes": 247529,
+      "component_wire_v1_bytes": 247529,
+      "same_domain_packed_model_bytes": 243261,
+      "wire_minus_packed_model_bytes": 4268
+    },
+    {
+      "configured_queries": 128,
+      "proof_sha3_256": "ec6874eae2869f54abec3b2da0ce4521b0386a6ac712c1124a33b0c398741d06",
+      "sample_count": 10,
+      "checked_queries_per_sample": 128,
+      "authenticated_paths_per_sample": 640,
+      "verify_ns": {
+        "median": 9635704.0,
+        "sample_sd": 50700.251573011614,
+        "min": 9519546,
+        "max": 9695514
+      },
+      "encoded_bytes": 329705,
+      "component_wire_v1_bytes": 329705,
+      "same_domain_packed_model_bytes": 324221,
+      "wire_minus_packed_model_bytes": 5484
+    },
+    {
+      "configured_queries": 147,
+      "proof_sha3_256": "3767b4ee8d75133c0ecdb97075fcef721e63783227280217a848c65c82ba5ea2",
+      "sample_count": 10,
+      "checked_queries_per_sample": 147,
+      "authenticated_paths_per_sample": 735,
+      "verify_ns": {
+        "median": 11008526.5,
+        "sample_sd": 104964.47316666509,
+        "min": 10946984,
+        "max": 11267203
+      },
+      "encoded_bytes": 378497,
+      "component_wire_v1_bytes": 378497,
+      "same_domain_packed_model_bytes": 372291,
+      "wire_minus_packed_model_bytes": 6206
+    },
+    {
+      "configured_queries": 160,
+      "proof_sha3_256": "8dabc176a4deb5a1c5a7b56d0cd9bd2d4409b3d3527425868e25e224a81e917a",
+      "sample_count": 10,
+      "checked_queries_per_sample": 160,
+      "authenticated_paths_per_sample": 800,
+      "verify_ns": {
+        "median": 11992718.0,
+        "sample_sd": 71371.0120645786,
+        "min": 11852229,
+        "max": 12110964
+      },
+      "encoded_bytes": 411881,
+      "component_wire_v1_bytes": 411881,
+      "same_domain_packed_model_bytes": 405181,
+      "wire_minus_packed_model_bytes": 6700
+    }
+  ],
+  "observations": [
+    {
+      "configured_queries": 24,
+      "sample": 1,
+      "verify_ns": 1818642
+    },
+    {
+      "configured_queries": 96,
+      "sample": 1,
+      "verify_ns": 7186573
+    },
+    {
+      "configured_queries": 128,
+      "sample": 1,
+      "verify_ns": 9567044
+    },
+    {
+      "configured_queries": 147,
+      "sample": 1,
+      "verify_ns": 11121507
+    },
+    {
+      "configured_queries": 160,
+      "sample": 1,
+      "verify_ns": 11852229
+    },
+    {
+      "configured_queries": 96,
+      "sample": 2,
+      "verify_ns": 7205680
+    },
+    {
+      "configured_queries": 128,
+      "sample": 2,
+      "verify_ns": 9645836
+    },
+    {
+      "configured_queries": 147,
+      "sample": 2,
+      "verify_ns": 11010883
+    },
+    {
+      "configured_queries": 160,
+      "sample": 2,
+      "verify_ns": 12110964
+    },
+    {
+      "configured_queries": 24,
+      "sample": 2,
+      "verify_ns": 1846939
+    },
+    {
+      "configured_queries": 128,
+      "sample": 3,
+      "verify_ns": 9583963
+    },
+    {
+      "configured_queries": 147,
+      "sample": 3,
+      "verify_ns": 10971062
+    },
+    {
+      "configured_queries": 160,
+      "sample": 3,
+      "verify_ns": 11930113
+    },
+    {
+      "configured_queries": 24,
+      "sample": 3,
+      "verify_ns": 1844705
+    },
+    {
+      "configured_queries": 96,
+      "sample": 3,
+      "verify_ns": 7236197
+    },
+    {
+      "configured_queries": 147,
+      "sample": 4,
+      "verify_ns": 11115327
+    },
+    {
+      "configured_queries": 160,
+      "sample": 4,
+      "verify_ns": 12040064
+    },
+    {
+      "configured_queries": 24,
+      "sample": 4,
+      "verify_ns": 1837172
+    },
+    {
+      "configured_queries": 96,
+      "sample": 4,
+      "verify_ns": 7187419
+    },
+    {
+      "configured_queries": 128,
+      "sample": 4,
+      "verify_ns": 9695514
+    },
+    {
+      "configured_queries": 160,
+      "sample": 5,
+      "verify_ns": 11966167
+    },
+    {
+      "configured_queries": 24,
+      "sample": 5,
+      "verify_ns": 1843258
+    },
+    {
+      "configured_queries": 96,
+      "sample": 5,
+      "verify_ns": 7197287
+    },
+    {
+      "configured_queries": 128,
+      "sample": 5,
+      "verify_ns": 9519546
+    },
+    {
+      "configured_queries": 147,
+      "sample": 5,
+      "verify_ns": 11142462
+    },
+    {
+      "configured_queries": 24,
+      "sample": 6,
+      "verify_ns": 1845243
+    },
+    {
+      "configured_queries": 160,
+      "sample": 6,
+      "verify_ns": 11962411
+    },
+    {
+      "configured_queries": 147,
+      "sample": 6,
+      "verify_ns": 11006170
+    },
+    {
+      "configured_queries": 128,
+      "sample": 6,
+      "verify_ns": 9648864
+    },
+    {
+      "configured_queries": 96,
+      "sample": 6,
+      "verify_ns": 7149241
+    },
+    {
+      "configured_queries": 96,
+      "sample": 7,
+      "verify_ns": 7232015
+    },
+    {
+      "configured_queries": 24,
+      "sample": 7,
+      "verify_ns": 1843866
+    },
+    {
+      "configured_queries": 160,
+      "sample": 7,
+      "verify_ns": 11993706
+    },
+    {
+      "configured_queries": 147,
+      "sample": 7,
+      "verify_ns": 10981986
+    },
+    {
+      "configured_queries": 128,
+      "sample": 7,
+      "verify_ns": 9607573
+    },
+    {
+      "configured_queries": 128,
+      "sample": 8,
+      "verify_ns": 9647756
+    },
+    {
+      "configured_queries": 96,
+      "sample": 8,
+      "verify_ns": 7208575
+    },
+    {
+      "configured_queries": 24,
+      "sample": 8,
+      "verify_ns": 1814409
+    },
+    {
+      "configured_queries": 160,
+      "sample": 8,
+      "verify_ns": 12057619
+    },
+    {
+      "configured_queries": 147,
+      "sample": 8,
+      "verify_ns": 11267203
+    },
+    {
+      "configured_queries": 147,
+      "sample": 9,
+      "verify_ns": 10946984
+    },
+    {
+      "configured_queries": 128,
+      "sample": 9,
+      "verify_ns": 9648145
+    },
+    {
+      "configured_queries": 96,
+      "sample": 9,
+      "verify_ns": 7192580
+    },
+    {
+      "configured_queries": 24,
+      "sample": 9,
+      "verify_ns": 1808848
+    },
+    {
+      "configured_queries": 160,
+      "sample": 9,
+      "verify_ns": 11991730
+    },
+    {
+      "configured_queries": 160,
+      "sample": 10,
+      "verify_ns": 12005184
+    },
+    {
+      "configured_queries": 147,
+      "sample": 10,
+      "verify_ns": 10954282
+    },
+    {
+      "configured_queries": 128,
+      "sample": 10,
+      "verify_ns": 9625572
+    },
+    {
+      "configured_queries": 96,
+      "sample": 10,
+      "verify_ns": 7261499
+    },
+    {
+      "configured_queries": 24,
+      "sample": 10,
+      "verify_ns": 1846817
+    }
+  ]
+}

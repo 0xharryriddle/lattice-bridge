@@ -1,0 +1,57 @@
+[package]
+name = "devirgo"
+version = "0.1.0"
+edition = "2021"
+description = "Distributed Virgo - A distributed zero-knowledge proof system based on GKR protocol"
+license = "MIT"
+
+[features]
+default = ["parallel"]
+parallel = ["rayon"]
+simd = []
+
+[dependencies]
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"
+
+# Hashing
+sha3 = "0.10"
+blake3 = "1.5"
+
+# Parallelism
+rayon = { version = "1.10", optional = true }
+
+# Async runtime for distributed
+tokio = { version = "1.41", features = ["full"] }
+
+# RPC for distributed prover
+tonic = "0.12"
+prost = "0.13"
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Logging
+tracing = "0.1"
+
+# Random
+rand = "0.8"
+
+# CPU info
+num_cpus = "1.16"
+
+[dev-dependencies]
+criterion = "0.5"
+
+# Benchmark removed until files are created
+# [[bench]]
+# name = "field_bench"
+# harness = false
+
+[build-dependencies]
+tonic-build = "0.12"
+
+[lib]
+path = "src/lib.rs"

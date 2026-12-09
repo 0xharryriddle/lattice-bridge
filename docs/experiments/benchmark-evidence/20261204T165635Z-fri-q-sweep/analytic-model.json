@@ -1,0 +1,225 @@
+{
+  "kind": "analytic_model_only",
+  "profile": "P128",
+  "rho": "1/16",
+  "crt_prime_certificates": [
+    {
+      "modulus_decimal": "18446744073709436929",
+      "prime_factor_of_n_minus_one": 8517349453,
+      "witness": 2
+    },
+    {
+      "modulus_decimal": "18446744073709608961",
+      "prime_factor_of_n_minus_one": 7901051977843,
+      "witness": 2
+    }
+  ],
+  "core_svp_model": {
+    "scope": "Closed-form geometric-series model assuming enough columns (m >= w) at each optimum. Not a pinned lattice-estimator run, hardness bound, or deployment security level.",
+    "minimum_b_considered": 40,
+    "modulus_decimal": "340282366920937405690175932772082720769",
+    "beta": 71565312000000,
+    "log2_beta": 46.02432571024403,
+    "rows": [
+      {
+        "d": 2048,
+        "rank": 1,
+        "b": 1631,
+        "w": 11392,
+        "log2_length": 46.0220465047014,
+        "previous_block": {
+          "b": 1630,
+          "w": 11389,
+          "log2_length": 46.03309146740749
+        },
+        "log2_classical_cost": 476.252,
+        "log2_quantum_cost": 432.215
+      },
+      {
+        "d": 4096,
+        "rank": 1,
+        "b": 3878,
+        "w": 22785,
+        "log2_length": 46.01974323582474,
+        "previous_block": {
+          "b": 3877,
+          "w": 22783,
+          "log2_length": 46.02458823053057
+        },
+        "log2_classical_cost": 1132.376,
+        "log2_quantum_cost": 1027.67
+      },
+      {
+        "d": 4096,
+        "rank": 2,
+        "b": 8946,
+        "w": 45567,
+        "log2_length": 46.02317234044257,
+        "previous_block": {
+          "b": 8945,
+          "w": 45565,
+          "log2_length": 46.02533473581293
+        },
+        "log2_classical_cost": 2612.232,
+        "log2_quantum_cost": 2370.69
+      }
+    ]
+  },
+  "rate_size_only": {
+    "scope": "Packed FRI sizes at specified query counts; no baseline error bound is inherited.",
+    "coefficient_slots": 4194304,
+    "folds": 22,
+    "rows": [
+      {
+        "rho": "1/4",
+        "log_blowup": 2,
+        "log_domain": 24,
+        "queries": 293,
+        "within_baseline_domain_cap": true,
+        "packed_fri_component_bytes": 5944681
+      },
+      {
+        "rho": "1/8",
+        "log_blowup": 3,
+        "log_domain": 25,
+        "queries": 195,
+        "within_baseline_domain_cap": true,
+        "packed_fri_component_bytes": 4231409
+      },
+      {
+        "rho": "1/32",
+        "log_blowup": 5,
+        "log_domain": 27,
+        "queries": 117,
+        "within_baseline_domain_cap": false,
+        "packed_fri_component_bytes": 2868905
+      }
+    ]
+  },
+  "batch_sizing_assumption": {
+    "coefficient_slots_per_transfer": 1048576,
+    "log_domain_cap": 26,
+    "scope": "B coefficient blocks, degree < B * slots per transfer. Sizing assumption only, not a proved batched reduction."
+  },
+  "queries": [
+    {
+      "queries": 24,
+      "packed_fri_component_bytes": 555869,
+      "interactive_expression_neg_log2": {
+        "commit_1": 298.00000963103304,
+        "commit_2": 434.54056973572676,
+        "query": 47.9999669792838,
+        "total": 47.9999669792838
+      },
+      "interactive_expression_le_2_pow_minus_292": false
+    },
+    {
+      "queries": 96,
+      "packed_fri_component_bytes": 2219069,
+      "interactive_expression_neg_log2": {
+        "commit_1": 298.00000963103304,
+        "commit_2": 434.54056973572676,
+        "query": 191.9998679171352,
+        "total": 191.9998679171352
+      },
+      "interactive_expression_le_2_pow_minus_292": false
+    },
+    {
+      "queries": 128,
+      "packed_fri_component_bytes": 2958269,
+      "interactive_expression_neg_log2": {
+        "commit_1": 298.00000963103304,
+        "commit_2": 434.54056973572676,
+        "query": 255.99982388951358,
+        "total": 255.99982388951327
+      },
+      "interactive_expression_le_2_pow_minus_292": false
+    },
+    {
+      "queries": 146,
+      "packed_fri_component_bytes": 3374069,
+      "interactive_expression_neg_log2": {
+        "commit_1": 298.00000963103304,
+        "commit_2": 434.54056973572676,
+        "query": 291.99979912397646,
+        "total": 291.9774345492855
+      },
+      "interactive_expression_le_2_pow_minus_292": false
+    },
+    {
+      "queries": 147,
+      "packed_fri_component_bytes": 3397169,
+      "interactive_expression_neg_log2": {
+        "commit_1": 298.00000963103304,
+        "commit_2": 434.54056973572676,
+        "query": 293.9997977481133,
+        "total": 293.91234736970273
+      },
+      "interactive_expression_le_2_pow_minus_292": true
+    },
+    {
+      "queries": 160,
+      "packed_fri_component_bytes": 3697469,
+      "interactive_expression_neg_log2": {
+        "commit_1": 298.00000963103304,
+        "commit_2": 434.54056973572676,
+        "query": 319.99977986189197,
+        "total": 298.000009287013
+      },
+      "interactive_expression_le_2_pow_minus_292": true
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "log_domain": 26,
+      "within_analysed_domain": true,
+      "coefficient_slots_required": 1048576,
+      "aggregate_degree_bound_exclusive": 1048576,
+      "analysed_coefficient_capacity": 4194304,
+      "sized_domain_coefficient_capacity": 4194304,
+      "component_bytes_per_batch": 3472915,
+      "bytes_per_transfer_exact": "3472915"
+    },
+    {
+      "batch": 4,
+      "log_domain": 26,
+      "within_analysed_domain": true,
+      "coefficient_slots_required": 4194304,
+      "aggregate_degree_bound_exclusive": 4194304,
+      "analysed_coefficient_capacity": 4194304,
+      "sized_domain_coefficient_capacity": 4194304,
+      "component_bytes_per_batch": 3473761,
+      "bytes_per_transfer_exact": "3473761/4"
+    },
+    {
+      "batch": 16,
+      "log_domain": 28,
+      "within_analysed_domain": false,
+      "coefficient_slots_required": 16777216,
+      "aggregate_degree_bound_exclusive": 16777216,
+      "analysed_coefficient_capacity": 4194304,
+      "sized_domain_coefficient_capacity": 16777216,
+      "component_bytes_per_batch": 4011765,
+      "bytes_per_transfer_exact": "4011765/16"
+    },
+    {
+      "batch": 64,
+      "log_domain": 30,
+      "within_analysed_domain": false,
+      "coefficient_slots_required": 67108864,
+      "aggregate_degree_bound_exclusive": 67108864,
+      "analysed_coefficient_capacity": 4194304,
+      "sized_domain_coefficient_capacity": 67108864,
+      "component_bytes_per_batch": 4597553,
+      "bytes_per_transfer_exact": "4597553/64"
+    }
+  ],
+  "exclusions": [
+    "GKR-to-FRI opening and its knowledge error",
+    "folding extractor",
+    "QROM compiler losses",
+    "timings",
+    "actual calldata"
+  ]
+}

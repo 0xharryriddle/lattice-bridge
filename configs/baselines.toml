@@ -1,0 +1,36 @@
+[[baseline]]
+name = "pi_univ"
+status = "native_measured"
+assumption = "field_gkr"
+notes = "GKR-only fixture circuit; a measurement requires successful public GKR verification. No on-chain calldata is produced."
+
+[[baseline]]
+name = "hypernova"
+status = "paper_cost_model"
+assumption = "classical_discrete_log"
+notes = "Classical recursion baseline (ePrint 2021/1027). Native integration not attempted."
+
+[[baseline]]
+name = "latticefold_plus"
+status = "paper_cost_model"
+assumption = "post_quantum_lattice"
+notes = "LatticeFold+ (ePrint 2025/247) — algebraic range proofs & double commitments. No native implementation available."
+
+[[baseline]]
+name = "neo_superneo"
+status = "paper_cost_model"
+assumption = "post_quantum_lattice"
+notes = "Neo/SuperNeo (ePrint 2026/242) — small-field pay-per-bit CCS folding. SIMD restriction not met; cost model only."
+
+[[baseline]]
+name = "symphony"
+status = "paper_cost_model"
+assumption = "post_quantum_lattice"
+notes = "Symphony (ePrint 2025/1905) — high-arity folding with external Keccak commitments. Native not available."
+
+[[baseline]]
+name = "keccacheck"
+status = "paper_cost_model"
+assumption = "post_quantum_lattice"
+notes = "Keccacheck optimized hash (ePrint 2025/1764) — cost model only. Not included in main SOTA table; see optimized hash backend section."
+

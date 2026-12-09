@@ -1,0 +1,121 @@
+{
+  "machine": {
+    "commit": "0a346dbdb2cf1335c57544961ad6bc410d3db261",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "ram_total_mib": 15688,
+    "kernel": "7.0.0-44-generic",
+    "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+    "pinned_cpu": 11,
+    "rayon_num_threads": 1,
+    "binary_sha256": "9861b3e5c342cafaab5531fbd39e6733adc6a73dad3ead1c900bae247ebb8223"
+  },
+  "runs": 10,
+  "summary": [
+    {
+      "fixture": "d6",
+      "op": "prove-tgk",
+      "n": 10,
+      "median_ms": 10071.3761005,
+      "stdev_ms": 1122.3540509878571,
+      "min_ms": 9820.489888999999,
+      "max_ms": 13424.419097,
+      "proof_bytes": [
+        2903369
+      ],
+      "max_rss_mib": 2243.51171875
+    },
+    {
+      "fixture": "d6",
+      "op": "prove-gkr",
+      "n": 10,
+      "median_ms": 10950.907033,
+      "stdev_ms": 2032.5250870391399,
+      "min_ms": 10649.315354,
+      "max_ms": 17351.545528,
+      "proof_bytes": [
+        1663805
+      ],
+      "max_rss_mib": 2237.078125
+    },
+    {
+      "fixture": "d6",
+      "op": "verify-tgk",
+      "n": 10,
+      "median_ms": 3686.681105,
+      "stdev_ms": 33.32607312770101,
+      "min_ms": 3669.095176,
+      "max_ms": 3764.902518,
+      "proof_bytes": [
+        2903369
+      ],
+      "max_rss_mib": 1422.88671875
+    },
+    {
+      "fixture": "d6",
+      "op": "verify-gkr",
+      "n": 10,
+      "median_ms": 8046.429166999999,
+      "stdev_ms": 205.98547811453116,
+      "min_ms": 7746.101623999999,
+      "max_ms": 8255.158673000002,
+      "proof_bytes": [
+        1663805
+      ],
+      "max_rss_mib": 1419.5390625
+    },
+    {
+      "fixture": "d8",
+      "op": "prove-tgk",
+      "n": 10,
+      "median_ms": 9506.2755705,
+      "stdev_ms": 151.687500914897,
+      "min_ms": 9395.426071,
+      "max_ms": 9856.858833,
+      "proof_bytes": [
+        2909513
+      ],
+      "max_rss_mib": 2541.45703125
+    },
+    {
+      "fixture": "d8",
+      "op": "prove-gkr",
+      "n": 10,
+      "median_ms": 10206.241127000001,
+      "stdev_ms": 53.42522424267808,
+      "min_ms": 10135.562332,
+      "max_ms": 10321.063995999999,
+      "proof_bytes": [
+        1670717
+      ],
+      "max_rss_mib": 2538.7109375
+    },
+    {
+      "fixture": "d8",
+      "op": "verify-tgk",
+      "n": 10,
+      "median_ms": 4234.86488,
+      "stdev_ms": 8.553693208749532,
+      "min_ms": 4219.004507000001,
+      "max_ms": 4247.868742,
+      "proof_bytes": [
+        2909513
+      ],
+      "max_rss_mib": 1676.55859375
+    },
+    {
+      "fixture": "d8",
+      "op": "verify-gkr",
+      "n": 10,
+      "median_ms": 8958.999718,
+      "stdev_ms": 24.858534736886597,
+      "min_ms": 8924.643308,
+      "max_ms": 8995.750809000001,
+      "proof_bytes": [
+        1670717
+      ],
+      "max_rss_mib": 1673.5859375
+    }
+  ],
+  "failures": []
+}

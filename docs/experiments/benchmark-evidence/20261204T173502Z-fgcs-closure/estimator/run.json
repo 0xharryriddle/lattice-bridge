@@ -1,0 +1,122 @@
+{
+  "kind": "pinned_SIS_invocation_prepared_not_executed",
+  "sealed_utc": "2026-12-04T17:52:32.482283+00:00",
+  "goal": "P2.2",
+  "outcome": "Prerequisite blocked: no genuine Sage estimator run. Only the independent GSA/table arithmetic, source identity, image metadata and two local regression checks were exercised.",
+  "admissible_estimator_results": 0,
+  "source_provenance": "upstream-provenance.json",
+  "runtime_provenance": "runtime-provenance.json",
+  "invocation_and_exact_inputs": "model-only.json",
+  "replay_instructions": "REPLAY.txt",
+  "width_policy": "All six widths are chosen synthetic scenarios. No historical gate count or exported verifier relation is treated as the column count. Only the 2048-degree row is a non-4096 sensitivity comparison from S3.",
+  "paper_table_comparison": {
+    "source": "docs/paper/supplementary.tex",
+    "label": "tab:s-msis",
+    "sha256_entire_tex_file": "2971b6a21aa96e2d9c39f3623a02718cf718519f9beab5ddda9589635fb20c9d",
+    "columns": [
+      "w",
+      "b",
+      "rounded_log2_classical",
+      "rounded_log2_quantum"
+    ],
+    "compared_with": "scripts/revision_ledger.py; 65536 columns in the independent model, not estimator output",
+    "rows": [
+      {
+        "degree": 2048,
+        "rank": 1,
+        "paper_display": [
+          11392,
+          1631,
+          476,
+          432
+        ],
+        "independent_equal_widths_model_rounded": [
+          11392,
+          1631,
+          476,
+          432
+        ],
+        "match": true
+      },
+      {
+        "degree": 4096,
+        "rank": 1,
+        "paper_display": [
+          22785,
+          3878,
+          1132,
+          1028
+        ],
+        "independent_equal_widths_model_rounded": [
+          22785,
+          3878,
+          1132,
+          1028
+        ],
+        "match": true
+      },
+      {
+        "degree": 4096,
+        "rank": 2,
+        "paper_display": [
+          45567,
+          8946,
+          2612,
+          2371
+        ],
+        "independent_equal_widths_model_rounded": [
+          45567,
+          8946,
+          2612,
+          2371
+        ],
+        "match": true
+      }
+    ]
+  },
+  "api_at_pin": {
+    "interface": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis.py#L9-L17",
+    "parameters": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis_parameters.py#L7-L26",
+    "norm": 2,
+    "bound_vs_modulus": "length_bound < q; large_norm is not among the applicable SIS.estimate algorithms (sis.py:128-131). The norm=2 path ignores the reduction shape simulator. No infinity-norm inference was attempted.",
+    "euclidean_path": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/sis_lattice.py#L32-L105",
+    "primary": "SIS.lattice(P), default RC.MATZOV (list_decoding-classical). Finite fitted coefficients documented only through block size 1024; values for larger blocks would be extrapolations.",
+    "default_source": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/conf.py#L14-L16",
+    "matzov_source": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/reduction.py#L963-L994",
+    "cost_variants": [
+      "RC.ADPS16 (the classical default instance, same reduction cost as SIS.estimate.rough on norm=2)",
+      "estimator.reduction.ADPS16(mode=\"quantum\") (new instance, not an argument to RC.ADPS16)"
+    ],
+    "adps16_source": "https://github.com/malb/lattice-estimator/blob/67e4e7d7f658b572128c22698a0fb6226e1e8358/estimator/reduction.py#L637-L676",
+    "rounding_scope": "The ledger minimizes delta(b)^w q^(n/w) with integral w. The pinned Euclidean code caps floor(2 n log2(q)/log2(bound)) at m and solves for delta using exponent w-1. model-only.json evaluates only that basic dimension and target log2(delta); the b and work figures there come solely from the independent paper model. Do not assume the upstream block sizes or operation counts equal the table.",
+    "infinity_scope": "An infinite/inadmissible model result is not proof of attack impossibility or a security lower bound. Upstream has a 2^16 block-size search bracket and Cost.sanity_check saturates rop above 2^10000. No such estimator result is claimed here."
+  },
+  "security_boundary": {
+    "gamma_ext": 65536,
+    "gamma_status": "model budget; no challenge set or extractor expansion established",
+    "B2": 546000000,
+    "B2_status": "model budget; no verifier-enforced bound or observed opening norm",
+    "modulus_factors_decimal": [
+      "18446744073709436929",
+      "18446744073709608961"
+    ],
+    "scope": "Flattening uses n=d*rank rows and m=d*ceil(width/d) coefficients over the product modulus. The structured ring matrix has correlated rotations and both primes split X^4096+1. The generic cost functions do not analyze the CRT slots, ideals, ring/module-specific algorithms, matrix distribution, or a full P128 verifier. No key recovery or actual lattice reduction took place."
+  },
+  "checks": {
+    "recorded_command_prefix": "flock -x ../scratch/cpu.lock taskset -c 0",
+    "benchmark_logical_cpu_not_used": 11,
+    "model_evaluation": "python3 -B scripts/run_revision_sis_estimator.py --model-only",
+    "regressions": {
+      "file": "checks.log",
+      "tests": 2,
+      "exit": 0
+    },
+    "native_prerequisite_refusal": {
+      "stderr": "prerequisite.stderr",
+      "stdout_bytes": 0,
+      "exit": 1
+    },
+    "model_table_row_matches": 3,
+    "source_snapshot": "source/ contains exact runner, narrow tests and revision_ledger.py for offline replay."
+  }
+}

@@ -1,0 +1,112 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/baseline-harness/Cargo.toml
+workspace: /home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/Cargo.toml
+   Compiling openssl v0.10.78
+   Compiling native-tls v0.2.18
+   Compiling tokio-native-tls v0.3.1
+   Compiling tower-http v0.6.8
+   Compiling hyper-tls v0.6.0
+   Compiling reqwest v0.12.28
+   Compiling bitflags v2.11.1
+   Compiling git2 v0.20.4
+warning: unused import: `Field`
+ --> crates/devirgo/src/vpd.rs:8:20
+  |
+8 | use crate::field::{Field, FieldElement};
+  |                    ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: `devirgo` (lib) generated 1 warning (run `cargo fix --lib -p devirgo` to apply 1 suggestion)
+warning: unused variable: `inp`
+   --> crates/evm-relation/src/keccak/sumcheck_lookup.rs:260:9
+    |
+260 |     for inp in inputs {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_inp`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `inp`
+   --> crates/evm-relation/src/keccak/sumcheck_lookup.rs:314:9
+    |
+314 |     for inp in inputs {
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_inp`
+
+warning: function `state_indexer` is never used
+  --> crates/evm-relation/src/keccak/lanes.rs:33:8
+   |
+33 | pub fn state_indexer(_state: &[FieldElement]) -> impl Fn(usize, usize) -> usize + '_ {
+   |        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `apply_chi_row` is never used
+  --> crates/evm-relation/src/keccak/lanes.rs:89:8
+   |
+89 | pub fn apply_chi_row(
+   |        ^^^^^^^^^^^^^
+
+warning: `evm-relation` (lib) generated 4 warnings
+   Compiling vergen-git2 v1.0.7
+   Compiling prometheus v0.13.4
+warning: structure field `B_obs` should have a snake case name
+  --> crates/folding/src/bridge_adapter.rs:17:9
+   |
+17 |     pub B_obs: u64,
+   |         ^^^^^ help: convert the identifier to snake case: `b_obs`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: `folding` (lib) generated 1 warning
+   Compiling lattice-prover v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover)
+   Compiling hyper-tls v0.5.0
+   Compiling opentelemetry-http v0.31.0
+   Compiling tower-http v0.5.2
+   Compiling reqwest v0.11.27
+   Compiling rpc v0.1.0 (/home/harry-riddle/dev/github.com/lattice-bridge/lattice-prover/crates/rpc)
+warning: unused imports: `PAYLOAD_OVERSIZED`, `RequestContext`, and `self`
+  --> crates/rpc/src/admission_middleware.rs:11:32
+   |
+11 | use crate::admission_metrics::{self, RequestContext, PAYLOAD_OVERSIZED};
+   |                                ^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `crate::admission_metrics`
+  --> crates/rpc/src/http_server.rs:54:5
+   |
+54 | use crate::admission_metrics;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rpc` (lib) generated 2 warnings (run `cargo fix --lib -p rpc` to apply 2 suggestions)
+   Compiling opentelemetry-otlp v0.31.1
+warning: variant `ValidDepth6` is never constructed
+  --> src/bin/admission_workload_gen.rs:54:5
+   |
+52 | enum WorkloadKind {
+   |      ------------ variant in this enum
+53 |     ValidDepth8,
+54 |     ValidDepth6,
+   |     ^^^^^^^^^^^
+   |
+   = note: `WorkloadKind` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `lattice-prover` (bin "admission_workload_gen") generated 1 warning
+warning: function `relation_fingerprint` is never used
+  --> src/bin/bridge_prover.rs:97:4
+   |
+97 | fn relation_fingerprint(
+   |    ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `lattice-prover` (bin "bridge_prover") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.07s
+     Running tests/soundness_tests.rs (target/debug/deps/soundness_tests-de5e60de6f294556)
+
+running 1 test
+test adapter_tests::test_adapter_satisfiability ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.40s
+

@@ -1,0 +1,47 @@
+[package]
+name = "lattice-prover-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+folding = { path = "../crates/folding" }
+lattice-prover = { path = "..", features = ["pq-signing"] }
+# Keep fuzz harness transitive graph compatible with the repository toolchain.
+serde_with = "=3.16.1"
+time = "=0.3.44"
+
+[[bin]]
+name = "decode_aggregated_bundle"
+path = "fuzz_targets/decode_aggregated_bundle.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_bridge_binary_proof"
+path = "fuzz_targets/parse_bridge_binary_proof.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_bridge_submission_bundle"
+path = "fuzz_targets/decode_bridge_submission_bundle.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_pq_signed_bridge_submission"
+path = "fuzz_targets/decode_pq_signed_bridge_submission.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = []

@@ -1,0 +1,44 @@
+{
+  "candidate_not_adopted": "signed monomials; coefficient Euclidean norm; integral one-division condition only",
+  "d": 4096,
+  "nonzero_exponent_differences": 8191,
+  "h_histogram": {
+    "1": 1,
+    "2": 2,
+    "4": 4,
+    "8": 8,
+    "16": 16,
+    "32": 32,
+    "64": 64,
+    "128": 128,
+    "256": 256,
+    "512": 512,
+    "1024": 1024,
+    "2048": 2048,
+    "4096": 4096
+  },
+  "max_h": 4096,
+  "illustrative_bound_per_response_assumed": 546000000,
+  "max_single_division_bound_if_even_and_responses_bounded": 2236416000000,
+  "exhaustive_small_checks": {
+    "degrees": [
+      2,
+      4
+    ],
+    "differences_in_signed_unit_box": 594,
+    "integral_quotients": 226,
+    "nonintegral_quotients": 368
+  },
+  "field_support": {
+    "p": 2305843009213693951,
+    "strict_scalar_always_in_base": true,
+    "target_field_degree": 8,
+    "ideal_uniform_octic_base_mass": "1/p^7",
+    "target_per_coordinate_bits": 384,
+    "ideal_modulo_zero_preimages": "17087896287367280666570867360544653427144055307927228814663332640769243056765261066103559844790273",
+    "ideal_modulo_octic_base_mass": "(ideal_modulo_zero_preimages/2^384)^7",
+    "bounds_on_ideal_modulo_octic_base_mass": "strictly between 2^-427 and 2^-426"
+  },
+  "p128_extractor_instantiated": false,
+  "composed_security_bits_established": null
+}

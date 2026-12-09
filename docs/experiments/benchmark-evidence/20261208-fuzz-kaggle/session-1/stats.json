@@ -1,0 +1,116 @@
+{
+  "config": {
+    "commit": "7e5418035704e2bf6185b12165a0cb94b2e39b90",
+    "seconds": 30600,
+    "seed": 1000,
+    "session": "fuzz-s1"
+  },
+  "source_files_verified": 208,
+  "build_seconds": 575.186517238617,
+  "targets": {
+    "decode_aggregated_bundle": {
+      "exit": 0,
+      "command": [
+        "/kaggle/tmp/src/fuzz/target/x86_64-unknown-linux-gnu/release/decode_aggregated_bundle",
+        "/kaggle/working/fuzz-s1/corpus/decode_aggregated_bundle",
+        "-artifact_prefix=/kaggle/working/fuzz-s1/artifacts/decode_aggregated_bundle/",
+        "-max_total_time=30600",
+        "-seed=1000",
+        "-print_final_stats=1",
+        "-timeout=30",
+        "-rss_limit_mb=4096"
+      ],
+      "final_stats": {
+        "number_of_executed_units": 52482955,
+        "average_exec_per_sec": 1715,
+        "new_units_added": 4627,
+        "slowest_unit_time_sec": 0,
+        "peak_rss_mb": 90
+      },
+      "last_cov_ft": [
+        716,
+        2697
+      ],
+      "crashes": [],
+      "corpus_files": 868
+    },
+    "parse_bridge_binary_proof": {
+      "exit": 0,
+      "command": [
+        "/kaggle/tmp/src/fuzz/target/x86_64-unknown-linux-gnu/release/parse_bridge_binary_proof",
+        "/kaggle/working/fuzz-s1/corpus/parse_bridge_binary_proof",
+        "-artifact_prefix=/kaggle/working/fuzz-s1/artifacts/parse_bridge_binary_proof/",
+        "-max_total_time=30600",
+        "-seed=1001",
+        "-print_final_stats=1",
+        "-timeout=30",
+        "-rss_limit_mb=4096"
+      ],
+      "final_stats": {
+        "number_of_executed_units": 5606304442,
+        "average_exec_per_sec": 183206,
+        "new_units_added": 16,
+        "slowest_unit_time_sec": 0,
+        "peak_rss_mb": 492
+      },
+      "last_cov_ft": [
+        40,
+        41
+      ],
+      "crashes": [],
+      "corpus_files": 5
+    },
+    "decode_bridge_submission_bundle": {
+      "exit": 0,
+      "command": [
+        "/kaggle/tmp/src/fuzz/target/x86_64-unknown-linux-gnu/release/decode_bridge_submission_bundle",
+        "/kaggle/working/fuzz-s1/corpus/decode_bridge_submission_bundle",
+        "-artifact_prefix=/kaggle/working/fuzz-s1/artifacts/decode_bridge_submission_bundle/",
+        "-max_total_time=30600",
+        "-seed=1002",
+        "-print_final_stats=1",
+        "-timeout=30",
+        "-rss_limit_mb=4096"
+      ],
+      "final_stats": {
+        "number_of_executed_units": 205886758,
+        "average_exec_per_sec": 6728,
+        "new_units_added": 216,
+        "slowest_unit_time_sec": 0,
+        "peak_rss_mb": 85
+      },
+      "last_cov_ft": [
+        254,
+        453
+      ],
+      "crashes": [],
+      "corpus_files": 85
+    },
+    "decode_pq_signed_bridge_submission": {
+      "exit": 0,
+      "command": [
+        "/kaggle/tmp/src/fuzz/target/x86_64-unknown-linux-gnu/release/decode_pq_signed_bridge_submission",
+        "/kaggle/working/fuzz-s1/corpus/decode_pq_signed_bridge_submission",
+        "-artifact_prefix=/kaggle/working/fuzz-s1/artifacts/decode_pq_signed_bridge_submission/",
+        "-max_total_time=30600",
+        "-seed=1003",
+        "-print_final_stats=1",
+        "-timeout=30",
+        "-rss_limit_mb=4096"
+      ],
+      "final_stats": {
+        "number_of_executed_units": 187656161,
+        "average_exec_per_sec": 6132,
+        "new_units_added": 796,
+        "slowest_unit_time_sec": 0,
+        "peak_rss_mb": 86
+      },
+      "last_cov_ft": [
+        352,
+        588
+      ],
+      "crashes": [],
+      "corpus_files": 104
+    }
+  }
+}

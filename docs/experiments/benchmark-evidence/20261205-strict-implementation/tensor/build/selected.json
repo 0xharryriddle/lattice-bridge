@@ -1,0 +1,80 @@
+{
+  "evm_relation": {
+    "rlib": "target/release/deps/libevm_relation-0017436cb0b3bf56.rlib",
+    "fingerprint": "310cc3416c4a5165",
+    "features": [],
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 0,
+      "debug_assertions": false,
+      "overflow_checks": false,
+      "test": false
+    },
+    "cargo_fresh": false
+  },
+  "devirgo": {
+    "rlib": "target/release/deps/libdevirgo-fc6e6f2014661fec.rlib",
+    "fingerprint": "02a697f6b5f9737c",
+    "features": [
+      "default",
+      "parallel",
+      "rayon"
+    ],
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 0,
+      "debug_assertions": false,
+      "overflow_checks": false,
+      "test": false
+    },
+    "cargo_fresh": false
+  },
+  "sha3": {
+    "rlib": "target/release/deps/libsha3-5db27195cf0cdf38.rlib",
+    "fingerprint": "bde9beacfc8c48c4",
+    "features": [
+      "default",
+      "std"
+    ],
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 0,
+      "debug_assertions": false,
+      "overflow_checks": false,
+      "test": false
+    },
+    "cargo_fresh": true
+  },
+  "serde_json": {
+    "rlib": "target/release/deps/libserde_json-053a0308193bb69f.rlib",
+    "fingerprint": "6769aed31fadd83b",
+    "features": [
+      "default",
+      "std"
+    ],
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 0,
+      "debug_assertions": false,
+      "overflow_checks": false,
+      "test": false
+    },
+    "cargo_fresh": true
+  },
+  "anyhow": {
+    "rlib": "target/release/deps/libanyhow-c8d4a86f981da0da.rlib",
+    "fingerprint": "96b9638bb8c399b8",
+    "features": [
+      "default",
+      "std"
+    ],
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 0,
+      "debug_assertions": false,
+      "overflow_checks": false,
+      "test": false
+    },
+    "cargo_fresh": true
+  }
+}

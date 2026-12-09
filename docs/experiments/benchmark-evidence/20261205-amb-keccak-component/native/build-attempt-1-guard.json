@@ -1,0 +1,25 @@
+{
+  "start_host_available_bytes": 9019523072,
+  "start_available_disk_bytes": 7319019520,
+  "start_capture_disk_bytes": 11816960,
+  "memory_max": 536870912,
+  "memory_swap_max": 0,
+  "host_reserve_bytes": 1181116007,
+  "disk_reserve_bytes": 2147483648,
+  "workspace_ceiling_bytes": 681574400,
+  "minimum_host_available_bytes": 8317440000,
+  "minimum_available_disk_bytes": 7067480064,
+  "maximum_sampled_workspace_bytes": 233992192,
+  "admitted": true,
+  "exit": 73,
+  "scope_memory_peak_bytes": 536870912,
+  "cgroup_memory_events": [
+    "low 0",
+    "high 0",
+    "max 881",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ]
+}

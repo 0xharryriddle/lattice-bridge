@@ -1,0 +1,26 @@
+{
+  "initial_attempt_exit": 137,
+  "initial_attempt_outer_limits": {
+    "virtual_bytes": 1342177280,
+    "per_process_cpu_s": 120,
+    "wall_s": 150
+  },
+  "initial_attempt_stdout_bytes": 0,
+  "initial_attempt_timing_lines": 0,
+  "bounded_import_probe_error": "ImportError: libflint.so.22: failed to map segment from shared object",
+  "bounded_import_probe_with_6GiB_virtual_cap_stdout": [
+    "sage.all loaded; SciPy 1.17.1 RR 53",
+    "VmPeak:\t 1661480 kB",
+    "VmSize:\t 1661480 kB",
+    "VmHWM:\t  212924 kB",
+    "VmRSS:\t  212924 kB"
+  ],
+  "accepted_run_limits": {
+    "virtual_bytes": 3221225472,
+    "sampled_tree_RSS_stop_bytes": 939524096,
+    "tmpfs_bytes": 67108864,
+    "per_process_cpu_s": 45,
+    "outer_wall_s": 55
+  },
+  "scope": "The first attempt produced no estimator report and is not counted. A separate startup-only probe failed to map libflint under the low virtual cap and imported successfully with more virtual address space. Virtual mappings are not resident memory. Only the successful six-scenario run contributes results."
+}

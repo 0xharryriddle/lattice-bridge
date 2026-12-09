@@ -1,0 +1,30 @@
+{
+  "time_start": "2026-12-04T17:38:25.336151+00:00",
+  "time_stop": "2026-12-04T17:38:27.670176+00:00",
+  "scope": "paired standalone ring products in the exact two-prime ring; equality checked per pair; not a fold, bridge or proof",
+  "degree": 4096,
+  "processes": 1,
+  "warmup_process": "separate unreported process, not an in-process warmup",
+  "samples": 10,
+  "input_seed_start": 1,
+  "alternating_order": true,
+  "schoolbook_ms": {
+    "median": 207.494595,
+    "min": 203.10824,
+    "max": 210.428596,
+    "sample_sd": 2.5717702856442
+  },
+  "crt_ntt_ms": {
+    "median": 1.877455,
+    "min": 1.800068,
+    "max": 2.10499,
+    "sample_sd": 0.10249217546422208
+  },
+  "paired_ratio": {
+    "median": 109.47717828065245,
+    "min": 99.53984769523846,
+    "max": 114.83443062694275,
+    "sample_sd": 5.185545363812477
+  },
+  "csv_sha256": "9b80b29f76d7b4879c917286501f580e2d1cd6891a625b501da67e52b5871dcd"
+}

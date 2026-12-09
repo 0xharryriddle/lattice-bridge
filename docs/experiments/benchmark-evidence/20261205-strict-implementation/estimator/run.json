@@ -1,0 +1,173 @@
+{
+  "goal": "P2.2",
+  "status": "genuine_pinned_sage_estimator_executed",
+  "sealed_utc": "2026-12-04T20:40:58.426582+00:00",
+  "runner": "/usr/bin/sage -python -B /work/run_revision_sis_estimator.py --source-zip /work/upstream.zip",
+  "input_sha256": {
+    "run_revision_sis_estimator.py": "71fc7578579f8be3801709480ea293350b461c1c685f3d178a304c68112e8dcd",
+    "revision_ledger.py": "8cfe1a396e64a718ea625219d45de15b49af7d827203621d0c1c3dfbc438dbe7",
+    "upstream.zip": "cad30adae2fab7ed6015cb3ed4e31e4b09feb9d0a3dd345bfd816f9643521cd9"
+  },
+  "source_commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+  "runtime": {
+    "sage": "10.10",
+    "python": "3.12.3",
+    "scipy": "1.17.1",
+    "real_field_precision_bits": 53,
+    "architecture": "x86_64"
+  },
+  "execution_mode": "Rootless network-isolated bubblewrap. Selected files from the pinned, authenticated official image. No Docker socket, system package installation or guest network.",
+  "number_of_scenarios": 6,
+  "calls_completed": 18,
+  "finite_rop": 15,
+  "infinite_rop": 3,
+  "evidence": {
+    "estimates.json": "Verbatim stdout from unmodified repository runner and commit-authenticated upstream source. Raw Cost fields are strings as formatted by Sage.",
+    "stderr.log": "Verbatim isolation check and observer wall/CPU timings at the successive unmodified estimator call statements.",
+    "calls.csv": "One readably joined row per invocation, exact clocks, model labels, finite/extrapolation flags and like-for-like differences versus displayed Table S3 where applicable.",
+    "resource-run.json": "Outer 0.25-s host headroom and process-tree monitor; sampled RSS sum, not maximum application RSS.",
+    "process.resources": "Outer GNU time across taskset/prlimit/timeout/bwrap; elapsed time is command wall time. Its CPU and maximum RSS do NOT capture the nested Sage process reliably.",
+    "provision/": "Image config, compressed and uncompressed authentication, member counts and selection hashes, preparation scripts and observed resource gates."
+  },
+  "timing_scope": "One fixed-order pass; 18 perf_counter_ns and process_time_ns deltas around SIS.lattice(P, ...) calls. Interpreter startup/parameters/report formatting outside these intervals. Caching and first-use overhead are not neutralized, no repeated performance trials; zero CPU clock deltas are reported literally. These are times to evaluate cost models, not the time to perform lattice reduction or an attack.",
+  "parameters": {
+    "gamma_ext_assumed_not_derived": 65536,
+    "B2_assumed_not_verifier_enforced": 546000000,
+    "length_bound_2_times_gamma_ext_times_B2": 71565312000000
+  },
+  "models": {
+    "default": "Pinned RC.MATZOV list_decoding-classical: every finite default row extrapolates beyond the documented fitted range beta <= 1024. Not the Table S3 0.292 beta formula.",
+    "ADPS16_classical_quantum": "Two separate genuine calls at each width; foreground log2 estimated word-operation costs, not achieved or lower-bound security bits.",
+    "difference": "Pinned estimator caps its dimension at m and uses the w-1 exponent; the paper GSA searches integer (b,w) using w. Only the first three are Table S3 degree/rank cases at the same generous hypothetical width of 65536. Other rows are width sensitivities, not table errors.",
+    "infinity": "For m=8192, q^(n/m) exceeds the assumed length bound. The pinned Euclidean path has no admissible reduction under its predicate, returning rop=red=+Infinity with fallback beta=d=8192; this is not proof of infeasibility for real attacks."
+  },
+  "scenario_results": [
+    {
+      "scenario": "s3-degree-variant",
+      "assumed_coordinate_width": 65536,
+      "flattened_n": 2048,
+      "flattened_m": 65536,
+      "estimator_d": 11391,
+      "raw_estimator_beta": 1631,
+      "log2_rop_default_classical_ADPS16_quantum_ADPS16": [
+        491.0191384688936,
+        476.25199999999995,
+        432.21500000000003
+      ],
+      "S3_direct_case": true,
+      "S3_dimensions_and_rounded_costs_w_b_C_Q": [
+        11392,
+        1631,
+        476,
+        432
+      ],
+      "rounded_differences_vs_display_w_b_C_Q": [
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "s3-target",
+      "assumed_coordinate_width": 65536,
+      "flattened_n": 4096,
+      "flattened_m": 65536,
+      "estimator_d": 22783,
+      "raw_estimator_beta": 3877,
+      "log2_rop_default_classical_ADPS16_quantum_ADPS16": [
+        1126.6857663368883,
+        1132.0839999999998,
+        1027.405
+      ],
+      "S3_direct_case": true,
+      "S3_dimensions_and_rounded_costs_w_b_C_Q": [
+        22785,
+        3878,
+        1132,
+        1028
+      ],
+      "rounded_differences_vs_display_w_b_C_Q": [
+        -2,
+        -1,
+        0,
+        -1
+      ]
+    },
+    {
+      "scenario": "s3-rank-variant",
+      "assumed_coordinate_width": 65536,
+      "flattened_n": 8192,
+      "flattened_m": 65536,
+      "estimator_d": 45566,
+      "raw_estimator_beta": 8946,
+      "log2_rop_default_classical_ADPS16_quantum_ADPS16": [
+        2567.906336830705,
+        2612.232,
+        2370.69
+      ],
+      "S3_direct_case": true,
+      "S3_dimensions_and_rounded_costs_w_b_C_Q": [
+        45567,
+        8946,
+        2612,
+        2371
+      ],
+      "rounded_differences_vs_display_w_b_C_Q": [
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "five-ring-columns",
+      "assumed_coordinate_width": 20480,
+      "flattened_n": 4096,
+      "flattened_m": 20480,
+      "estimator_d": 20480,
+      "raw_estimator_beta": 3938,
+      "log2_rop_default_classical_ADPS16_quantum_ADPS16": [
+        1143.7768046044077,
+        1149.896,
+        1043.5700000000002
+      ],
+      "S3_direct_case": false,
+      "S3_dimensions_and_rounded_costs_w_b_C_Q": null,
+      "rounded_differences_vs_display_w_b_C_Q": null
+    },
+    {
+      "scenario": "one-coordinate-past-five",
+      "assumed_coordinate_width": 20481,
+      "flattened_n": 4096,
+      "flattened_m": 24576,
+      "estimator_d": 22783,
+      "raw_estimator_beta": 3877,
+      "log2_rop_default_classical_ADPS16_quantum_ADPS16": [
+        1126.6857663368883,
+        1132.0839999999998,
+        1027.405
+      ],
+      "S3_direct_case": false,
+      "S3_dimensions_and_rounded_costs_w_b_C_Q": null,
+      "rounded_differences_vs_display_w_b_C_Q": null
+    },
+    {
+      "scenario": "two-ring-columns",
+      "assumed_coordinate_width": 8192,
+      "flattened_n": 4096,
+      "flattened_m": 8192,
+      "estimator_d": 8192,
+      "raw_estimator_beta": 8192,
+      "log2_rop_default_classical_ADPS16_quantum_ADPS16": [
+        null,
+        null,
+        null
+      ],
+      "S3_direct_case": false,
+      "S3_dimensions_and_rounded_costs_w_b_C_Q": null,
+      "rounded_differences_vs_display_w_b_C_Q": null
+    }
+  ],
+  "security_scope": "All six coordinate widths are hypothetical, m=degree*ceil(width/degree); none was exported from a verifier. Generic flattened Euclidean SIS only; no actual matrix, key, BKZ reduction, structured Module-SIS/CRT analysis, extractor, verifier-enforced B2 or challenge-expansion proof. No hardness lower bound, measured attack cost or P128 security guarantee."
+}

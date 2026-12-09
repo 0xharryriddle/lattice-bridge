@@ -1,0 +1,7 @@
+{
+  "cpu": "Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "nproc": 4,
+  "mem": "               total        used        free      shared  buff/cache   available\nMem:           32098         937       23187           2        8430       31160\nSwap:              0           0           0\n",
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+  "wall_seconds": 31121.494844913483
+}

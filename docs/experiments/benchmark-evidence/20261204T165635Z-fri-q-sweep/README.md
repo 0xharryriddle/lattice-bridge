@@ -1,0 +1,21 @@
+# Standalone FRI verifier: fixed-word query sweep
+
+**Question.** With a fixed word and domain, what does verifying the actual univariate binary FRI wire cost as the number of authenticated query draws changes? This is not a test of a GKR input opening, D6/D8, bridge finality, a P128 verifier, throughput or transaction calldata.
+
+| Configured and verified Q | Authenticated paths/call | Wire bytes | Median verify (ms) | Sample SD (ms) |
+|---:|---:|---:|---:|---:|
+| 24 | 120 | 62,633 | 2.022 | 0.065 |
+| 96 | 480 | 247,529 | 8.003 | 0.249 |
+| 128 | 640 | 329,705 | 10.651 | 0.318 |
+| 147 | 735 | 378,497 | 12.408 | 0.581 |
+| 160 | 800 | 411,881 | 13.229 | 0.465 |
+
+One fixed polynomial `c*x^31+x^4+11` with Fp8 coordinates of `c` equal to 1 through 8, evaluated on 512 points (k=9, degree strictly below 32, rate 1/16, five folds). Each Q has one proof, one untimed verified warm-up and ten timed re-verifications; the externally supplied input root is the same across all five proofs. Q changes the transcript header and proof. Draws are with replacement, not necessarily distinct positions. After warming all five cases, each block visits each Q once: five forward rotations followed by five reverse rotations, each Q twice at each position. Timings are within one process on one pinned logical CPU; no fresh inputs, process-to-process variation, frequency control, confidence interval or population inference. `verify_ns` times successful proof-byte verification only, excluding commitment, proving, proof hashing and output. Counts are returned only after all checks and the end of the frame. `run.json` identifies the toolchain, machine, command and binary.
+
+**Reconciling bytes.** At k=9, wire v1 costs `1001 + 2568*Q` bytes; the packed model at that *same domain* costs `381 + 2530*Q`. At Q=147 the observed frame is 6,206 bytes above the packed 372,291. Wire v1 has a 297-byte header, 64-byte challenge echoes, full 64-byte Fp8 values and an eight-byte position per draw. The paper's **3,397,169** bytes are a different calculation: packed layout, k=26, 22 folds, Q=147. Applying the v1 grammar at k=26 gives **3,419,457** bytes arithmetically; no proof or timing was obtained at k=26. None of these sizes include a composed bridge verifier.
+
+**Files.** `samples.csv` preserves chronological order, wire sizes, returned counts, nanoseconds, input root and SHA3-256 proof identities. `summary.json` binds its exact raw bytes by SHA-256 and reports median/SD/min/max. `component-checks.txt` contains separate correctness checks, not benchmark observations. `analytic-model.json` is parameter arithmetic; `client-observations.json` is an offline reaggregation of the August RPC archive; `table-reconciliation.json` compares selected active manuscript cells with their own sources. These three files are not outputs of the timed verifier. `SHA256SUMS` covers the selected archive members, not private/open-ended build logs.
+
+**Reproduce or inspect.** In this directory run `sha256sum -c SHA256SUMS`. From the revision checkout, `python3 -B scripts/summarize_research_fri_sweep.py <this-directory>/samples.csv` reconstructs the FRI summary without generating a proof. `python3 -B scripts/check_revision_numbers.py` reads the active source tables, the frozen Phase 0 summary, RPC status summary and the pinned Group B/C Git blob; it does not rewrite the paper or certify security. `python3 -B scripts/revision_ledger.py` reconstructs the analytical ledger. The RPC summary can be reconstructed with `python3 -B scripts/generate_admission_summary.py output/publication-evidence/20260822-admission-dos --output -` without sending any traffic.
+
+The runner was measured from a working tree, **not bare commit `95b53d7`**. In a fresh, disposable checkout of the full parent ID in `run.json`, apply `runner-source.patch` with `git apply`, then use its build and run commands with the indicated nightly and cached dependencies. The patch is scoped to the Rust experiment and its Cargo resolution, not the later analysis scripts or the manuscript. Use an available CPU on a different machine and record the change. Compare roots, proof digests, counts and lengths for this fixed fixture; fresh wall times need not equal these observations. No external publication or clean-machine reproduction is claimed.

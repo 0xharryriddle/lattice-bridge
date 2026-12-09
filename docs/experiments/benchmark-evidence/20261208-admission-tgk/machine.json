@@ -1,0 +1,16 @@
+{
+  "commit": "4ecf9da07844bed7eaf8429831bb5fd0c02aa939",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "logical_cpus": 12,
+  "ram_total_mib": 15688,
+  "server_cpus": "2-5,8-11",
+  "server_memory_max": "3G",
+  "generator_cpus": "0,1,6,7",
+  "rayon_num_threads": 1,
+  "verifier_slots": 4,
+  "queue_slots": 32,
+  "queue_wait_timeout_ms": 50,
+  "bridge_prover_sha256": "9470f9801e73410db9382757adc26747c8187e9c70b2c20206bca7fa022cb09d",
+  "verify_load_sha256": "929df86c68d68a1c6d1a32522b69b68b09aba271579a8be975833e9f7b967740",
+  "pool_sha256": "def6c0129a76886709f0b52545966ee8991ab0bdc9c8141de961ab9d87c7accb"
+}

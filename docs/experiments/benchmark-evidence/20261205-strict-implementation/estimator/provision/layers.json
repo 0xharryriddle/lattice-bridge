@@ -1,0 +1,132 @@
+[
+  {
+    "layer": 0,
+    "compressed_sha256": "edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba",
+    "compressed_bytes": 29764116,
+    "verified_uncompressed_sha256": "65e5d715ea720349e6475f91651a0956279fc295a45fd73aa04f1cec046281a1",
+    "uncompressed_tar_bytes": 80691200,
+    "sum_member_sizes": 78176564,
+    "members": 3443,
+    "typeflags": {
+      "2": 197,
+      "5": 659,
+      "0": 2585,
+      "1": 2
+    }
+  },
+  {
+    "layer": 1,
+    "compressed_sha256": "ce450f363bf1bf0ab4bea817824bbce71ccedfebdb133c9ceaf552655ce991b6",
+    "compressed_bytes": 154,
+    "verified_uncompressed_sha256": "5c6f59f4b5ca4671b132f871f095539db86147285cf0bfa9b1c5cd3e34f9fa03",
+    "uncompressed_tar_bytes": 2560,
+    "sum_member_sizes": 0,
+    "members": 3,
+    "typeflags": {
+      "5": 2,
+      "2": 1
+    }
+  },
+  {
+    "layer": 2,
+    "compressed_sha256": "158a2cf9584bdf19a24f7f3b60a373bce28ecb42f7910a6b588ed3e2a3acfa40",
+    "compressed_bytes": 149,
+    "verified_uncompressed_sha256": "b0017814299af8c47c9258bb8add617c781f02e629054d153d3df6315f7631e6",
+    "uncompressed_tar_bytes": 2560,
+    "sum_member_sizes": 0,
+    "members": 3,
+    "typeflags": {
+      "5": 2,
+      "2": 1
+    }
+  },
+  {
+    "layer": 3,
+    "compressed_sha256": "45b1557245ae61b65148ba31ebc0bfbde6d2c30a2e9a4f2e5a8e333354087d5a",
+    "compressed_bytes": 163921407,
+    "verified_uncompressed_sha256": "1b3acf3bcdb91c500fae796b0f4080739364fa2ed914f5b3bbd2caf4d716e9a9",
+    "uncompressed_tar_bytes": 598685184,
+    "sum_member_sizes": 579213980,
+    "members": 25915,
+    "typeflags": {
+      "5": 2145,
+      "2": 541,
+      "0": 23225,
+      "1": 4
+    }
+  },
+  {
+    "layer": 4,
+    "compressed_sha256": "157de2f1b62c73d92c4a58be7f5e7aaa8b3ce8a8ca07fd1b75b88d48ef894a19",
+    "compressed_bytes": 3626,
+    "verified_uncompressed_sha256": "65e12666846631ed5a0ab323a2f6e7d2b8c521b0f83d404bf8bf4dc699842b1b",
+    "uncompressed_tar_bytes": 25600,
+    "sum_member_sizes": 9688,
+    "members": 20,
+    "typeflags": {
+      "5": 4,
+      "0": 16
+    }
+  },
+  {
+    "layer": 5,
+    "compressed_sha256": "4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+    "compressed_bytes": 32,
+    "verified_uncompressed_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "uncompressed_tar_bytes": 1024,
+    "sum_member_sizes": 0,
+    "members": 0,
+    "typeflags": {}
+  },
+  {
+    "layer": 6,
+    "compressed_sha256": "772c8133ff5199a0e15446a7a04926a878ed2499df1e21532099292dbb6092a0",
+    "compressed_bytes": 1276757151,
+    "verified_uncompressed_sha256": "5fac0bed0da96513a640cbd9dbffb59375c26a6412b5d277f56b4d309c396f81",
+    "uncompressed_tar_bytes": 2451899904,
+    "sum_member_sizes": 2383201119,
+    "members": 87382,
+    "typeflags": {
+      "5": 6983,
+      "0": 69934,
+      "1": 9412,
+      "2": 1053
+    }
+  },
+  {
+    "layer": 7,
+    "compressed_sha256": "dd88d17005ee0890c560b83341b4313090edb0a53f6a7f3906cb538336a37bf7",
+    "compressed_bytes": 1934,
+    "verified_uncompressed_sha256": "ac5b5e37f55c11481a27cbdd2da19b18df168602bed37804040ca952ccacd311",
+    "uncompressed_tar_bytes": 6656,
+    "sum_member_sizes": 3815,
+    "members": 3,
+    "typeflags": {
+      "5": 2,
+      "0": 1
+    }
+  },
+  {
+    "layer": 8,
+    "compressed_sha256": "da2796057aff232de1a37b4927a4f18c2509adbef6671f6a7f3ffb99b7455db4",
+    "compressed_bytes": 384,
+    "verified_uncompressed_sha256": "eb749853ad22a2a62a324a038ce43419319d70ed2fb6ef2090af1e3d96321ced",
+    "uncompressed_tar_bytes": 3584,
+    "sum_member_sizes": 321,
+    "members": 4,
+    "typeflags": {
+      "5": 3,
+      "0": 1
+    }
+  },
+  {
+    "layer": 9,
+    "compressed_sha256": "4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+    "compressed_bytes": 32,
+    "verified_uncompressed_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "uncompressed_tar_bytes": 1024,
+    "sum_member_sizes": 0,
+    "members": 0,
+    "typeflags": {}
+  }
+]

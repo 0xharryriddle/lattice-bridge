@@ -1,0 +1,374 @@
+{
+  "schema": "admission-observations/v1",
+  "definitions": {
+    "client_results": "One archived client completion/error record per row; this is not a count of server admissions.",
+    "latency_ms": "Nearest-rank p50/p99 of archived unsigned integer client latency_ms, including transport errors. Missing durations excluded; not CPU time.",
+    "offer": "Requires a recorded send time sent_at_unix_ms for every row and a positive span. Rate = (N - 1) inter-send intervals / first-to-last send span in seconds. Legacy timestamp_utc is a completion second, not a send timestamp.",
+    "correlation": "Single server run only. An enriched client capture must record a server-issued server_request_id (unsigned JSON integer), matching exactly one positive server request_id and one client row. Legacy client request_id is an independent completion counter. Zero is the oversized-request sentinel.",
+    "server_contexts": "Counts of RequestContext Drop rows, not distinct requests. outcome=admitted is the default when no reject reason was tagged, including unused context clones.",
+    "stages": "yes counts positive observations among known client results; unknown = client_results - known. Null means no classified evidence. Stage columns overlap; do not add them.",
+    "queue": "queue_full is before the queue permit; queue_timeout is after queue entry but before a work slot. RPC admission (requests_admitted_total) is work-slot acquisition, not queue entry. Positive queue_ms evidences a slot; zero also represents an unmeasured wait.",
+    "rejection": "A timeout or a matched HTTP 4xx after a proven work slot evidences refusal after queue entry. A post-slot 4xx is an RPC response, not an identified policy reason or gateway decision. An HTTP error alone cannot place a rejection.",
+    "bridge_executed": "Neither client HTTP results nor RPC admission metrics contain correlated, authoritative destination execution events. Execution is unobserved, not zero."
+  },
+  "workloads": [
+    {
+      "workload": "high-entropy-random",
+      "client_results": 32930,
+      "http_2xx": 0,
+      "http_non_2xx": 32930,
+      "no_http_status": 0,
+      "http_status_counts": {
+        "400": 32930
+      },
+      "latency_ms": {
+        "samples": 32930,
+        "p50": 4,
+        "p99": 9
+      },
+      "offer": {
+        "send_timestamps": 0,
+        "send_span_ms": null,
+        "requests_per_s": null
+      },
+      "correlated_results": 0,
+      "correlated_context_labels": {},
+      "stages": {
+        "entered_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        },
+        "rejected_before_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        },
+        "rejected_after_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        },
+        "work_slot_acquired": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        },
+        "rejected_before_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        },
+        "http_4xx_after_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        },
+        "bridge_executed": {
+          "yes": null,
+          "known": 0,
+          "unknown": 32930
+        }
+      }
+    },
+    {
+      "workload": "oversized-proof",
+      "client_results": 16971,
+      "http_2xx": 0,
+      "http_non_2xx": 6983,
+      "no_http_status": 9988,
+      "http_status_counts": {
+        "413": 6983
+      },
+      "latency_ms": {
+        "samples": 16971,
+        "p50": 6,
+        "p99": 16
+      },
+      "offer": {
+        "send_timestamps": 0,
+        "send_span_ms": null,
+        "requests_per_s": null
+      },
+      "correlated_results": 0,
+      "correlated_context_labels": {},
+      "stages": {
+        "entered_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        },
+        "rejected_before_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        },
+        "rejected_after_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        },
+        "work_slot_acquired": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        },
+        "rejected_before_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        },
+        "http_4xx_after_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        },
+        "bridge_executed": {
+          "yes": null,
+          "known": 0,
+          "unknown": 16971
+        }
+      }
+    },
+    {
+      "workload": "replay-payload",
+      "client_results": 178828,
+      "http_2xx": 1,
+      "http_non_2xx": 178827,
+      "no_http_status": 0,
+      "http_status_counts": {
+        "200": 1,
+        "409": 178827
+      },
+      "latency_ms": {
+        "samples": 178828,
+        "p50": 0,
+        "p99": 1
+      },
+      "offer": {
+        "send_timestamps": 0,
+        "send_span_ms": null,
+        "requests_per_s": null
+      },
+      "correlated_results": 0,
+      "correlated_context_labels": {},
+      "stages": {
+        "entered_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        },
+        "rejected_before_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        },
+        "rejected_after_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        },
+        "work_slot_acquired": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        },
+        "rejected_before_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        },
+        "http_4xx_after_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        },
+        "bridge_executed": {
+          "yes": null,
+          "known": 0,
+          "unknown": 178828
+        }
+      }
+    },
+    {
+      "workload": "rlp-bomb-malformed",
+      "client_results": 192409,
+      "http_2xx": 0,
+      "http_non_2xx": 192409,
+      "no_http_status": 0,
+      "http_status_counts": {
+        "422": 192409
+      },
+      "latency_ms": {
+        "samples": 192409,
+        "p50": 0,
+        "p99": 1
+      },
+      "offer": {
+        "send_timestamps": 0,
+        "send_span_ms": null,
+        "requests_per_s": null
+      },
+      "correlated_results": 0,
+      "correlated_context_labels": {},
+      "stages": {
+        "entered_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        },
+        "rejected_before_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        },
+        "rejected_after_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        },
+        "work_slot_acquired": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        },
+        "rejected_before_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        },
+        "http_4xx_after_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        },
+        "bridge_executed": {
+          "yes": null,
+          "known": 0,
+          "unknown": 192409
+        }
+      }
+    },
+    {
+      "workload": "saturated-partition",
+      "client_results": 14638,
+      "http_2xx": 14136,
+      "http_non_2xx": 502,
+      "no_http_status": 0,
+      "http_status_counts": {
+        "200": 14136,
+        "503": 502
+      },
+      "latency_ms": {
+        "samples": 14638,
+        "p50": 10,
+        "p99": 12
+      },
+      "offer": {
+        "send_timestamps": 0,
+        "send_span_ms": null,
+        "requests_per_s": null
+      },
+      "correlated_results": 0,
+      "correlated_context_labels": {},
+      "stages": {
+        "entered_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        },
+        "rejected_before_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        },
+        "rejected_after_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        },
+        "work_slot_acquired": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        },
+        "rejected_before_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        },
+        "http_4xx_after_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        },
+        "bridge_executed": {
+          "yes": null,
+          "known": 0,
+          "unknown": 14638
+        }
+      }
+    },
+    {
+      "workload": "valid-but-expensive-depth8",
+      "client_results": 13184,
+      "http_2xx": 7962,
+      "http_non_2xx": 5222,
+      "no_http_status": 0,
+      "http_status_counts": {
+        "200": 7962,
+        "503": 5222
+      },
+      "latency_ms": {
+        "samples": 13184,
+        "p50": 12,
+        "p99": 14
+      },
+      "offer": {
+        "send_timestamps": 0,
+        "send_span_ms": null,
+        "requests_per_s": null
+      },
+      "correlated_results": 0,
+      "correlated_context_labels": {},
+      "stages": {
+        "entered_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        },
+        "rejected_before_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        },
+        "rejected_after_queue": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        },
+        "work_slot_acquired": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        },
+        "rejected_before_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        },
+        "http_4xx_after_work_slot": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        },
+        "bridge_executed": {
+          "yes": null,
+          "known": 0,
+          "unknown": 13184
+        }
+      }
+    }
+  ],
+  "server_contexts": null
+}

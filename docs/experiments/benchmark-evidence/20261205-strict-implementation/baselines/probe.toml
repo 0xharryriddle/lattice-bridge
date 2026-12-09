@@ -1,0 +1,39 @@
+[package]
+name = "baseline-harness"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "public_nightstream"
+path = "public_nightstream.rs"
+
+[features]
+default = ["nightstream"]
+nightstream = []
+
+[dependencies]
+anyhow = "1.0"
+bincode = "1.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand_chacha = "0.9"
+rand_core = "0.9"
+p3-field = "=0.5.1"
+devirgo = { path = "/crates/devirgo" }
+evm-relation = { path = "/crates/evm-relation" }
+neo-params = { path = "/nightstream/crates/neo-params" }
+neo-ajtai = { path = "/nightstream/crates/neo-ajtai" }
+neo-math = { path = "/nightstream/crates/neo-math" }
+neo-ccs = { path = "/nightstream/crates/neo-ccs" }
+neo-reductions = { path = "/nightstream/crates/neo-reductions" }
+neo-transcript = { path = "/nightstream/crates/neo-transcript" }
+
+[profile.dev]
+debug = 0
+incremental = false
+opt-level = 0

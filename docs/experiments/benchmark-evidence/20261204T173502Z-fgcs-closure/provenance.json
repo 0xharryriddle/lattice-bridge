@@ -1,0 +1,16 @@
+{
+  "git_parent": "95b53d7a9c051181e0ec727734405d391781c74c",
+  "toolchain": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)\nbinary: rustc\ncommit-hash: 30f168ef811aec63124eac677e14699baa9395bd\ncommit-date: 2025-03-05\nhost: x86_64-unknown-linux-gnu\nrelease: 1.87.0-nightly\nLLVM version: 20.1.0",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "kernel": "7.0.0-44-generic",
+  "profile": "release: opt=3 fat LTO 1 CGU; .cargo/config.toml target-cpu=native",
+  "lock_sha256": "8b6a3a1e87119e66198ca6aee6af109ba21d21856de0b304f5693858b9c570a6",
+  "offline": true,
+  "source_git_parent": "95b53d7a9c051181e0ec727734405d391781c74c",
+  "validated_source_blobs": 63,
+  "source_overlay_sha256": "946e5a4af814a7a30cce92d236e5c7648cfa0825b7dffe9799ca5a87ba4f6513",
+  "gkr_binary_sha256": "bfde3ccaaa300d83e0641f868d0f8c908c0afd24db2be98dc2624ec19ea964f0",
+  "ring_binary_sha256": "46a89f7be89c9fcfb0ee360b6c084125cfbe8f48802f1cae9003cb6bb9437d0b",
+  "model_and_honest_loopback": "separate test programs, not part of GKR timer",
+  "independent_reproduction": false
+}

@@ -1,0 +1,168 @@
+fixture-probe v0.1.0 (/src/probe) []
+├── ark-bn254 v0.5.0 [curve,default,scalar_field,std]
+│   ├── ark-ec v0.5.0 [default,std]
+│   │   ├── ahash v0.8.15 []
+│   │   │   ├── cfg-if v1.0.5 []
+│   │   │   ├── once_cell v1.21.4 [alloc,default,race,std]
+│   │   │   └── zerocopy v0.8.66 [derive,simd,zerocopy-derive]
+│   │   │       └── zerocopy-derive v0.8.66 (proc-macro) []
+│   │   │           ├── proc-macro2 v1.0.107 [default,proc-macro]
+│   │   │           │   └── unicode-ident v1.0.27 []
+│   │   │           ├── quote v1.0.47 [default,proc-macro]
+│   │   │           │   └── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │           └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut]
+│   │   │               ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │               ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │               └── unicode-ident v1.0.27 []
+│   │   │   [build-dependencies]
+│   │   │   └── version_check v0.9.5 []
+│   │   ├── ark-ff v0.5.0 [asm,default,std]
+│   │   │   ├── ark-ff-asm v0.5.0 (proc-macro) []
+│   │   │   │   ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   │   │   ├── ark-ff-macros v0.5.0 (proc-macro) []
+│   │   │   │   ├── num-bigint v0.4.8 []
+│   │   │   │   │   ├── num-integer v0.1.47 [i128]
+│   │   │   │   │   │   └── num-traits v0.2.19 [i128]
+│   │   │   │   │   │       [build-dependencies]
+│   │   │   │   │   │       └── autocfg v1.5.1 []
+│   │   │   │   │   └── num-traits v0.2.19 [i128] (*)
+│   │   │   │   ├── num-traits v0.2.19 [i128] (*)
+│   │   │   │   ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   │   │   ├── ark-serialize v0.5.0 [ark-serialize-derive,derive,std]
+│   │   │   │   ├── ark-serialize-derive v0.5.0 (proc-macro) []
+│   │   │   │   │   ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   │   ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   │   └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   │   │   │   ├── ark-std v0.5.0 [std]
+│   │   │   │   │   ├── num-traits v0.2.19 [i128] (*)
+│   │   │   │   │   └── rand v0.8.8 [rand_chacha,std_rng]
+│   │   │   │   │       ├── rand_chacha v0.3.1 []
+│   │   │   │   │       │   ├── ppv-lite86 v0.2.21 [simd]
+│   │   │   │   │       │   │   └── zerocopy v0.8.66 [derive,simd,zerocopy-derive] (*)
+│   │   │   │   │       │   └── rand_core v0.6.4 []
+│   │   │   │   │       └── rand_core v0.6.4 []
+│   │   │   │   ├── arrayvec v0.7.8 []
+│   │   │   │   ├── digest v0.10.7 [alloc]
+│   │   │   │   │   └── crypto-common v0.1.7 []
+│   │   │   │   │       ├── generic-array v0.14.7 [more_lengths]
+│   │   │   │   │       │   └── typenum v1.20.1 []
+│   │   │   │   │       │   [build-dependencies]
+│   │   │   │   │       │   └── version_check v0.9.5 []
+│   │   │   │   │       └── typenum v1.20.1 []
+│   │   │   │   └── num-bigint v0.4.8 [] (*)
+│   │   │   ├── ark-std v0.5.0 [std] (*)
+│   │   │   ├── arrayvec v0.7.8 []
+│   │   │   ├── digest v0.10.7 [alloc] (*)
+│   │   │   ├── educe v0.6.0 (proc-macro) [Clone,Copy,Debug,Default,Deref,DerefMut,Eq,Hash,Into,Ord,PartialEq,PartialOrd,default]
+│   │   │   │   ├── enum-ordinalize v4.4.2 [derive]
+│   │   │   │   │   └── enum-ordinalize-derive v4.4.2 (proc-macro) []
+│   │   │   │   │       ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   │       ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   │       └── syn v3.0.10 [clone-impls,default,derive,parsing,printing,proc-macro]
+│   │   │   │   │           ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   │           ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   │           └── unicode-ident v1.0.27 []
+│   │   │   │   ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   │   │   ├── itertools v0.13.0 [use_alloc,use_std]
+│   │   │   │   └── either v1.19.0 [std,use_std]
+│   │   │   ├── num-bigint v0.4.8 [] (*)
+│   │   │   ├── num-traits v0.2.19 [i128] (*)
+│   │   │   ├── paste v1.0.15 (proc-macro) []
+│   │   │   └── zeroize v1.9.2 [zeroize_derive]
+│   │   │       └── zeroize_derive v1.5.0 (proc-macro) []
+│   │   │           ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │           ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │           └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   │   ├── ark-poly v0.5.0 []
+│   │   │   ├── ahash v0.8.15 [] (*)
+│   │   │   ├── ark-ff v0.5.0 [asm,default,std] (*)
+│   │   │   ├── ark-serialize v0.5.0 [ark-serialize-derive,derive,std] (*)
+│   │   │   ├── ark-std v0.5.0 [std] (*)
+│   │   │   ├── educe v0.6.0 (proc-macro) [Clone,Copy,Debug,Default,Deref,DerefMut,Eq,Hash,Into,Ord,PartialEq,PartialOrd,default] (*)
+│   │   │   └── hashbrown v0.15.5 [allocator-api2,inline-more]
+│   │   │       └── allocator-api2 v0.2.22 [alloc]
+│   │   ├── ark-serialize v0.5.0 [ark-serialize-derive,derive,std] (*)
+│   │   ├── ark-std v0.5.0 [std] (*)
+│   │   ├── educe v0.6.0 (proc-macro) [Clone,Copy,Debug,Default,Deref,DerefMut,Eq,Hash,Into,Ord,PartialEq,PartialOrd,default] (*)
+│   │   ├── hashbrown v0.15.5 [allocator-api2,inline-more] (*)
+│   │   ├── itertools v0.13.0 [use_alloc,use_std] (*)
+│   │   ├── num-bigint v0.4.8 [] (*)
+│   │   ├── num-integer v0.1.47 [i128] (*)
+│   │   ├── num-traits v0.2.19 [i128] (*)
+│   │   └── zeroize v1.9.2 [zeroize_derive] (*)
+│   ├── ark-ff v0.5.0 [asm,default,std] (*)
+│   └── ark-std v0.5.0 [std] (*)
+├── ark-ff v0.5.0 [asm,default,std] (*)
+├── blake3 v1.8.7 [default,std]
+│   ├── arrayvec v0.7.8 []
+│   ├── cfg-if v1.0.5 []
+│   ├── constant_time_eq v0.4.2 [std]
+│   └── cpufeatures v0.3.1 []
+│   [build-dependencies]
+│   └── cc v1.11.2 []
+│       ├── find-msvc-tools v0.1.15 []
+│       └── shlex v2.0.1 [default,std]
+├── gkr v0.1.0 (/src/gkr) []
+│   ├── ark-bn254 v0.5.0 [curve,default,scalar_field,std] (*)
+│   ├── ark-ec v0.5.0 [default,std] (*)
+│   ├── ark-ff v0.5.0 [asm,default,std] (*)
+│   ├── ciborium v0.2.2 [default,std]
+│   │   ├── ciborium-io v0.2.2 [alloc,std]
+│   │   ├── ciborium-ll v0.2.2 []
+│   │   │   ├── ciborium-io v0.2.2 [alloc,std]
+│   │   │   └── half v2.7.1 []
+│   │   │       ├── cfg-if v1.0.5 []
+│   │   │       └── zerocopy v0.8.66 [derive,simd,zerocopy-derive] (*)
+│   │   └── serde v1.0.229 [alloc,derive,serde_derive,std]
+│   │       ├── serde_core v1.0.229 [alloc,result,std]
+│   │       └── serde_derive v1.0.229 (proc-macro) [default]
+│   │           ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │           ├── quote v1.0.47 [default,proc-macro] (*)
+│   │           └── syn v3.0.10 [clone-impls,default,derive,parsing,printing,proc-macro] (*)
+│   ├── const-oid v0.9.6 []
+│   ├── hex v0.4.3 [alloc,default,std]
+│   ├── hex-literal v0.4.1 []
+│   ├── keccak v0.1.6 []
+│   ├── rayon v1.12.0 []
+│   │   ├── either v1.19.0 [std,use_std]
+│   │   └── rayon-core v1.13.0 []
+│   │       ├── crossbeam-deque v0.8.8 [default,std]
+│   │       │   ├── crossbeam-epoch v0.9.21 [alloc,std]
+│   │       │   │   └── crossbeam-utils v0.8.23 [default,std]
+│   │       │   └── crossbeam-utils v0.8.23 [default,std]
+│   │       └── crossbeam-utils v0.8.23 [default,std]
+│   ├── tracing v0.1.44 [attributes,default,std,tracing-attributes]
+│   │   ├── pin-project-lite v0.2.19 []
+│   │   ├── tracing-attributes v0.1.31 (proc-macro) []
+│   │   │   ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   │   └── tracing-core v0.1.36 [default,once_cell,std]
+│   │       └── once_cell v1.21.4 [alloc,default,race,std]
+│   └── tracing-forest v0.1.6 [default,smallvec]
+│       ├── smallvec v1.16.6 [write]
+│       ├── thiserror v1.0.69 []
+│       │   └── thiserror-impl v1.0.69 (proc-macro) []
+│       │       ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│       │       ├── quote v1.0.47 [default,proc-macro] (*)
+│       │       └── syn v2.0.119 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│       ├── tracing v0.1.44 [attributes,default,std,tracing-attributes] (*)
+│       └── tracing-subscriber v0.3.23 [alloc,ansi,default,fmt,nu-ansi-term,registry,sharded-slab,smallvec,std,thread_local,tracing-log]
+│           ├── nu-ansi-term v0.50.3 [default,std]
+│           ├── sharded-slab v0.1.7 []
+│           │   └── lazy_static v1.5.1 []
+│           ├── smallvec v1.16.6 [write]
+│           ├── thread_local v1.1.10 []
+│           │   └── cfg-if v1.0.5 []
+│           ├── tracing-core v0.1.36 [default,once_cell,std] (*)
+│           └── tracing-log v0.2.0 [log-tracer,std]
+│               ├── log v0.4.35 [alloc,std]
+│               ├── once_cell v1.21.4 [alloc,default,race,std]
+│               └── tracing-core v0.1.36 [default,once_cell,std] (*)
+├── hex v0.4.3 [alloc,default,std]
+└── keccak v0.1.6 []

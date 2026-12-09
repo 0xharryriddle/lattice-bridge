@@ -1,0 +1,10 @@
+{
+  "commit": "b3419f8fe5fba90c34862143f09f6f5f59f98ac4",
+  "clean_tree": true,
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "pinned_cpu": 11,
+  "rayon_num_threads": 1,
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+  "bridge_relation_full_sha256": "0c0056bdd6bfd71039bd15dd544a7dd10a3c0f48935d7028a7d4676b464ea50d",
+  "research_fri_q_sweep_sha256": "fa7fb1e37696751e1966c39fcaecf685b7977a1b4855a0dc85ff0afe680eed4b"
+}

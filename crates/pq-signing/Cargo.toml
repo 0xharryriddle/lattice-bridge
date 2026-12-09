@@ -1,0 +1,19 @@
+[package]
+name = "pq-signing"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha2 = "0.10"
+thiserror = "1.0"
+openssl = { version = "0.10", optional = true }
+
+# Native PQ crypto bindings (M10 WS-4 deferred)
+# Enable with --features pq to use real Dilithium/SPHINCS+ implementations.
+pqcrypto-dilithium = { version = "0.5", optional = true }
+pqcrypto-sphincsplus = { version = "0.5", optional = true }
+pqcrypto-traits = { version = "0.3", optional = true }
+
+[features]
+mldsa65 = ["dep:openssl"]
+pq = ["pqcrypto-dilithium", "pqcrypto-sphincsplus", "pqcrypto-traits"]

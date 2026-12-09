@@ -1,0 +1,61 @@
+{
+  "fixture": "amb::tests::fixed_instance_checks_original_vars_and_public_statement_id",
+  "tsv_sha256": "8d59223485b84a61eb7f76f2d9d16fe9a4a8c8d1eb58968fa44c5ca1b79c8ecd",
+  "jobs": [
+    {
+      "name": "header-rlp",
+      "message_bytes": 500,
+      "digest_hex": "32ab5a418cadc5c2d83b9df1358d66fe38b13bb3e597f7c427324b20a7cd754a",
+      "padded_permutations": 4
+    },
+    {
+      "name": "source-amb",
+      "message_bytes": 20,
+      "digest_hex": "e2c07404b8c1df4c46226425cac68c28d27a766bbddce62309f36724839b22c0",
+      "padded_permutations": 1
+    },
+    {
+      "name": "nonce-slot-zero",
+      "message_bytes": 64,
+      "digest_hex": "ad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb5",
+      "padded_permutations": 1
+    },
+    {
+      "name": "slot",
+      "message_bytes": 32,
+      "digest_hex": "f0df3dcda05b4fbd9c655cde3d5ceb211e019e72ec816e127a59e7195f2cd7f5",
+      "padded_permutations": 1
+    },
+    {
+      "name": "account-leaf",
+      "message_bytes": 108,
+      "digest_hex": "b3a9fd6214ca91d54921faabb42f63d82575a9c4302982ef5bec2279322c45ff",
+      "padded_permutations": 1
+    },
+    {
+      "name": "storage-leaf",
+      "message_bytes": 69,
+      "digest_hex": "e76df332b508e9c067cebce2f3a443b2d549cbe76f6cd64b47949f81fa3a27af",
+      "padded_permutations": 1
+    },
+    {
+      "name": "vars",
+      "message_bytes": 256,
+      "digest_hex": "00979c1a7ccb690a5dc7bab3091818eee602f8201e7e6d87b6074df713ed32d5",
+      "padded_permutations": 2
+    }
+  ],
+  "strict_envelope_layout": {
+    "account_rlp_bytes": 70,
+    "nonproof_bytes_by_quorum": {
+      "3": 10980,
+      "4": 14290,
+      "5": 17600
+    },
+    "separate_policy_digest_bytes": 0,
+    "provisioned_der_key_bytes": 9870,
+    "full_receipt_bytes_measured": null
+  },
+  "total_permutations": 11,
+  "native_proof_checked_by_this_script": false
+}

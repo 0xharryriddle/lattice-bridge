@@ -1,0 +1,341 @@
+{
+  "scope": "GKR only: public seed=42 state-inclusion fixtures, fresh processes, one logical CPU, no FRI, PCS, fold, chain authentication, network or settlement",
+  "binary_sha256": "bfde3ccaaa300d83e0641f868d0f8c908c0afd24db2be98dc2624ec19ea964f0",
+  "cpu": 11,
+  "iterations_planned_per_depth": 10,
+  "first_pair": [
+    6,
+    8
+  ],
+  "reverse_on_even_blocks": true,
+  "statistics": {
+    "6": {
+      "n": 10,
+      "failed_or_blocked": false,
+      "gkr_prove_ms": {
+        "median": 963.1711170000001,
+        "min": 868.030762,
+        "max": 998.946143,
+        "sample_sd": 35.00733447128207
+      },
+      "statement_hash_check_ms": {
+        "median": 565.2714779999999,
+        "min": 559.153709,
+        "max": 589.927024,
+        "sample_sd": 10.446588006132906
+      },
+      "gkr_public_verify_ms": {
+        "median": 867.8205895000001,
+        "min": 816.024996,
+        "max": 914.959916,
+        "sample_sd": 24.21169622575561
+      },
+      "build_time_ms": {
+        "median": 87.0437635,
+        "min": 80.051402,
+        "max": 98.002291,
+        "sample_sd": 6.26812767200013
+      },
+      "peak_runner_rss_kib": {
+        "median": 339406.0,
+        "min": 339352,
+        "max": 339460,
+        "sample_sd": 40.93137888927977
+      },
+      "proof_bundle_bincode_bytes": {
+        "median": 392317.0,
+        "min": 392317,
+        "max": 392317,
+        "sample_sd": 0.0
+      },
+      "proof_hashes": [
+        "f159cb3a6a248a9a2f7b9da39a5f861f0b0bd57fb9f5c4f1523554c68fdf0545"
+      ]
+    },
+    "8": {
+      "n": 10,
+      "failed_or_blocked": false,
+      "gkr_prove_ms": {
+        "median": 1452.1580334999999,
+        "min": 1396.146815,
+        "max": 1524.8054829999999,
+        "sample_sd": 41.39215024477691
+      },
+      "statement_hash_check_ms": {
+        "median": 712.2307905,
+        "min": 693.288107,
+        "max": 736.7227240000001,
+        "sample_sd": 15.028781131156254
+      },
+      "gkr_public_verify_ms": {
+        "median": 1066.3783134999999,
+        "min": 1035.985149,
+        "max": 1176.147271,
+        "sample_sd": 40.34619472874827
+      },
+      "build_time_ms": {
+        "median": 107.508275,
+        "min": 93.98045300000001,
+        "max": 119.769873,
+        "sample_sd": 8.01443114867472
+      },
+      "peak_runner_rss_kib": {
+        "median": 444138.0,
+        "min": 444012,
+        "max": 444180,
+        "sample_sd": 54.81443443311463
+      },
+      "proof_bundle_bincode_bytes": {
+        "median": 406285.0,
+        "min": 406285,
+        "max": 406285,
+        "sample_sd": 0.0
+      },
+      "proof_hashes": [
+        "dcf1f2497f22c748cd0a484569df2f212bcbd2b2bd204bce3a06d957eff9a850"
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "block": 1,
+      "depth": 6,
+      "start": "2026-12-04T17:57:31.607031+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3277680640,
+      "free_disk_bytes": 8251576320,
+      "directory": "r01-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:57:35.479928+00:00"
+    },
+    {
+      "block": 1,
+      "depth": 8,
+      "start": "2026-12-04T17:57:35.481544+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3237675008,
+      "free_disk_bytes": 8240357376,
+      "directory": "r01-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:57:40.515950+00:00"
+    },
+    {
+      "block": 2,
+      "depth": 8,
+      "start": "2026-12-04T17:57:40.517603+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3187658752,
+      "free_disk_bytes": 8232886272,
+      "directory": "r02-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:57:45.534243+00:00"
+    },
+    {
+      "block": 2,
+      "depth": 6,
+      "start": "2026-12-04T17:57:45.535862+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3152130048,
+      "free_disk_bytes": 8268759040,
+      "directory": "r02-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:57:49.344156+00:00"
+    },
+    {
+      "block": 3,
+      "depth": 6,
+      "start": "2026-12-04T17:57:49.345574+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3271507968,
+      "free_disk_bytes": 8265129984,
+      "directory": "r03-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:57:52.931689+00:00"
+    },
+    {
+      "block": 3,
+      "depth": 8,
+      "start": "2026-12-04T17:57:52.933091+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3354640384,
+      "free_disk_bytes": 8261160960,
+      "directory": "r03-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:57:57.969224+00:00"
+    },
+    {
+      "block": 4,
+      "depth": 8,
+      "start": "2026-12-04T17:57:57.970721+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3108057088,
+      "free_disk_bytes": 8250769408,
+      "directory": "r04-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:02.994329+00:00"
+    },
+    {
+      "block": 4,
+      "depth": 6,
+      "start": "2026-12-04T17:58:02.995938+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3200966656,
+      "free_disk_bytes": 8246431744,
+      "directory": "r04-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:06.825357+00:00"
+    },
+    {
+      "block": 5,
+      "depth": 6,
+      "start": "2026-12-04T17:58:06.827041+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3080974336,
+      "free_disk_bytes": 8241164288,
+      "directory": "r05-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:10.706113+00:00"
+    },
+    {
+      "block": 5,
+      "depth": 8,
+      "start": "2026-12-04T17:58:10.707624+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3197583360,
+      "free_disk_bytes": 8237400064,
+      "directory": "r05-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:15.741425+00:00"
+    },
+    {
+      "block": 6,
+      "depth": 8,
+      "start": "2026-12-04T17:58:15.743357+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3110543360,
+      "free_disk_bytes": 8233062400,
+      "directory": "r06-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:20.716005+00:00"
+    },
+    {
+      "block": 6,
+      "depth": 6,
+      "start": "2026-12-04T17:58:20.717639+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3531063296,
+      "free_disk_bytes": 8229986304,
+      "directory": "r06-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:24.557206+00:00"
+    },
+    {
+      "block": 7,
+      "depth": 6,
+      "start": "2026-12-04T17:58:24.558654+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3461844992,
+      "free_disk_bytes": 8225869824,
+      "directory": "r07-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:28.376170+00:00"
+    },
+    {
+      "block": 7,
+      "depth": 8,
+      "start": "2026-12-04T17:58:28.377659+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3521650688,
+      "free_disk_bytes": 8222142464,
+      "directory": "r07-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:33.370643+00:00"
+    },
+    {
+      "block": 8,
+      "depth": 8,
+      "start": "2026-12-04T17:58:33.372137+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3487391744,
+      "free_disk_bytes": 8217952256,
+      "directory": "r08-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:38.402436+00:00"
+    },
+    {
+      "block": 8,
+      "depth": 6,
+      "start": "2026-12-04T17:58:38.404277+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3357704192,
+      "free_disk_bytes": 8213827584,
+      "directory": "r08-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:42.271743+00:00"
+    },
+    {
+      "block": 9,
+      "depth": 6,
+      "start": "2026-12-04T17:58:42.273288+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3134885888,
+      "free_disk_bytes": 8206696448,
+      "directory": "r09-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:46.037897+00:00"
+    },
+    {
+      "block": 9,
+      "depth": 8,
+      "start": "2026-12-04T17:58:46.039402+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3212812288,
+      "free_disk_bytes": 8202747904,
+      "directory": "r09-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:50.941301+00:00"
+    },
+    {
+      "block": 10,
+      "depth": 8,
+      "start": "2026-12-04T17:58:50.942853+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3265241088,
+      "free_disk_bytes": 8198463488,
+      "directory": "r10-d8",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:55.767847+00:00"
+    },
+    {
+      "block": 10,
+      "depth": 6,
+      "start": "2026-12-04T17:58:55.769407+00:00",
+      "cap_bytes": 1644593152,
+      "available_bytes": 3549949952,
+      "free_disk_bytes": 8194035712,
+      "directory": "r10-d6",
+      "status": "accepted",
+      "exit_code": 0,
+      "end": "2026-12-04T17:58:59.567605+00:00"
+    }
+  ]
+}

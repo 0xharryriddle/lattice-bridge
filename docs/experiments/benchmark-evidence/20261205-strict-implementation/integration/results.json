@@ -1,0 +1,59 @@
+{
+  "scope": "Public component and refusal evidence only. No full AMB fold, full AMB receipt, consensus proof, public deployment or P128 claim.",
+  "test_passes_by_lane": {
+    "amb-solidity": 2,
+    "committee": 2,
+    "gkr": 28,
+    "folding": 11,
+    "fold-callers": 2,
+    "amb-source": 8,
+    "root-authority": 4,
+    "root-sampler": 1
+  },
+  "test_total": 58,
+  "test_failures_in_these_checks": 0,
+  "operator_cli": {
+    "initial_install": true,
+    "duplicate_install_refused": true,
+    "old_frame_refused": true,
+    "stale_rotation_refused": true,
+    "rotated_same_namespace": true,
+    "observed_receipts": 0,
+    "private_key_files": 0,
+    "signatures_generated": 0,
+    "transactions": 0
+  },
+  "source_fixture_observed": {
+    "keccak_f_blocks": 11,
+    "public_input_wires": 14340,
+    "layers": 678,
+    "gates": 16960553,
+    "zero_output_residuals": 16444,
+    "sum_predecessor_bit_lengths": 10273
+  },
+  "conditional_exact_fold_storage_not_measured_rss": {
+    "sumcheck_rounds": 20546,
+    "witness_ring_elements": 39707599,
+    "decomposition_length": 5,
+    "ajtai_matrix_columns": 198537995,
+    "ajtai_matrix_rows": 4,
+    "bytes_per_ring_element": 192,
+    "dense_key_bytes": 152477180160,
+    "profile_maximum_columns": 65536,
+    "maximum_installed_multiple_of_five": 65535,
+    "maximum_input_wires_even_for_one_layer": 8
+  },
+  "archived_m61_x5": {
+    "p": 2305843009213693951,
+    "gcd_5_p_minus_1": 5,
+    "gcd_5_p_squared_minus_1": 5,
+    "status": "legacy explicit arithmetic replay only; standard Poseidon permutation premise does not hold for x^5 here"
+  },
+  "strict_packet_accounting": {
+    "fixed_wire_bytes": 39,
+    "node_length_prefix_bytes_each": 4,
+    "committee_index_and_signature_bytes_each": 3310,
+    "separate_transmitted_policy_digest_bytes": 0,
+    "note": "Add message, header RLP, account RLP, both proof frames, all node bytes/prefixes, and all indexed signatures. External policy/checkpoint provisioning is excluded. No measured executed-transfer size."
+  }
+}

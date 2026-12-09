@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-04T21:51:27.896211+00:00",
+  "memory_max_bytes": 486539264,
+  "swap_max_bytes": 0,
+  "ram_floor_bytes": 1181116007,
+  "disk_floor_bytes": 2147483648,
+  "cpu_affinity": [
+    11
+  ],
+  "timeout_s": 35,
+  "before_available_mem_bytes": 9555288064,
+  "before_available_disk_bytes": 7887552512,
+  "min_sampled_available_mem_bytes": 9534816256,
+  "min_sampled_available_disk_bytes": 7887544320,
+  "admitted": true,
+  "exit_code": 1,
+  "elapsed_s": 0.20126839600015956,
+  "scope_memory_peak_bytes": 242102272,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "label": "amb-fixed-leaf",
+  "max_rss_kib": 1737032,
+  "op": "negative",
+  "rows": [
+    {
+      "all_rejected": true,
+      "case": "statement_word",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1381679264263361177, got 1909295894445544657"
+      },
+      "gkr_public_verifier_ms": 2273.178375,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 2190.956658,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "input[0] += 1 (first packed statement word)",
+      "nonzero_residuals": 1,
+      "tgk_verify_ms": 1925.2665499999998,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1752829742109201770, got 1000144791028907447"
+      }
+    },
+    {
+      "all_rejected": true,
+      "case": "storage_word",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 783165949438789718, got 1909295894445544657"
+      },
+      "gkr_public_verifier_ms": 2314.7962820000002,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 2170.123153,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "flip bit 0 of byte 31 of the storage word at input 14332",
+      "nonzero_residuals": 2,
+      "tgk_verify_ms": 1890.075722,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 131643427481368928, got 1000144791028907447"
+      }
+    },
+    {
+      "all_rejected": true,
+      "case": "keccak_preimage_byte",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 592620755297606212, got 1909295894445544657"
+      },
+      "gkr_public_verifier_ms": 2341.9741529999997,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 2308.56072,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "flip bit 0 of header RLP byte 100 (input 810)",
+      "nonzero_residuals": 132,
+      "tgk_verify_ms": 2042.881633,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 812427629580915909, got 1000144791028907447"
+      }
+    },
+    {
+      "all_rejected": true,
+      "case": "storage_leaf_rlp_byte",
+      "gkr_public_verifier": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1308770874330495663, got 1909295894445544657"
+      },
+      "gkr_public_verifier_ms": 2261.3176209999997,
+      "gkr_statement_binding": {
+        "accepted": false,
+        "error": "Invalid input: GKR proof bundle statement hash does not match the supplied circuit and inputs"
+      },
+      "gkr_statement_binding_ms": 2205.171887,
+      "honest_prover_on_mutated_assignment": {
+        "accepted": false,
+        "error": "Verification failed: tensor GKR evaluation disagrees with expected outputs"
+      },
+      "mutation": "flip bit 0 of storage leaf list prefix byte 0xf8 (input 10820)",
+      "nonzero_residuals": 112,
+      "tgk_verify_ms": 1991.918136,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 2148038375881212985, got 1000144791028907447"
+      }
+    },
+    {
+      "case": "statement_word",
+      "host_edit": "statement_id[0] ^= 1",
+      "host_preprocessing": {
+        "accepted": true
+      },
+      "tgk_verify_ms": 1887.978299,
+      "tgk_verify_original_frame": {
+        "accepted": false,
+        "error": "Verification failed: layer 677 phase 1 sumcheck failed at round 1: expected 1103907526977791414, got 1000144791028907447"
+      }
+    },
+    {
+      "case": "storage_word",
+      "host_edit": "message byte 95 ^= 1 (changes the storage word)",
+      "host_preprocessing": {
+        "accepted": false,
+        "error": "witness shape mismatch: storage proof does not contain the canonical RLP of the message hash"
+      }
+    },
+    {
+      "case": "keccak_preimage_byte",
+      "host_edit": "header_rlp[100] ^= 1",
+      "host_preprocessing": {
+        "accepted": false,
+        "error": "witness shape mismatch: execution header hash mismatch"
+      }
+    },
+    {
+      "case": "storage_leaf_rlp_byte",
+      "host_edit": "storage leaf byte 0 ^= 1",
+      "host_preprocessing": {
+        "accepted": false,
+        "error": "MPT proof error: root mismatch: expected [231, 109, 243, 50, 181, 8, 233, 192, 103, 206, 188, 226, 243, 164, 67, 178, 213, 73, 203, 231, 111, 108, 214, 75, 71, 148, 159, 129, 250, 58, 39, 175], computed [172, 238, 61, 3, 189, 174, 205, 220, 117, 20, 155, 247, 164, 225, 80, 126, 5, 45, 44, 243, 254, 13, 126, 220, 51, 88, 210, 107, 3, 56, 179, 169]: root mismatch: expected [231, 109, 243, 50, 181, 8, 233, 192, 103, 206, 188, 226, 243, 164, 67, 178, 213, 73, 203, 231, 111, 108, 214, 75, 71, 148, 159, 129, 250, 58, 39, 175], computed [172, 238, 61, 3, 189, 174, 205, 220, 117, 20, 155, 247, 164, 225, 80, 126, 5, 45, 44, 243, 254, 13, 126, 220, 51, 88, 210, 107, 3, 56, 179, 169]"
+      }
+    }
+  ],
+  "exit": 0,
+  "time_v_max_rss_kib": 1737032
+}
