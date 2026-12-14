@@ -17,7 +17,7 @@ class RevisionLedger(unittest.TestCase):
         cls.report = json.loads(out.getvalue())
 
     def test_crt_prime_certificates_require_proved_factors(self):
-        for n, r in [(18446744073709436929, 8517349453), (18446744073709608961, 7901051977843)]:
+        for n, r in [(18446744073709551521, 43294085790719), (18446744073709549153, 26662990129)]:
             cert = crt_certificate(n, r)
             self.assertEqual(cert['modulus_decimal'], str(n))
             self.assertEqual(pow(cert['witness'], n - 1, n), 1)
@@ -70,7 +70,7 @@ class RevisionLedger(unittest.TestCase):
     def test_core_svp_integer_width_and_first_qualifying_block(self):
         model = self.report['core_svp_model']
         beta = 2 * (1 << 16) * 546_000_000
-        q = 18446744073709436929 * 18446744073709608961
+        q = 18446744073709551521 * 18446744073709549153
         self.assertEqual(model['beta'], beta)
         self.assertEqual(int(model['modulus_decimal']), q)
         rows = {(row['d'], row['rank']): row for row in model['rows']}

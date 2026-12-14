@@ -137,7 +137,15 @@ def is_prime(n):
 
 
 # ---------------------------------------------------------------- lattice
-Q1, Q2 = 18446744073709436929, 18446744073709608961
+# P128 modulus q = Q1*Q2.  Both primes are 33 mod 64, so X^4096+1 splits into 16 irreducible
+# factors of degree 256 modulo each (partial splitting, needed for invertible challenge differences).
+Q1, Q2 = 2**64 - 95, 2**64 - 2463
+# Auxiliary NTT primes (1 mod 8192) used only to compute ring products exactly over Z.
+NTT_PRIMES = (18446744073709436929, 18446744073709314049, 18446744073709305857,
+              18446744073709264897, 18446744073708797953)   # all below 2^64, as in crt_ntt.rs
+CHALLENGE_WEIGHT = 33         # folding challenges: exactly 33 coefficients in {-1,+1}, the rest 0
+RING_D = 4096
+MAX_FOLD = 65                 # at most B+1 = 65 instances folded per step (B <= 64)
 B2 = 546_000_000
 
 
@@ -212,19 +220,44 @@ def main():
 
     print("== Primes ==")
     for x in (Q1, Q2):
-        assert is_prime(x) and x % 8192 == 1
-    old = 2**64 - 2**12 + 1
-    print(f"  q1, q2 prime and 1 mod 8192; old prime {old}: mod 4096 = {old % 4096}, mod 8192 = {old % 8192}")
+        order = next(o for o in range(1, 2 * RING_D + 1) if pow(x, o, 2 * RING_D) == 1)
+        assert is_prime(x) and x < 2**64 and x % 64 == 33 and order == 256
+    for x in NTT_PRIMES:
+        assert is_prime(x) and x % (2 * RING_D) == 1 and 2**63 < x < 2**64
+    # integer coefficients of A*u (|a| <= q/2, balanced digits |u| <= 2^15, d terms) fit three NTT primes
+    coef = RING_D * (q // 2) * 2**15
+    M = NTT_PRIMES[0] * NTT_PRIMES[1] * NTT_PRIMES[2]
+    assert 2 * coef < M and 2 * coef > NTT_PRIMES[0] * NTT_PRIMES[1]   # three primes needed and sufficient
+    full = RING_D * (q // 2) ** 2                                   # two full-width operands
+    P5 = 1
+    for x in NTT_PRIMES:
+        P5 *= x
+    assert 2 * full < P5 and 2 * full > P5 // NTT_PRIMES[-1]           # five primes needed and sufficient
+    print(f"  q1 = 2^64-95, q2 = 2^64-2463: prime, 33 mod 64, X^{RING_D}+1 has 16 factors of degree 256 mod each")
+    print(f"  log2 q = {log2(q):.4f}; exact products of A*u need |coef| < 2^{log2(coef):.1f}: three 64-bit NTT primes; full x full: five")
+
+    print("== Folding challenge set ==")
+    from math import comb
+    w = CHALLENGE_WEIGHT
+    size = comb(RING_D, w) * 2**w
+    ls_bound = min(x ** (1 / 16) for x in (Q1, Q2)) / 4      # Lyubashevsky-Seiler, k = 16 factors
+    assert ls_bound > 2 and all(3**16 * 16**8 < x for x in (Q1, Q2))   # exact: (3*sqrt(16))^16 < q_i, so |y|_inf <= 3 is invertible
+    # differences of two challenges have |.|_inf <= 2 < 3, so every difference is invertible in R_q
+    fold_err = Fr(MAX_FOLD, size)
+    assert log2(size) > 306 and flog2(fold_err) < -300 and fold_err < pr.rbr(m)
+    print(f"  |C| = 2^{log2(size):.2f} (weight {w}, signs +-1); invertibility bound q_i^(1/16)/4 = {ls_bound:.3f} > 2")
+    print(f"  folding challenge error {MAX_FOLD}/|C| = 2^{flog2(fold_err):.2f} < kappa_rbr; extraction slack |c-c'|_1 <= {2*w}")
+    print(f"  if compiled like Layer 1: K*eps_fold <= 2^{LOG_C + LOG_K + 2*LOG_T + flog2(fold_err):.1f}")
 
     print("== Module-SIS, l2 core-SVP ==")
     lb = 1 + 16 + log2(B2)
     print(f"  log2 beta = {lb:.2f}")
     for d, k in ((2048, 1), (4096, 1), (4096, 2)):
-        bs, w = core_svp(d * k, 128, lb)
+        bs, w = core_svp(d * k, log2(Q1 * Q2), lb)
         assert 0.265 * bs > TARGET
         print(f"  d={d} kappa={k}: b={bs} w={w} classical 2^{0.292*bs:.0f} quantum 2^{0.265*bs:.0f}")
     print("  gamma_ext sweep (d=4096):",
-          {g: core_svp(4096, 128, 1 + g + log2(B2))[0] for g in (0, 8, 16, 24, 32, 48)})
+          {g: core_svp(4096, log2(Q1 * Q2), 1 + g + log2(B2))[0] for g in (0, 8, 16, 24, 32, 48)})
     mc, mu = int((B2 / 2**15)**2), int((B2 / 2**16)**2)
     print(f"  B2 covers {mc:,} centred digits or {mu:,} digits of magnitude below 2^16")
 

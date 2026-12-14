@@ -12,15 +12,17 @@ EXTENSION_DEGREE = 8
 DIGEST_BYTES = 64
 QUERIES = 147
 SLOTS_PER_TRANSFER = 1 << 20
-CRT_FACTORS = ((18446744073709436929, 8517349453), (18446744073709608961, 7901051977843))
+# P128 primes 2^64-95 and 2^64-2463 (33 mod 64: X^4096+1 splits into 16 factors of degree 256),
+# each with a proved prime factor of n-1 above sqrt(n).
+CRT_FACTORS = ((18446744073709551521, 43294085790719), (18446744073709549153, 26662990129))
 
 
 def crt_certificate(n, large_factor):
     """Pocklington: one proved prime divisor of n-1 greater than sqrt(n) suffices."""
     r = large_factor
-    if (n < 3 or (n-1) % 8192 or r < 3 or r % 2 == 0 or (n-1) % r or r*r <= n
+    if (n < 3 or n % 64 != 33 or r < 3 or r % 2 == 0 or (n-1) % r or r*r <= n
             or any(r % d == 0 for d in range(3, isqrt(r)+1, 2))):
-        raise ValueError('invalid prime factor, order, or size for CRT certificate')
+        raise ValueError('invalid prime factor, splitting class, or size for CRT certificate')
     for a in (2, 3, 5, 7):
         if pow(a, n-1, n) == 1 and gcd(pow(a, (n-1)//r, n) - 1, n) == 1:
             return {'modulus_decimal': str(n), 'prime_factor_of_n_minus_one': r, 'witness': a}

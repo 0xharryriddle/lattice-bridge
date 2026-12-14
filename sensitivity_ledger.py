@@ -5,7 +5,7 @@ Run:  python3 sensitivity_ledger.py            prints every table entry
       python3 sensitivity_ledger.py --csv F    also writes the figure data to file F
 """
 import sys
-from math import ceil
+from math import ceil, floor
 from security_budget import Profile, q_min, core_svp, B2, log2
 
 DIGEST, STMT, COMMIT = 64, 282, 4096 * 16        # bytes
@@ -67,8 +67,9 @@ def main():
         path = sys.argv[sys.argv.index("--csv") + 1]
         with open(path, "w") as f:
             f.write("Q,bits,fri_kib\n")
-            for Q in range(16, 201, 4):
-                f.write(f"{Q},{Profile(Q=Q).bits():.2f},{kib(fri_bytes(Q)):.1f}\n")
+            for Q in sorted(set(range(16, 201, 4)) | {146, 147}):
+                bits = Profile(Q=Q).bits()
+                f.write(f"{Q},{floor(bits * 100) / 100:.2f},{kib(fri_bytes(Q)):.1f}\n")   # rounded down
         print("wrote", path)
 
 
