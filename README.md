@@ -31,10 +31,31 @@ flowchart LR
 
 ---
 
-## 2. Repository Layout
+## 2. P128 Analytic Parameter Profile
+
+The analytic `P128` parameter set is verified by exact rational and integer arithmetic in [`security_budget.py`](security_budget.py), [`sensitivity_ledger.py`](sensitivity_ledger.py), and [`scripts/revision_ledger.py`](scripts/revision_ledger.py):
+
+- **Partially splitting modulus:** $q = q_1 q_2 \approx 2^{128}$ at ring degree $d = 4096$ ($\kappa = 1$), with
+  $$q_1 = 2^{64} - 95 = 18{,}446{,}744{,}073{,}709{,}551{,}521, \qquad q_2 = 2^{64} - 2463 = 18{,}446{,}744{,}073{,}709{,}549{,}153.$$
+  Both primes satisfy $q_i \equiv 33 \pmod{64}$ with multiplicative order $256 \bmod 8192$, so $X^{4096} + 1$ splits into **16 irreducible factors** of degree 256 modulo each prime (partial splitting).
+- **Weight-33 ternary folding challenge set:** Each folding challenge in $\mathcal{C} \subset R_q$ has **exact Hamming weight 33** with non-zero coefficients in $\{-1, +1\}$ ($|\mathcal{C}| = \binom{4096}{33} 2^{33} \approx 2^{306.11}$, folding challenge error $65/|\mathcal{C}| \approx 2^{-300.08}$ for $B \le 64$). Differences satisfy $\|c - c'\|_\infty \le 2 < q_i^{1/16}/4 = 4.000$ (Lyubashevsky–Seiler invertibility) and $\|c - c'\|_1 \le 66$. Implemented via unbiased partial Fisher–Yates selection and SHAKE256 sign bits in [`crates/folding/src/crt_ntt.rs`](crates/folding/src/crt_ntt.rs) (`sample_folding_challenge`).
+- **Exact-product ring kernel (`mul_crt_ntt`):** Uses 1 auxiliary 64-bit NTT prime for ternary $\times$ ternary (`0.513 ms`), 3 primes for $A \cdot u$ full $\times$ balanced base-$2^{16}$ digits (`1.621 ms`), and 5 primes for full $\times$ full (`2.247 ms`) at $d = 4096$ ([`20261216-ring-kernel-partial-split`](docs/experiments/benchmark-evidence/20261216-ring-kernel-partial-split/README.md)).
+- **FRI & QROM budget:** Base field $p = 2^{61} - 1$, extension $\mathbb{F}_{p^8}$, rate $\rho = 1/16$, $|D_0| \le 2^{26}$, $Q = 147$ queries, 512-bit SHAKE256 digests, $K \le 2^{20}$ proofs.
+
+Run the standalone security-budget verifier (Python 3 standard library only):
+
+```bash
+python3 security_budget.py      # prints: ALL ASSERTIONS PASSED
+python3 sensitivity_ledger.py   # reproduces sensitivity, batch, and calldata gas ledgers
+```
+
+---
+
+## 3. Repository Layout
 
 | Path | Role |
 |---|---|
+| [`security_budget.py`](security_budget.py), [`sensitivity_ledger.py`](sensitivity_ledger.py) | Standalone exact-rational verifiers for the P128 security budget, partially splitting primes, weight-33 challenge set, sensitivity, and calldata gas ledgers |
 | [`crates/`](crates/) | Core Rust workspace crates (`devirgo`, `folding`, `evm-relation`, `evm-relation-bench`, `rpc`, `pq-signing`, `baseline-harness`, `universal-relation`, `distributed-fri`, `publication-artifacts`) |
 | [`src/`](src/) | Top-level binaries (`http_prover_node`, `bridge_prover`, `verify_load`, `admission_workload_gen`, `bench_unified`) and typed bridge statement/bundle modules |
 | [`examples/`](examples/) | Standalone benchmark and folding drivers (`amb_gkr`, `strict_fold_scaling`, `research_fri_q_sweep`) |
@@ -47,12 +68,13 @@ flowchart LR
 
 ---
 
-## 3. Experimental Artifacts
+## 4. Experimental Artifacts
 
-Every capture under [`docs/experiments/benchmark-evidence/`](docs/experiments/README.md) includes raw samples, machine metadata (`machine.json`), exact invocation commands, and a `SHA256SUMS` manifest.
+Every capture under [`docs/experiments/benchmark-evidence/`](docs/experiments/README.md) includes raw samples, machine metadata (`machine.json`), exact invocation commands, and a `SHA256SUMS` manifest (verified with `shasum -a 256 -c SHA256SUMS`).
 
 | Experiment | Capture Directory | Environment | Protocol | Key Observed Results |
 |---|---|---|---|---|
+| Partially splitting ring kernel ($d = 4096$) | [`20261216-ring-kernel-partial-split`](docs/experiments/benchmark-evidence/20261216-ring-kernel-partial-split/README.md) | i5-11400H, 1 thread | 1 warm-up + 31 paired samples (`full`, `au`, `ternary`) | Exact-product NTT (`q1=2^64-95`, `q2=2^64-2463`): `full` (5 primes) **2.247 ms** (80.89×), `au` (3 primes) **1.621 ms** (105.58×), `ternary` (1 prime) **0.513 ms** (132.08×). 0 mismatches vs. schoolbook. |
 | Full public AMB circuit (MPT D1) | [`20261207-amb-full-gkr`](docs/experiments/benchmark-evidence/20261207-amb-full-gkr/README.md) | i5-11400H, 1 thread | 1 warm-up + 10 fresh procs; 4 negative tests | 678 layers, 16.96M gates, 11 Keccak-f. `LB-TGK-2` prove/verify: 5,723.3 / 2,428.5 ms (2,527,049 B); Public GKR: 6,477.5 / 5,586.6 ms (1,566,301 B). 4/4 tamper cases rejected. |
 | AMB with MPT D6 / D8 (local) | [`20261208-amb-mpt-depth`](docs/experiments/benchmark-evidence/20261208-amb-mpt-depth/README.md) | i5-11400H, 1 thread | 1 warm-up + 10 fresh procs; 4 negative tests | D6: 30.80M gates, 21 Keccak-f; D8: 36.34M gates, 25 Keccak-f. Verify `LB-TGK-2`: 3,686.7 / 4,234.9 ms; Public GKR: 8,046.4 / 8,959.0 ms. *(D6 prove had background-upload contention; see clean Kaggle rerun below.)* |
 | AMB with MPT D6 / D8 (clean Kaggle rerun) | [`20261209-amb-mpt-depth-kaggle`](docs/experiments/benchmark-evidence/20261209-amb-mpt-depth-kaggle/README.md) | Kaggle Xeon @ 2.20 GHz, 1 thread | 1 warm-up + 10 fresh procs; 4 negative tests | Eliminates D6 contention: `LB-TGK-2` prove/verify D6 **17,117.5 ± 31.4 / 4,401.6 ± 33.7 ms**, D8 **18,152.2 ± 38.3 / 5,177.2 ± 22.0 ms**; Public GKR D6 **18,519.2 ± 78.5 / 9,332.4 ± 9.4 ms**, D8 **19,666.7 ± 41.5 / 10,800.3 ± 14.7 ms**. 4/4 tamper cases rejected. |
@@ -63,29 +85,37 @@ Every capture under [`docs/experiments/benchmark-evidence/`](docs/experiments/RE
 | Strict Layer-2 fold ($B=64$) | [`20261208-strict-fold-b64`](docs/experiments/benchmark-evidence/20261208-strict-fold-b64/README.md) | i5-11400H, 1 thread | 1 warm-up + 10 fresh procs (`chain:1`) | Total work cap raised from $4\times$ to $5\times 65{,}536$. Produce: 35,756.7 ms; verify: 7,632.1 ms; frame: 17,046,132 B (266,346 B/transfer); RSS: 269.8 MiB. |
 | Nightstream `90f179e` (Group B) | [`20261208-nightstream-90f179e`](docs/experiments/benchmark-evidence/20261208-nightstream-90f179e/README.md) | Kaggle Xeon @ 2.20 GHz | 10 fresh procs + 10 in-process reps | Sparse (391,627 / 391,629 rows): prove 2,361.1 / 2,419.6 ms, verify 429.3 / 407.2 ms (6,191 B). Dense (4,000 rows): prove 17.5 / 16.9 ms, verify 4.0 / 3.9 ms (4,511 B). RSS ~4.58 GiB. |
 | Decoder fuzzing | [`20261208-fuzz-kaggle`](docs/experiments/benchmark-evidence/20261208-fuzz-kaggle/README.md) | Kaggle Xeon @ 2.20 GHz | 4 targets × 3 parallel 8.5 h sessions | 25.5 CPU-hours per target; **0 crashes, timeouts, or OOMs** (libFuzzer default length $\le 4{,}096$ B). |
-| Clean-commit GKR/FRI rerun | [`20261208-clean-rerun-gkr-fri`](docs/experiments/benchmark-evidence/20261208-clean-rerun-gkr-fri/README.md) | i5-11400H, 1 thread | Clean commit `b3419f8`, 10 runs | Byte-identical proofs (same SHA3-256) with 7.6–15.5% lower runtimes than the earlier patched-tree capture. |
-| Strict integration suite | [Integration checks](docs/experiments/benchmark-evidence/20261208-revision2-integration/README.md) | i5-11400H | 11 strict lanes at `37cb68c` | All lanes pass (`amb-solidity`, `committee`, `gkr`, `folding`, `fold-callers`, `amb-source`, `root-authority`, `root-sampler`, CLI smoke, fuzz graph, `rsg-fri`). |
+| Clean-commit GKR/FRI rerun | [`20261208-clean-rerun-gkr-fri`](docs/experiments/benchmark-evidence/20261208-clean-rerun-gkr-fri/README.md) | i5-11400H, 1 thread | Clean tree, 10 runs | Byte-identical proofs (same SHA3-256) with 7.6–15.5% lower runtimes than the earlier patched-tree capture. |
+| Strict integration suite | [Integration checks](docs/experiments/benchmark-evidence/20261208-revision2-integration/README.md) | i5-11400H | 11 strict lanes | All lanes pass (`amb-solidity`, `committee`, `gkr`, `folding`, `fold-callers`, `amb-source`, `root-authority`, `root-sampler`, CLI smoke, fuzz graph, `rsg-fri`). |
 
-For the complete index of all 21 captures, see [`docs/experiments/README.md`](docs/experiments/README.md). For the source-commit provenance table of archived captures, see [`docs/experiments/COMMIT-MAP.md`](docs/experiments/COMMIT-MAP.md).
+For the complete index of all 22 captures, see [`docs/experiments/README.md`](docs/experiments/README.md). For the source-commit provenance table of archived captures, see [`docs/experiments/COMMIT-MAP.md`](docs/experiments/COMMIT-MAP.md).
 
 ---
 
-## 4. Artifact Verification and Quick Start
+## 5. Artifact Verification and Quick Start
 
 ### Prerequisites
 - Linux x86-64 with `rustup` (toolchain `nightly-2025-03-06` is pinned in [`rust-toolchain.toml`](rust-toolchain.toml)).
-- Python 3.10+ (standard library only) for verification and reproduction drivers.
+- Python 3.10+ (standard library only) for security-budget, sensitivity, and reproduction scripts.
 - Optional: `perf`, `taskset`, `systemd-run`, `/usr/bin/time`, and Foundry (`forge`) for full local re-benchmarking.
 
-### Verify Checksums and Saved Proofs (No Proving Required)
+### Verify Security Budget, Checksums, and Saved Proofs (No Proving Required)
 
 ```bash
-# 1. Verify SHA256SUMS across all archived evidence directories
-for f in docs/experiments/benchmark-evidence/202612*/SHA256SUMS; do
-  (cd "$(dirname "$f")" && sha256sum -c SHA256SUMS --quiet) && echo "OK: $(dirname "$f")"
+# 1. Verify P128 security budget and sensitivity ledger
+python3 security_budget.py
+python3 sensitivity_ledger.py
+
+# 2. Verify SHA256SUMS across all archived evidence directories
+for d in docs/experiments/benchmark-evidence/*/; do
+  (cd "$d" && shasum -a 256 -c SHA256SUMS --quiet) && echo "OK: $d"
 done
 
-# 2. Build the AMB example binary and re-verify archived full-AMB proofs
+# 3. Verify P128 partially splitting ring kernel and weight-33 challenge sampler
+cargo test -p folding crt_ntt
+cargo run --release -p folding --example ring_kernel -- --degree 4096 --samples 31 --mode au
+
+# 4. Build the AMB example binary and re-verify archived full-AMB proofs
 cargo build --release --locked -p evm-relation-bench --example amb_gkr
 B=target/release/examples/amb_gkr
 D=docs/experiments/benchmark-evidence/20261207-amb-full-gkr/fixed
@@ -106,7 +136,7 @@ Step-by-step instructions to re-run every experiment from scratch are documented
 
 ---
 
-## 5. Profiles and Disclosed Technical Boundaries
+## 6. Profiles and Disclosed Technical Boundaries
 
 To keep theoretical analysis and empirical measurements strictly separated, results in this artifact obey the following scope boundaries:
 
@@ -119,7 +149,7 @@ To keep theoretical analysis and empirical measurements strictly separated, resu
 
 ---
 
-## 6. Citation
+## 7. Citation
 
 Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json).
 

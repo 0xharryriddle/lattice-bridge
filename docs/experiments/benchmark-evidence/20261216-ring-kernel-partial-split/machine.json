@@ -1,0 +1,14 @@
+{
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "logical_cpus": 12,
+  "ram_total_mib": 15688,
+  "kernel": "7.0.0-48-generic",
+  "rustc": "rustc 1.87.0-nightly (30f168ef8 2025-03-05)",
+  "pinned_cpu": 11,
+  "rayon_num_threads": 1,
+  "degree": 4096,
+  "samples": 31,
+  "warmup": 1,
+  "q1": "18446744073709551521",
+  "q2": "18446744073709549153"
+}

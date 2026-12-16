@@ -26,5 +26,6 @@
 | [Clean-commit rerun](benchmark-evidence/20261208-clean-rerun-gkr-fri/README.md) | The two `runner-source.patch` captures rerun without the overlay; identical proofs, 7.6–15.5 % lower times | — |
 | [Fuzzing, 25.5 CPU-h per target (Kaggle)](benchmark-evidence/20261208-fuzz-kaggle/README.md) | Four decoder targets × 3 sessions × 8.5 h, 0 crashes, union corpus | Inputs above 4 KiB, one continuous 24-h run, structure-aware fuzzing |
 | [Strict integration suite](benchmark-evidence/20261208-revision2-integration/README.md) | All 11 strict integration lanes passing | — |
+| [Partially splitting ring kernel ($d=4096$)](benchmark-evidence/20261216-ring-kernel-partial-split/README.md) | Exact-product NTT (`q1=2^64-95`, `q2=2^64-2463`, 16 factors) across `full` (5 primes, 2.247 ms), `au` (3 primes, 1.621 ms), and `ternary` (1 prime, 0.513 ms), 31 paired samples vs. schoolbook | Folding prover, range proof, or end-to-end bridge proof |
 
 [Claim-to-evidence map](publication-evidence/CLAIM_MAP.md) · [Independent reproduction runbook](REPRODUCE.md) · [Source commit provenance map](COMMIT-MAP.md).

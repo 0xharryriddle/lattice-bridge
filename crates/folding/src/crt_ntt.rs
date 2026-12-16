@@ -19,6 +19,11 @@
 
 use std::fmt;
 
+use sha3::{
+    digest::{ExtendableOutput, Update, XofReader},
+    Shake256,
+};
+
 /// First P128 prime, `2^64 - 95`; congruent to 33 modulo 64.
 pub const Q1: u128 = 18_446_744_073_709_551_521;
 /// Second P128 prime, `2^64 - 2463`; congruent to 33 modulo 64.
@@ -27,6 +32,10 @@ pub const Q2: u128 = 18_446_744_073_709_549_153;
 pub const MODULUS: u128 = Q1 * Q2;
 /// Largest degree supported by the auxiliary negacyclic transforms.
 pub const MAX_DEGREE: usize = 4096;
+/// Exact Hamming weight of P128 ternary folding challenges (`|C| = C(4096, 33) * 2^33 ~ 2^306.11`).
+pub const CHALLENGE_WEIGHT: usize = 33;
+/// Domain separator for the SHAKE256 folding-challenge sampler.
+const CHALLENGE_DOMAIN: &[u8] = b"LatticeBridge-P128-Challenge-v1";
 /// Auxiliary primes below `2^64`, each congruent to 1 modulo `2 * MAX_DEGREE`.
 /// They are used only to compute integer products exactly; their product
 /// exceeds `2^319 > 2 * MAX_DEGREE * (MODULUS / 2)^2`.
@@ -127,6 +136,7 @@ impl Residues {
 const Q2_INV_MOD_Q1: u128 = 7_236_919_444_457_843_481;
 
 // Order of q modulo 8192, the multiplicative order that fixes the factor degree.
+#[allow(dead_code)]
 const fn order_mod_8192(q: u128) -> u32 {
     let base = q % 8192;
     let mut x = base;
@@ -359,6 +369,15 @@ impl Garner {
     }
 }
 
+/// Number of auxiliary NTT primes required by [`mul_crt_ntt`] for the given canonical operands.
+///
+/// Returns 1 for ternary × ternary, 3 for full × balanced base-2^16 digits (`A * u`),
+/// and 5 for full × full at degree 4096.
+pub fn auxiliary_prime_count(a: &[u128], b: &[u128]) -> Result<usize, RingError> {
+    let n = degree(a, b)?;
+    Ok(primes_needed(n, a, b))
+}
+
 /// Negacyclic multiplication modulo `Q1*Q2`: an exact integer product of the
 /// centred operands by auxiliary-prime NTTs, then reduction modulo `Q1*Q2`.
 ///
@@ -444,6 +463,78 @@ pub fn balanced_value(digits: [i32; 4]) -> Option<i128> {
     digits.into_iter().rev().try_fold(0i128, |acc, digit| {
         Some((acc << 16) + i128::from(i16::try_from(digit).ok()?))
     })
+}
+
+/// Samples a signed ternary polynomial in `{-1, 0, +1}^degree` with exact Hamming weight `weight`
+/// using unbiased partial Fisher-Yates selection and sign bits drawn from SHAKE256.
+///
+/// Returns `None` if `degree` is not a power of two in `1..=MAX_DEGREE` or `weight > degree`.
+/// Because `degree <= 4096`, each rejection-sampled `u16` selects uniformly from `0..(degree - i)`
+/// with zero modulo bias, giving the exact uniform distribution over all `C(degree, weight) * 2^weight`
+/// ternary challenges.
+pub fn sample_ternary_challenge_signed(
+    transcript_seed: &[u8],
+    degree: usize,
+    weight: usize,
+) -> Option<Vec<i8>> {
+    if !degree.is_power_of_two() || degree > MAX_DEGREE || weight > degree {
+        return None;
+    }
+    let mut hasher = Shake256::default();
+    hasher.update(CHALLENGE_DOMAIN);
+    hasher.update(&(degree as u64).to_le_bytes());
+    hasher.update(&(weight as u64).to_le_bytes());
+    hasher.update(&(transcript_seed.len() as u64).to_le_bytes());
+    hasher.update(transcript_seed);
+    let mut reader = hasher.finalize_xof();
+
+    let mut indices: Vec<usize> = (0..degree).collect();
+    for i in 0..weight {
+        let rem = (degree - i) as u32;
+        let span = u16::MAX as u32 + 1;
+        let limit = span - (span % rem);
+        let offset = loop {
+            let mut buf = [0u8; 2];
+            reader.read(&mut buf);
+            let sample = u16::from_le_bytes(buf) as u32;
+            if sample < limit {
+                break (sample % rem) as usize;
+            }
+        };
+        indices.swap(i, i + offset);
+    }
+
+    let mut sign_bytes = vec![0u8; weight.div_ceil(8)];
+    reader.read(&mut sign_bytes);
+
+    let mut out = vec![0i8; degree];
+    for i in 0..weight {
+        let bit = (sign_bytes[i / 8] >> (i % 8)) & 1;
+        out[indices[i]] = if bit == 0 { 1 } else { -1 };
+    }
+    Some(out)
+}
+
+/// Converts signed ternary coefficients in `{-1, 0, +1}` into canonical residues in `[0, MODULUS)`.
+/// Returns `None` if any coefficient lies outside `{-1, 0, +1}`.
+pub fn challenge_to_canonical(signed: &[i8]) -> Option<Vec<u128>> {
+    signed
+        .iter()
+        .map(|&c| match c {
+            -1 => Some(MODULUS - 1),
+            0 => Some(0),
+            1 => Some(1),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Samples a P128 folding challenge at degree `MAX_DEGREE` (4096) with exact weight
+/// `CHALLENGE_WEIGHT` (33) in `{0, 1, MODULUS - 1}` from SHAKE256.
+pub fn sample_folding_challenge(transcript_seed: &[u8]) -> Vec<u128> {
+    let signed = sample_ternary_challenge_signed(transcript_seed, MAX_DEGREE, CHALLENGE_WEIGHT)
+        .expect("MAX_DEGREE and CHALLENGE_WEIGHT are valid");
+    challenge_to_canonical(&signed).expect("ternary sampler emits only -1, 0, +1")
 }
 
 #[cfg(test)]
@@ -601,5 +692,116 @@ mod tests {
         }
         assert_eq!(balanced_value([0, 32_768, 0, 0]), None);
         assert_eq!(balanced_value([0, 0, 0, -32_769]), None);
+    }
+
+    #[test]
+    fn folding_challenge_has_exact_weight_33_and_valid_ternary_values() {
+        let mut total_pos = 0usize;
+        let mut total_neg = 0usize;
+        for seed in 0u64..16 {
+            let signed =
+                sample_ternary_challenge_signed(&seed.to_le_bytes(), MAX_DEGREE, CHALLENGE_WEIGHT)
+                    .unwrap();
+            assert_eq!(signed.len(), MAX_DEGREE);
+            let pos = signed.iter().filter(|&&c| c == 1).count();
+            let neg = signed.iter().filter(|&&c| c == -1).count();
+            let zero = signed.iter().filter(|&&c| c == 0).count();
+            assert_eq!(pos + neg, CHALLENGE_WEIGHT);
+            assert_eq!(zero, MAX_DEGREE - CHALLENGE_WEIGHT);
+            total_pos += pos;
+            total_neg += neg;
+
+            let canonical = sample_folding_challenge(&seed.to_le_bytes());
+            assert_eq!(canonical, challenge_to_canonical(&signed).unwrap());
+            assert!(canonical
+                .iter()
+                .all(|&c| c == 0 || c == 1 || c == MODULUS - 1));
+        }
+        assert!(total_pos > 0 && total_neg > 0);
+        assert_eq!(
+            sample_folding_challenge(b"same-seed"),
+            sample_folding_challenge(b"same-seed")
+        );
+        assert_ne!(
+            sample_folding_challenge(b"seed-a"),
+            sample_folding_challenge(b"seed-b")
+        );
+    }
+
+    #[test]
+    fn folding_challenge_differences_satisfy_ls_bounds_and_one_prime_product() {
+        let s1 = sample_ternary_challenge_signed(b"round-1", MAX_DEGREE, CHALLENGE_WEIGHT).unwrap();
+        let s2 = sample_ternary_challenge_signed(b"round-2", MAX_DEGREE, CHALLENGE_WEIGHT).unwrap();
+        assert_ne!(s1, s2);
+
+        // Differences of weight-33 ternary challenges have l_inf <= 2 (< LS bound 4.0)
+        // and l_1 <= 66, ensuring invertibility in R_q under partial splitting.
+        let l_inf = s1
+            .iter()
+            .zip(&s2)
+            .map(|(&a, &b)| (i16::from(a) - i16::from(b)).abs())
+            .max()
+            .unwrap();
+        let l_1: i32 = s1
+            .iter()
+            .zip(&s2)
+            .map(|(&a, &b)| i32::from((i16::from(a) - i16::from(b)).abs()))
+            .sum();
+        assert!(l_inf >= 1 && l_inf <= 2);
+        assert!(l_1 <= 2 * CHALLENGE_WEIGHT as i32);
+
+        let c1 = challenge_to_canonical(&s1).unwrap();
+        let c2 = challenge_to_canonical(&s2).unwrap();
+        assert_eq!(auxiliary_prime_count(&c1, &c2).unwrap(), 1);
+
+        // Verify degree-4096 NTT product against exact sparse negacyclic convolution.
+        let nz1: Vec<(usize, i32)> = s1
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &v)| (v != 0).then_some((i, i32::from(v))))
+            .collect();
+        let nz2: Vec<(usize, i32)> = s2
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &v)| (v != 0).then_some((i, i32::from(v))))
+            .collect();
+        let mut sparse = vec![0i32; MAX_DEGREE];
+        for &(i, vi) in &nz1 {
+            for &(j, vj) in &nz2 {
+                let sum = i + j;
+                if sum < MAX_DEGREE {
+                    sparse[sum] += vi * vj;
+                } else {
+                    sparse[sum - MAX_DEGREE] -= vi * vj;
+                }
+            }
+        }
+        let expected: Vec<u128> = sparse
+            .into_iter()
+            .map(|v| {
+                if v >= 0 {
+                    v as u128
+                } else {
+                    MODULUS - (-v) as u128
+                }
+            })
+            .collect();
+        assert_eq!(mul_crt_ntt(&c1, &c2).unwrap(), expected);
+    }
+
+    #[test]
+    fn ternary_challenge_sampler_rejects_invalid_shapes() {
+        assert_eq!(sample_ternary_challenge_signed(b"x", 0, 0), None);
+        assert_eq!(sample_ternary_challenge_signed(b"x", 3, 1), None);
+        assert_eq!(sample_ternary_challenge_signed(b"x", MAX_DEGREE * 2, 1), None);
+        assert_eq!(sample_ternary_challenge_signed(b"x", 16, 17), None);
+        assert_eq!(challenge_to_canonical(&[0, 2, -1]), None);
+        assert_eq!(challenge_to_canonical(&[-2]), None);
+        // Edge case: full weight == degree has every coordinate in {-1, +1}.
+        let full = sample_ternary_challenge_signed(b"full", 16, 16).unwrap();
+        assert!(full.iter().all(|&c| c == 1 || c == -1));
+        // Edge case: weight == 0 is the zero polynomial.
+        let zero = sample_ternary_challenge_signed(b"zero", 16, 0).unwrap();
+        assert!(zero.iter().all(|&c| c == 0));
     }
 }
